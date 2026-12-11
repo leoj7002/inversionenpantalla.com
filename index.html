@@ -208,38 +208,14 @@
         #hero .group:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(0,0,0,.7); }
         #calculadora .glow-subtle { box-shadow: 0 18px 45px -20px rgba(16,185,129,.28); }
 
-        /* ===== v7: inicio llamativo, títulos limpios, botón de contacto ===== */
-        h1, h2, h3, h4, h1 a, h2 a, h3 a, h4 a, .tarjeta-guia, .tarjeta-guia h3, .tarjeta-guia h4 { text-decoration: none !important; }
-        .hero-v7 { background: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(16,185,129,.22), rgba(16,185,129,0) 65%), radial-gradient(ellipse 55% 55% at 0% 100%, rgba(20,184,166,.13), rgba(20,184,166,0) 70%); }
-        .hero-v7::after { content:""; position:absolute; inset:auto -10% -55% -10%; height:70%; background: radial-gradient(ellipse 55% 60% at 50% 100%, rgba(16,185,129,.18), rgba(16,185,129,0) 70%); pointer-events:none; }
-        @keyframes aparecerArriba { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
-        .aparece { animation: aparecerArriba .7s ease both; }
-        .aparece-1 { animation-delay:.08s; } .aparece-2 { animation-delay:.18s; } .aparece-3 { animation-delay:.3s; }
-        .panel-hero { background: linear-gradient(160deg, rgba(19,27,46,.96), rgba(11,15,23,.96)); border:1px solid rgba(52,211,153,.35); box-shadow: 0 30px 70px -25px rgba(16,185,129,.45), 0 18px 45px -20px rgba(0,0,0,.8); }
-        .curva-hero { stroke-dasharray: 620; stroke-dashoffset: 620; animation: dibujarCurva 2.2s ease .3s forwards; }
-        @keyframes dibujarCurva { to { stroke-dashoffset: 0; } }
-        .area-hero { opacity:0; animation: aparecerArea 1.2s ease 1.1s forwards; }
-        @keyframes aparecerArea { to { opacity:1; } }
-        .concepto-hero { transition: transform .15s ease, border-color .15s ease, background .15s ease; text-decoration:none !important; }
-        .concepto-hero:hover { transform: translateX(4px); border-color: rgba(52,211,153,.55) !important; background: rgba(16,185,129,.08); }
-        .cifra-inicio { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-        .cifra-inicio:hover { transform: translateY(-3px); border-color: rgba(52,211,153,.5) !important; box-shadow: 0 16px 35px -18px rgba(16,185,129,.5); }
-        .tarjeta-descubrir { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; text-decoration:none !important; }
-        .tarjeta-descubrir:hover { transform: translateY(-5px); border-color: rgba(52,211,153,.6) !important; box-shadow: 0 22px 45px -20px rgba(16,185,129,.5); }
-        .tarjeta-descubrir:hover .flecha-descubrir { transform: translateX(4px); }
-        .flecha-descubrir { transition: transform .18s ease; }
-        @keyframes bajarSuave { 0%,100% { transform:translateY(0); opacity:.75; } 50% { transform:translateY(6px); opacity:1; } }
-        .indicador-bajar { animation: bajarSuave 2s ease-in-out infinite; text-decoration:none !important; }
-        .btn-preguntanos { min-height:48px; background: linear-gradient(135deg,#10b981,#34d399); color:#0b0f17; box-shadow: 0 12px 30px -10px rgba(16,185,129,.65); transition: transform .15s ease, box-shadow .15s ease; text-decoration:none !important; }
-        .btn-preguntanos:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -12px rgba(16,185,129,.75); }
-        .red-social-hero { transition: transform .15s ease, border-color .15s ease; text-decoration:none !important; }
-        .red-social-hero:hover { transform: translateY(-2px); }
-        @media (prefers-reduced-motion: reduce) {
-            .aparece, .curva-hero, .area-hero, .indicador-bajar { animation: none !important; }
-            .curva-hero { stroke-dashoffset: 0; } .area-hero { opacity:1; }
-            .concepto-hero, .cifra-inicio, .tarjeta-descubrir, .btn-preguntanos, .red-social-hero { transition: none !important; }
-            html { scroll-behavior: auto; }
-        }
+        /* ===== v8: títulos sin subrayado y botón de contacto visual ===== */
+        h1,h2,h3,h4,.tarjeta-guia,.tarjeta-guia h3 { text-decoration:none !important; }
+        h1 a,h2 a,h3 a,h4 a,.tarjeta-guia a { text-decoration:none !important; }
+        .btn-preguntanos { min-height:48px; background:linear-gradient(135deg,#10b981,#34d399);
+            color:#0f172a; box-shadow:0 10px 28px -10px rgba(16,185,129,.55);
+            transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-preguntanos:hover { transform:translateY(-1px);
+            box-shadow:0 14px 34px -10px rgba(16,185,129,.65); }
     </style>
     <noscript><style>.seccion-principal.oculta{display:block !important;}</style></noscript>
 </head>
@@ -348,141 +324,88 @@
         <!-- ===== SECCIÓN: inicio (visible, sin JavaScript) ===== -->
         <section id="inicio" class="seccion-principal">
             <!-- HERO SECTION -->
-            <section id="hero" class="relative pt-12 pb-14 lg:pt-16 lg:pb-16 overflow-hidden hero-v7">
+            <section id="hero" class="relative pt-12 pb-14 overflow-hidden hero-v6">
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.26),rgba(255,255,255,0))]"></div>
+                
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-14 items-center">
-                        <div class="text-center lg:text-left">
-                            <div class="aparece inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-6">
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i> Creado por jóvenes, para jóvenes
-                            </div>
-                            <h1 class="aparece aparece-1 text-4xl sm:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-tight">
-                                Tu dinero puede trabajar para ti. <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">Aprende a hacerlo con criterio.</span>
-                            </h1>
-                            <p class="aparece aparece-2 mt-6 text-lg text-gray-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                                Guías claras, calculadoras interactivas y tests para dar tus primeros pasos invirtiendo en España, sin humo y sin promesas imposibles. Tu mayor activo a los 20 años es el tiempo: empieza a usarlo.
-                            </p>
-                            <div class="aparece aparece-3 mt-9 flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-3">
-                                <a href="#aprende" class="btn-principal inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-7 py-3.5 rounded-xl transition text-sm w-full sm:w-auto">
-                                    <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i> Empieza la ruta de aprendizaje
-                                </a>
-                                <a href="#calculadora" class="btn-secundario inline-flex items-center justify-center gap-2 border border-emerald-500/40 bg-emerald-500/5 hover:border-emerald-400 hover:bg-emerald-500/10 text-gray-100 font-bold px-7 py-3.5 rounded-xl transition text-sm w-full sm:w-auto">
-                                    <i data-lucide="calculator" class="w-4 h-4 text-emerald-300" aria-hidden="true"></i> Prueba la calculadora
-                                </a>
-                            </div>
-                            <div class="mt-7 flex flex-wrap justify-center lg:justify-start items-center gap-x-6 gap-y-2 text-xs text-gray-300 font-semibold">
-                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400" aria-hidden="true"></i> 100 % gratuito</span>
-                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400" aria-hidden="true"></i> Sin registro</span>
-                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400" aria-hidden="true"></i> Contenido educativo</span>
-                            </div>
-                            <div class="mt-9">
-                                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">También nos encuentras en redes</p>
-                                <div class="mt-3 flex flex-wrap justify-center lg:justify-start gap-2.5">
-                                    <a href="https://www.youtube.com/@inversionenpantalla" target="_blank" rel="noopener noreferrer" class="red-social-hero inline-flex items-center gap-2 bg-cardBg/80 border border-borderBg hover:border-red-500/50 px-4 py-2.5 rounded-xl text-sm font-bold text-white"><i class="fa-brands fa-youtube text-red-500" aria-hidden="true"></i> YouTube</a>
-                                    <a href="https://www.instagram.com/inversionenpantalla" target="_blank" rel="noopener noreferrer" class="red-social-hero inline-flex items-center gap-2 bg-cardBg/80 border border-borderBg hover:border-pink-500/50 px-4 py-2.5 rounded-xl text-sm font-bold text-white"><i class="fa-brands fa-instagram text-pink-500" aria-hidden="true"></i> Instagram</a>
-                                    <a href="https://www.tiktok.com/@inversionenpantalla" target="_blank" rel="noopener noreferrer" class="red-social-hero inline-flex items-center gap-2 bg-cardBg/80 border border-borderBg hover:border-cyan-400/50 px-4 py-2.5 rounded-xl text-sm font-bold text-white"><i class="fa-brands fa-tiktok text-cyan-400" aria-hidden="true"></i> TikTok</a>
-                                    <a href="https://t.me/inversionenpantalla" target="_blank" rel="noopener noreferrer" class="red-social-hero inline-flex items-center gap-2 bg-cardBg/80 border border-borderBg hover:border-sky-500/50 px-4 py-2.5 rounded-xl text-sm font-bold text-white"><i class="fa-brands fa-telegram text-sky-400" aria-hidden="true"></i> Telegram</a>
+                    <div class="text-center max-w-4xl mx-auto mb-12">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Creado por jóvenes, para jóvenes — El mayor activo a tus 20 años es el tiempo
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                            No trabajes para el dinero, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">haz que el dinero trabaje para ti.</span>
+                        </h1>
+
+                        <!-- TEXTO UBICADO POR ENCIMA DE LOS ENLACES A REDES SOCIALES -->
+                        <p class="mt-6 text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
+                            Tener el dinero ahorrado bajo el colchón o en una cuenta tradicional significa perder poder adquisitivo cada día debido a la inflación. Invertir pronto te permite aprovechar la fuerza del <strong>interés compuesto</strong>.
+                        </p>
+                        <div class="mt-9 flex flex-col sm:flex-row justify-center items-center gap-3">
+                            <a href="#aprende" class="btn-principal inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-6 py-3 rounded-xl transition text-sm w-full sm:w-auto">
+                                <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i> Empieza la ruta de aprendizaje
+                            </a>
+                            <a href="#calculadora" class="btn-secundario inline-flex items-center justify-center gap-2 border border-borderBg hover:border-emerald-500/50 text-gray-100 font-semibold px-6 py-3 rounded-xl transition text-sm w-full sm:w-auto">
+                                <i data-lucide="calculator" class="w-4 h-4 text-emerald-300" aria-hidden="true"></i> Prueba la calculadora
+                            </a>
+                        </div>
+                        <p class="mt-10 text-sm font-semibold text-gray-300">También nos encuentras en redes</p>
+
+                        <!-- CAJAS DE REDES SOCIALES CON SUS LOGOS OFICIALES -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4 max-w-3xl mx-auto">
+                            <a href="https://www.youtube.com/@inversionenpantalla" target="_blank" rel="noopener noreferrer" class="bg-cardBg/80 border border-borderBg hover:border-red-500/40 p-3.5 rounded-2xl text-left transition group">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-9 h-9 flex items-center justify-center bg-red-500/10 text-red-500 rounded-xl group-hover:scale-110 transition">
+                                        <i class="fa-brands fa-youtube text-lg"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-white">YouTube</h4>
                                 </div>
-                            </div>
+                                <p class="text-xs text-gray-400">Análisis y vídeos</p>
+                            </a>
+
+                            <a href="https://www.instagram.com/inversionenpantalla" target="_blank" rel="noopener noreferrer" class="bg-cardBg/80 border border-borderBg hover:border-pink-500/40 p-3.5 rounded-2xl text-left transition group">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-9 h-9 flex items-center justify-center bg-pink-500/10 text-pink-500 rounded-xl group-hover:scale-110 transition">
+                                        <i class="fa-brands fa-instagram text-lg"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-white">Instagram</h4>
+                                </div>
+                                <p class="text-xs text-gray-400">Tips diarios y Reels</p>
+                            </a>
+
+                            <a href="https://www.tiktok.com/@inversionenpantalla" target="_blank" rel="noopener noreferrer" class="bg-cardBg/80 border border-borderBg hover:border-cyan-400/40 p-3.5 rounded-2xl text-left transition group">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-9 h-9 flex items-center justify-center bg-cyan-400/10 text-cyan-400 rounded-xl group-hover:scale-110 transition">
+                                        <i class="fa-brands fa-tiktok text-lg"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-white">TikTok</h4>
+                                </div>
+                                <p class="text-xs text-gray-400">Directos y vídeos</p>
+                            </a>
+
+                            <a href="https://t.me/inversionenpantalla" target="_blank" rel="noopener noreferrer" class="bg-cardBg/80 border border-borderBg hover:border-sky-500/40 p-3.5 rounded-2xl text-left transition group">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-9 h-9 flex items-center justify-center bg-sky-500/10 text-sky-400 rounded-xl group-hover:scale-110 transition">
+                                        <i class="fa-brands fa-telegram text-lg"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold text-white">Telegram</h4>
+                                </div>
+                                <p class="text-xs text-gray-400">Comunidad y avisos</p>
+                            </a>
                         </div>
 
-                        <div class="aparece aparece-2 panel-hero rounded-3xl p-6 sm:p-8 relative">
-                            <div class="flex flex-wrap items-start justify-between gap-3">
-                                <div>
-                                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">El poder de empezar pronto</h2>
-                                    <p class="text-sm text-gray-400 mt-1">Así crece una aportación constante con el interés compuesto.</p>
-                                </div>
-                                <span class="px-3 py-1 bg-emerald-500/10 text-emerald-300 text-[11px] font-bold uppercase rounded-full border border-emerald-500/30">Simulación educativa</span>
-                            </div>
-                            <svg viewBox="0 0 520 220" class="w-full h-auto mt-5" role="img" aria-label="Curva hipotética de crecimiento de una aportación mensual durante 25 años">
-                                <defs>
-                                    <linearGradient id="degradadoCurvaHero" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#34d399" stop-opacity="0.45"></stop>
-                                        <stop offset="100%" stop-color="#34d399" stop-opacity="0.02"></stop>
-                                    </linearGradient>
-                                </defs>
-                                <line x1="20" y1="195" x2="500" y2="195" stroke="#1f293d" stroke-width="1"></line>
-                                <line x1="20" y1="140" x2="500" y2="140" stroke="#1f293d" stroke-width="1" stroke-dasharray="4 6"></line>
-                                <line x1="20" y1="85" x2="500" y2="85" stroke="#1f293d" stroke-width="1" stroke-dasharray="4 6"></line>
-                                <path class="area-hero" d="M20,190 C120,186 200,178 270,162 C350,144 430,96 500,38 L500,195 L20,195 Z" fill="url(#degradadoCurvaHero)"></path>
-                                <path class="curva-hero" d="M20,190 C120,186 200,178 270,162 C350,144 430,96 500,38" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round"></path>
-                                <circle cx="500" cy="38" r="7" fill="#34d399" stroke="#0b0f17" stroke-width="3"></circle>
-                                <text x="20" y="214" fill="#9fb0c7" font-size="13" font-weight="600">Hoy</text>
-                                <text x="452" y="214" fill="#9fb0c7" font-size="13" font-weight="600">25 años</text>
-                            </svg>
-                            <div class="grid grid-cols-3 gap-3 mt-2 text-center">
-                                <div class="bg-darkBg/70 border border-borderBg rounded-2xl px-2 py-3">
-                                    <span class="block text-lg sm:text-xl font-black text-white">100 €</span>
-                                    <span class="block text-[11px] text-gray-400 font-semibold mt-0.5">al mes</span>
-                                </div>
-                                <div class="bg-darkBg/70 border border-borderBg rounded-2xl px-2 py-3">
-                                    <span class="block text-lg sm:text-xl font-black text-white">25 años</span>
-                                    <span class="block text-[11px] text-gray-400 font-semibold mt-0.5">de constancia</span>
-                                </div>
-                                <div class="bg-darkBg/70 border border-borderBg rounded-2xl px-2 py-3">
-                                    <span class="block text-lg sm:text-xl font-black text-white">7 %</span>
-                                    <span class="block text-[11px] text-gray-400 font-semibold mt-0.5">anual supuesto</span>
-                                </div>
-                            </div>
-                            <p class="mt-4 text-center text-sm text-gray-300">Capital final hipotético: <strong class="text-emerald-300 text-xl font-black">81.007 €</strong> <span class="text-gray-400">(aportas 30.000 €)</span></p>
-                            <p class="mt-2 text-center text-xs text-gray-400 leading-relaxed">Ejemplo hipotético con supuestos fijos, antes de costes e impuestos. La rentabilidad real varía, puede ser negativa y no está garantizada.</p>
-                            <div class="mt-6 space-y-2.5">
-                                <a href="#articulo-fondo-de-emergencia" class="concepto-hero flex items-center gap-3 bg-darkBg/60 border border-borderBg rounded-2xl px-4 py-3">
-                                    <span class="w-9 h-9 shrink-0 flex items-center justify-center bg-emerald-500/10 text-emerald-300 rounded-xl"><i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i></span>
-                                    <span class="text-left"><span class="block text-sm font-bold text-white">Primero, tu fondo de emergencia</span><span class="block text-xs text-gray-400">El colchón que te permite invertir sin miedo.</span></span>
-                                    <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-300 ml-auto shrink-0" aria-hidden="true"></i>
-                                </a>
-                                <a href="#articulo-aportaciones-periodicas-dca" class="concepto-hero flex items-center gap-3 bg-darkBg/60 border border-borderBg rounded-2xl px-4 py-3">
-                                    <span class="w-9 h-9 shrink-0 flex items-center justify-center bg-emerald-500/10 text-emerald-300 rounded-xl"><i data-lucide="repeat" class="w-5 h-5" aria-hidden="true"></i></span>
-                                    <span class="text-left"><span class="block text-sm font-bold text-white">Aporta cada mes (DCA)</span><span class="block text-xs text-gray-400">Constancia por encima de acertar el momento.</span></span>
-                                    <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-300 ml-auto shrink-0" aria-hidden="true"></i>
-                                </a>
-                                <a href="#articulo-diversificacion-vs-concentracion" class="concepto-hero flex items-center gap-3 bg-darkBg/60 border border-borderBg rounded-2xl px-4 py-3">
-                                    <span class="w-9 h-9 shrink-0 flex items-center justify-center bg-emerald-500/10 text-emerald-300 rounded-xl"><i data-lucide="pie-chart" class="w-5 h-5" aria-hidden="true"></i></span>
-                                    <span class="text-left"><span class="block text-sm font-bold text-white">Diversifica tu riesgo</span><span class="block text-xs text-gray-400">No pongas todos los huevos en la misma cesta.</span></span>
-                                    <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-300 ml-auto shrink-0" aria-hidden="true"></i>
-                                </a>
-                            </div>
+                        <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs text-gray-400 font-medium">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Herramientas 100% Gratuitas
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Sin necesidad de registro
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Enfocado en jóvenes
+                            </span>
                         </div>
                     </div>
-                    <div class="mt-12 text-center">
-                        <a href="#calculadora" class="indicador-bajar inline-flex flex-col items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-300" aria-label="Bajar a la calculadora de interés compuesto">
-                            <span>Prueba tus números</span>
-                            <i data-lucide="chevron-down" class="w-5 h-5" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-            </section>
 
-            <!-- CIFRAS REALES DEL SITIO -->
-            <section aria-label="Contenido de Inversión en Pantalla" class="py-10 border-t border-borderBg bg-cardBg/20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
-                        <a href="#aprende" class="cifra-inicio block bg-cardBg border border-borderBg rounded-2xl p-5 text-center">
-                            <span class="block text-3xl sm:text-4xl font-black text-emerald-400">13</span>
-                            <span class="block text-sm font-bold text-white mt-1">guías completas</span>
-                            <span class="block text-xs text-gray-400 mt-1">en una ruta paso a paso</span>
-                        </a>
-                        <a href="#aprende" class="cifra-inicio block bg-cardBg border border-borderBg rounded-2xl p-5 text-center">
-                            <span class="block text-3xl sm:text-4xl font-black text-emerald-400">14</span>
-                            <span class="block text-sm font-bold text-white mt-1">términos en el glosario</span>
-                            <span class="block text-xs text-gray-400 mt-1">explicados sin tecnicismos</span>
-                        </a>
-                        <a href="#tests" class="cifra-inicio block bg-cardBg border border-borderBg rounded-2xl p-5 text-center">
-                            <span class="block text-3xl sm:text-4xl font-black text-emerald-400">3</span>
-                            <span class="block text-sm font-bold text-white mt-1">tests de 15 preguntas</span>
-                            <span class="block text-xs text-gray-400 mt-1">perfil, bolsa y psicología</span>
-                        </a>
-                        <a href="#herramientas" class="cifra-inicio block bg-cardBg border border-borderBg rounded-2xl p-5 text-center">
-                            <span class="block text-3xl sm:text-4xl font-black text-emerald-400">7</span>
-                            <span class="block text-sm font-bold text-white mt-1">calculadoras y simuladores</span>
-                            <span class="block text-xs text-gray-400 mt-1">para practicar con números</span>
-                        </a>
-                        <div class="cifra-inicio bg-cardBg border border-emerald-500/30 rounded-2xl p-5 text-center col-span-2 md:col-span-1">
-                            <span class="block text-3xl sm:text-4xl font-black text-emerald-400">100 %</span>
-                            <span class="block text-sm font-bold text-white mt-1">gratuito</span>
-                            <span class="block text-xs text-gray-400 mt-1">sin registro ni letra pequeña</span>
-                        </div>
-                    </div>
                 </div>
             </section>
 
@@ -570,12 +493,9 @@
                         <div class="p-6 bg-cardBg border border-borderBg rounded-2xl flex flex-col">
                             <h4 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-emerald-300" aria-hidden="true"></i> ¿Tienes una duda?</h4>
                             <p class="text-sm text-gray-300 leading-relaxed mt-2">Escríbenos a <span class="text-gray-100 font-semibold">inversionenpantalla@gmail.com</span> y te respondemos.</p>
-                            <div class="mt-auto pt-5">
-                                <a href="#faq" class="btn-preguntanos inline-flex items-center justify-center gap-2.5 font-extrabold px-7 py-3.5 rounded-xl text-base">
-                                    <i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i> Pregúntanos aquí
-                                    <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
-                                </a>
-                            </div>
+                            <a href="#faq" class="mt-auto pt-5 inline-flex">
+                                <span class="btn-preguntanos inline-flex items-center justify-center gap-2 font-bold px-6 py-3 rounded-xl text-sm"><i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i> Pregúntanos aquí <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></span>
+                            </a>
                         </div>
                         <div class="p-6 bg-cardBg border border-borderBg rounded-2xl flex flex-col">
                             <h4 class="text-base font-bold text-white">Empieza en MyInvestor</h4>
@@ -592,32 +512,16 @@
                 </div>
             </section>
 
-            <!-- DESCUBRE LA WEB -->
-            <section class="py-14 border-t border-borderBg">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="text-center max-w-2xl mx-auto mb-10">
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sigue explorando</span>
-                        <h2 class="text-3xl font-extrabold text-white mt-2">¿No sabes por dónde empezar?</h2>
-                        <p class="text-gray-400 mt-2">Elige tu siguiente paso: aprender, practicar con números o conocerte como inversor.</p>
-                    </div>
-                    <div class="grid md:grid-cols-3 gap-6">
-                        <a href="#aprende" class="tarjeta-descubrir block bg-cardBg border border-borderBg rounded-3xl p-7">
-                            <span class="w-14 h-14 flex items-center justify-center bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-2xl"><i data-lucide="route" class="w-7 h-7" aria-hidden="true"></i></span>
-                            <h3 class="text-xl font-extrabold text-white mt-5">Aprende paso a paso</h3>
-                            <p class="text-sm text-gray-400 leading-relaxed mt-2">Sigue la ruta recomendada de 13 guías, en orden y sin humo: de tu primer euro a analizar empresas.</p>
-                            <span class="inline-flex items-center gap-2 text-sm font-bold text-emerald-300 mt-5">Ver la ruta <i data-lucide="arrow-right" class="flecha-descubrir w-4 h-4" aria-hidden="true"></i></span>
-                        </a>
-                        <a href="#herramientas" class="tarjeta-descubrir block bg-cardBg border border-borderBg rounded-3xl p-7">
-                            <span class="w-14 h-14 flex items-center justify-center bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-2xl"><i data-lucide="calculator" class="w-7 h-7" aria-hidden="true"></i></span>
-                            <h3 class="text-xl font-extrabold text-white mt-5">Practica con números</h3>
-                            <p class="text-sm text-gray-400 leading-relaxed mt-2">Cartera, FIRE, inflación, coste de oportunidad y más simuladores para ver el efecto de tus decisiones.</p>
-                            <span class="inline-flex items-center gap-2 text-sm font-bold text-emerald-300 mt-5">Abrir herramientas <i data-lucide="arrow-right" class="flecha-descubrir w-4 h-4" aria-hidden="true"></i></span>
-                        </a>
-                        <a href="#tests" class="tarjeta-descubrir block bg-cardBg border border-borderBg rounded-3xl p-7">
-                            <span class="w-14 h-14 flex items-center justify-center bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-2xl"><i data-lucide="compass" class="w-7 h-7" aria-hidden="true"></i></span>
-                            <h3 class="text-xl font-extrabold text-white mt-5">Descubre tu perfil</h3>
-                            <p class="text-sm text-gray-400 leading-relaxed mt-2">Tres tests de 15 preguntas para conocer tu riesgo, tu nivel de bolsa y tus sesgos como inversor.</p>
-                            <span class="inline-flex items-center gap-2 text-sm font-bold text-emerald-300 mt-5">Hacer un test <i data-lucide="arrow-right" class="flecha-descubrir w-4 h-4" aria-hidden="true"></i></span>
+            <!-- Acceso breve a Aprende (los fundamentos viven en las guías) -->
+            <section class="py-10 border-t border-borderBg">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-cardBg border border-emerald-500/25 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 tarjeta-guia">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-white">¿No sabes por dónde empezar?</h2>
+                            <p class="text-sm text-gray-300 leading-relaxed mt-1">Sigue la ruta recomendada de 13 guías, en orden y sin humo.</p>
+                        </div>
+                        <a href="#aprende" class="btn-principal inline-flex shrink-0 items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-6 py-3 rounded-xl transition text-sm">
+                            <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i> Empieza por la ruta recomendada
                         </a>
                     </div>
                 </div>
@@ -1478,7 +1382,7 @@
 <ol class="list-decimal pl-6 space-y-2 text-gray-300 mb-4">
 <li><strong>Define el objetivo y el plazo.</strong> El dinero que necesitarás en pocos meses para un gasto conocido no debería depender de la evolución del mercado. Reserva primero un colchón para imprevistos.</li>
 <li><strong>Elige una cantidad sostenible.</strong> Debe caber en tu presupuesto incluso en un mes flojo. Puedes estimar el efecto del tiempo y del interés compuesto con nuestra <a class="text-emerald-300 underline" href="#calculadora">calculadora de interés compuesto</a>, entendiendo que sus resultados son simulaciones, no promesas.</li>
-<li><strong>Automatiza la fecha.</strong> Programa la aportación para poco después de cobrar. Así el ahorro ocurre antes de que el dinero se diluya en gastos pequeños, una idea que puedes comprobar en nuestra <a class="text-emerald-300 underline" href="#calculadora">calculadora de interés compuesto</a>.</li>
+<li><strong>Automatiza la fecha.</strong> Programa la aportación para poco después de cobrar. Así el ahorro ocurre antes de que el dinero se diluya en gastos pequeños, una idea que puedes simular en nuestra <a class="text-emerald-300 underline" href="#calculadora">calculadora de interés compuesto</a>.</li>
 <li><strong>Revisa una o dos veces al año.</strong> Comprueba si tu situación personal ha cambiado y si la cantidad sigue siendo adecuada. No hace falta reaccionar a cada titular.</li>
 <li><strong>Aumenta con tus ingresos.</strong> Cuando suba tu sueldo, considera elevar la aportación en una parte de esa mejora antes de acostumbrarte a gastarla entera.</li>
 </ol>
@@ -2047,7 +1951,7 @@
 
 <h2 class="text-2xl font-bold text-white mt-10 mb-3">Error 3: ignorar comisiones, impuestos e inflación</h2>
 <p class="text-gray-300 leading-relaxed mb-4">Una rentabilidad anunciada no es necesariamente la que llega a tu bolsillo. Pueden existir comisiones de compra, venta, custodia, gestión, cambio de divisa o penalizaciones por retirar antes de tiempo. Además, los beneficios pueden tributar y la inflación reduce el poder adquisitivo. Por eso conviene mirar el resultado neto y no solo el porcentaje destacado en un folleto.</p>
-<p class="text-gray-300 leading-relaxed mb-4">Imagina una inversión hipotética de 1.000 euros que sube un 5 % en un año, hasta 1.050 euros, antes de costes e impuestos. Si entre comisiones y otros gastos pagas 20 euros, te quedan 1.030. Si además la inflación de ese año fuera del 2 %, tu mejora real aproximada sería solo de unos 10 euros en poder adquisitivo, sin contar impuestos. El ejemplo no predice nada; muestra por qué los detalles importan. Puedes ver cómo pequeñas aportaciones recurrentes se acumulan con el tiempo en nuestra <a href="#calculadora" class="text-emerald-300 underline">calculadora de interés compuesto</a>.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Imagina una inversión hipotética de 1.000 euros que sube un 5 % en un año, hasta 1.050 euros, antes de costes e impuestos. Si entre comisiones y otros gastos pagas 20 euros, te quedan 1.030. Si además la inflación de ese año fuera del 2 %, tu mejora real aproximada sería solo de unos 10 euros en poder adquisitivo, sin contar impuestos. El ejemplo no predice nada; muestra por qué los detalles importan. Puedes ver cómo las aportaciones recurrentes afectan a un hábito en nuestra <a href="#calculadora" class="text-emerald-300 underline">calculadora de interés compuesto</a>.</p>
 
 <table class="w-full text-sm text-left text-gray-300 border border-borderBg rounded-xl overflow-hidden mb-6">
 <thead>
@@ -2415,7 +2319,7 @@
                     <h2 class="text-3xl font-extrabold text-white mt-3">Herramientas Financieras Interactivas</h2>
                     <p class="text-gray-400 text-sm mt-2">Selecciona la herramienta que quieras probar para planificar tu futuro y tomar el control de tus finanzas.</p>
 
-                    <!-- SELECTOR DE SUB-HERRAMIENTAS (6 OPCIONES) -->
+                    <!-- SELECTOR DE SUB-HERRAMIENTAS (7 OPCIONES) -->
                     <div class="flex flex-wrap justify-center gap-2 mt-8 p-1.5 bg-cardBg border border-borderBg rounded-2xl max-w-5xl mx-auto">
                         <button onclick="selectSubTool('simulador-cartera')" id="btn-subtool-simulador-cartera" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-emerald-500 text-black">
                             <i data-lucide="pie-chart" class="w-4 h-4"></i> Simulador de Cartera
@@ -4791,7 +4695,7 @@
     })();
     </script>
 
-    <!-- ENRUTADO v7: secciones separadas, una visible cada vez. #articulos (enlace antiguo) lleva a Aprende; #cafe-vs-inversion lleva a Herramientas. -->
+    <!-- ENRUTADO v8 (base v6): secciones separadas, una visible cada vez. #articulos (enlace antiguo) lleva a Aprende; #cafe-vs-inversion lleva a Herramientas. -->
     <script>
     (function () {
         var PRINCIPALES = ['inicio','aprende','herramientas','tests','quienes-somos',
@@ -4867,7 +4771,6 @@
                     return;
                 }
                 if (clave === 'cafe-vs-inversion') {
-                    // Enlace antiguo: la calculadora de café ya no existe; lleva a Herramientas.
                     mostrar('herramientas');
                     window.scrollTo(0, 0);
                     return;
