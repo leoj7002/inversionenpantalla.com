@@ -216,6 +216,19 @@
             transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
         .btn-preguntanos:hover { transform:translateY(-1px);
             box-shadow:0 14px 34px -10px rgba(16,185,129,.65); }
+
+        /* ===== v9: gráfica pequeña de crecimiento junto al título ===== */
+        .grafica-crecimiento { box-shadow:0 18px 45px -22px rgba(16,185,129,.35); }
+        .grafica-crecimiento .curva { stroke-dasharray:640; stroke-dashoffset:640;
+            animation:dibujar-curva 1.8s ease-out .25s forwards; }
+        .grafica-crecimiento .relleno { opacity:0; animation:aparecer-relleno 1.2s ease-out 1s forwards; }
+        .grafica-crecimiento .punto-final { opacity:0; animation:aparecer-relleno .5s ease-out 1.85s forwards; }
+        @keyframes dibujar-curva { to { stroke-dashoffset:0; } }
+        @keyframes aparecer-relleno { to { opacity:1; } }
+        @media (prefers-reduced-motion: reduce) {
+            .grafica-crecimiento .curva { animation:none; stroke-dashoffset:0; }
+            .grafica-crecimiento .relleno, .grafica-crecimiento .punto-final { animation:none; opacity:1; }
+        }
     </style>
     <noscript><style>.seccion-principal.oculta{display:block !important;}</style></noscript>
 </head>
@@ -328,19 +341,20 @@
                 <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.26),rgba(255,255,255,0))]"></div>
                 
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div class="text-center max-w-4xl mx-auto mb-12">
+                    <div class="grid lg:grid-cols-[1.12fr_.88fr] gap-10 lg:gap-12 items-center mb-12">
+                    <div class="text-center lg:text-left">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-6">
                             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Creado por jóvenes, para jóvenes — El mayor activo a tus 20 años es el tiempo
                         </div>
                         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-                            No trabajes para el dinero, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">haz que el dinero trabaje para ti.</span>
+                            Tu dinero puede trabajar para ti. <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">Aprende a hacerlo con criterio</span>
                         </h1>
 
                         <!-- TEXTO UBICADO POR ENCIMA DE LOS ENLACES A REDES SOCIALES -->
-                        <p class="mt-6 text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
+                        <p class="mt-6 text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                             Tener el dinero ahorrado bajo el colchón o en una cuenta tradicional significa perder poder adquisitivo cada día debido a la inflación. Invertir pronto te permite aprovechar la fuerza del <strong>interés compuesto</strong>.
                         </p>
-                        <div class="mt-9 flex flex-col sm:flex-row justify-center items-center gap-3">
+                        <div class="mt-9 flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-3">
                             <a href="#aprende" class="btn-principal inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-6 py-3 rounded-xl transition text-sm w-full sm:w-auto">
                                 <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i> Empieza la ruta de aprendizaje
                             </a>
@@ -351,7 +365,7 @@
                         <p class="mt-10 text-sm font-semibold text-gray-300">También nos encuentras en redes</p>
 
                         <!-- CAJAS DE REDES SOCIALES CON SUS LOGOS OFICIALES -->
-                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4 max-w-3xl mx-auto">
+                        <div class="grid grid-cols-2 gap-3 mt-4 max-w-xl mx-auto lg:mx-0">
                             <a href="https://www.youtube.com/@inversionenpantalla" target="_blank" rel="noopener noreferrer" class="bg-cardBg/80 border border-borderBg hover:border-red-500/40 p-3.5 rounded-2xl text-left transition group">
                                 <div class="flex items-center gap-3 mb-2">
                                     <div class="w-9 h-9 flex items-center justify-center bg-red-500/10 text-red-500 rounded-xl group-hover:scale-110 transition">
@@ -393,7 +407,7 @@
                             </a>
                         </div>
 
-                        <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs text-gray-400 font-medium">
+                        <div class="mt-8 flex flex-wrap justify-center lg:justify-start items-center gap-6 text-xs text-gray-400 font-medium">
                             <span class="flex items-center gap-2">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Herramientas 100% Gratuitas
                             </span>
@@ -404,6 +418,52 @@
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Enfocado en jóvenes
                             </span>
                         </div>
+                    </div>
+
+                    <!-- Gráfica pequeña: crecimiento con el paso del tiempo -->
+                    <figure class="grafica-crecimiento w-full max-w-md mx-auto lg:mx-0 lg:justify-self-end bg-cardBg/80 border border-emerald-500/20 rounded-2xl p-5 sm:p-6">
+                        <figcaption class="flex items-center justify-between gap-3">
+                            <span class="text-sm font-bold text-white">El crecimiento con el tiempo</span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300"><i data-lucide="trending-up" class="w-4 h-4" aria-hidden="true"></i> Interés compuesto</span>
+                        </figcaption>
+                        <svg viewBox="0 0 360 220" class="w-full h-auto mt-4" role="img" aria-label="Gráfica ilustrativa de una curva de capital que crece cada vez más rápido con el paso de los años">
+                            <defs>
+                                <linearGradient id="rellenoCrecimiento" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.35"/>
+                                    <stop offset="100%" stop-color="#34d399" stop-opacity="0.02"/>
+                                </linearGradient>
+                                <linearGradient id="lineaCrecimiento" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#10b981"/>
+                                    <stop offset="100%" stop-color="#5eead4"/>
+                                </linearGradient>
+                            </defs>
+                            <g stroke="#1f293d" stroke-width="1">
+                                <line x1="42" y1="30" x2="340" y2="30"/>
+                                <line x1="42" y1="80" x2="340" y2="80"/>
+                                <line x1="42" y1="130" x2="340" y2="130"/>
+                            </g>
+                            <path class="relleno" d="M42,182 C110,178 160,168 205,148 C255,126 300,88 338,34 L338,182 Z" fill="url(#rellenoCrecimiento)"/>
+                            <line x1="42" y1="182" x2="338" y2="58" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+                            <path class="curva" d="M42,182 C110,178 160,168 205,148 C255,126 300,88 338,34" fill="none" stroke="url(#lineaCrecimiento)" stroke-width="4" stroke-linecap="round"/>
+                            <circle class="punto-final" cx="338" cy="34" r="6" fill="#34d399" stroke="#0b0f17" stroke-width="2"/>
+                            <g stroke="#334155" stroke-width="1.5">
+                                <line x1="42" y1="18" x2="42" y2="182"/>
+                                <line x1="42" y1="182" x2="344" y2="182"/>
+                            </g>
+                            <g fill="#9fb0c7" font-size="11" font-family="inherit">
+                                <text x="42" y="14">Capital</text>
+                                <text x="34" y="200">0</text>
+                                <text x="128" y="200">10 años</text>
+                                <text x="222" y="200">20 años</text>
+                                <text x="306" y="200">30 años</text>
+                            </g>
+                        </svg>
+                        <div class="flex flex-wrap gap-x-5 gap-y-1 mt-2 text-xs text-gray-400">
+                            <span class="inline-flex items-center gap-2"><span class="inline-block w-5 h-1 rounded bg-emerald-400"></span> Capital con interés compuesto</span>
+                            <span class="inline-flex items-center gap-2"><span class="inline-block w-5 border-t-2 border-dashed border-slate-400"></span> Solo lo aportado</span>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed mt-3">Simulación educativa e ilustrativa: el crecimiento real no es una línea recta ni está garantizado.</p>
+                    </figure>
                     </div>
 
                 </div>
