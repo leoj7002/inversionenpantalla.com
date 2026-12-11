@@ -185,7 +185,7 @@
             <!-- Navegación de Escritorio: enlaces de ancla a secciones visibles de esta misma página -->
             <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-gray-300 mx-auto" aria-label="Navegación principal">
                 <a href="#inicio" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="home" class="w-4 h-4 text-emerald-400"></i> Inicio</a>
-                <a href="#articulos" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="newspaper" class="w-4 h-4 text-emerald-400"></i> Artículos</a>
+                <a href="#aprende" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Aprende</a>
                 <div class="relative group">
                     <a href="#herramientas" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold py-2"><i data-lucide="wrench" class="w-4 h-4 text-emerald-400"></i> Herramientas <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i></a>
                     <div class="absolute left-0 mt-1 w-72 bg-cardBg border border-borderBg rounded-xl shadow-2xl p-2 hidden group-hover:block z-50">
@@ -198,7 +198,6 @@
                     </div>
                 </div>
                 <a href="#tests" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i> Tests</a>
-                <a href="#aprende" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Aprende</a>
                 <a href="#quienes-somos" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="users" class="w-4 h-4 text-emerald-400"></i> Quiénes somos</a>
                 <a href="#contacto" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i> Contacto</a>
             </nav>
@@ -221,10 +220,9 @@
             <!-- Menú Desplegable Móvil: enlaces de ancla que cierran el menú y saltan a la sección -->
             <div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 w-full bg-cardBg border-b border-borderBg px-6 py-6 space-y-2 shadow-2xl z-50 max-h-[80vh] overflow-y-auto">
                 <a href="#inicio" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="home" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Inicio</a>
-                <a href="#articulos" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="newspaper" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Artículos</a>
+                <a href="#aprende" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Aprende</a>
                 <a href="#herramientas" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="wrench" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Herramientas</a>
                 <a href="#tests" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Tests</a>
-                <a href="#aprende" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Aprende</a>
                 <a href="#quienes-somos" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="users" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Quiénes somos</a>
                 <a href="#contacto" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="mail" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Contacto</a>
                 <div class="pt-2">
@@ -609,110 +607,401 @@
                 </div>
             </section>
         </section>
-        <!-- ===== SECCIÓN: articulos (visible, sin JavaScript) ===== -->
-        <section id="articulos" class="seccion-principal oculta">
-
-
+                <!-- ===== SECCIÓN: aprende (guías + glosario + formación, fusionada en v4) ===== -->
+        <section id="aprende" class="seccion-principal oculta">
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
   <div class="max-w-3xl">
-    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Artículos y análisis originales</span>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 leading-tight">Guías de educación financiera</h2>
-    <p class="text-gray-300 leading-relaxed mt-4">Guías escritas por nuestro equipo universitario para jóvenes que empiezan a gestionar su dinero en España: primeros pasos, finanzas personales, productos de inversión, análisis fundamental y seguridad frente a estafas. Todo el contenido es educativo y gratuito; no es asesoramiento financiero ni una recomendación de compra o venta.</p>
-    <p class="text-gray-400 leading-relaxed mt-3">Si prefieres practicar con números, prueba la <a href="#calculadora" class="text-emerald-400 underline">calculadora de interés compuesto</a> y la <a href="#cafe-vs-inversion" class="text-emerald-400 underline">calculadora de pequeños ahorros</a> de la página de inicio.</p>
+    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Centro de formación y guías</span>
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 leading-tight">Aprende a invertir con criterio</h2>
+    <p class="text-gray-300 leading-relaxed mt-4">Todo nuestro contenido educativo en un solo sitio: las guías completas escritas por nuestro equipo universitario, el glosario financiero y la formación progresiva, para jóvenes que empiezan a gestionar su dinero en España. Todo es educativo y gratuito; no es asesoramiento financiero ni una recomendación de compra o venta.</p>
+    <p class="text-gray-400 leading-relaxed mt-3">Si prefieres practicar con números, prueba la <a href="#calculadora" class="text-emerald-400 underline">calculadora de interés compuesto</a> y la <a href="#cafe-vs-inversion" class="text-emerald-400 underline">calculadora de pequeños ahorros</a> de la página de inicio, y pon a prueba lo aprendido en nuestros <a href="#tests" class="text-emerald-400 underline">tests</a>.</p>
   </div>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-      <a href="#articulo-empezar-a-invertir-desde-cero" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+
+  <div class="mt-12 bg-cardBg border border-borderBg rounded-2xl p-6 sm:p-8">
+    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Empieza aquí</span>
+    <h3 class="text-2xl font-extrabold text-white mt-2">Ruta recomendada para empezar</h3>
+    <p class="text-sm text-gray-400 leading-relaxed mt-2 max-w-3xl">Si no sabes por dónde empezar, lee las guías en este orden: primero los cimientos y tu seguridad, después los productos y la estrategia, y al final el análisis de empresas.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-6">
+        <a href="#articulo-empezar-a-invertir-desde-cero" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">1</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Empieza desde cero</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Ordena tus finanzas y da los primeros pasos con poco capital.</p>
+        </a>
+        <a href="#articulo-fondo-de-emergencia" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">2</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Crea tu fondo de emergencia</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Tu colchón de seguridad antes de invertir el primer euro.</p>
+        </a>
+        <a href="#articulo-interes-compuesto" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">3</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Entiende el interés compuesto</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">La bola de nieve que hace crecer tu dinero con el tiempo.</p>
+        </a>
+        <a href="#articulo-inflacion-poder-adquisitivo" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">4</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Vence a la inflación</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Por qué el dinero parado pierde poder adquisitivo.</p>
+        </a>
+        <a href="#articulo-perfil-de-riesgo-horizonte" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">5</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Conoce tu perfil de riesgo</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Tu plazo y tu tolerancia mandan sobre tus decisiones.</p>
+        </a>
+        <a href="#articulo-fondos-indexados-vs-etf" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">6</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Fondos indexados o ETF</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Diferencias, costes y fiscalidad básica en España.</p>
+        </a>
+        <a href="#articulo-aportaciones-periodicas-dca" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">7</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Aporta cada mes (DCA)</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Constancia sin intentar adivinar el mercado.</p>
+        </a>
+        <a href="#articulo-diversificacion-vs-concentracion" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">8</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Diversifica con criterio</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Cuándo repartir y cuándo concentrar tu cartera.</p>
+        </a>
+        <a href="#articulo-errores-principiante-estafas" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">9</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Evita errores y estafas</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Señales de alarma que todo principiante debe conocer.</p>
+        </a>
+        <a href="#articulo-analisis-fundamental-5-metricas" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">10</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Analiza empresas: 5 métricas</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Moat, caja, ROIC, balance y margen de seguridad.</p>
+        </a>
+        <a href="#articulo-per-y-ev-ebitda" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">11</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Lee los múltiplos</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">PER y EV/EBITDA sin caer en trampas.</p>
+        </a>
+        <a href="#articulo-como-leer-cuenta-resultados" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">12</span>
+          <h3 class="text-base font-bold text-white mt-3 leading-snug">Lee una cuenta de resultados</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mt-1">Ingresos, márgenes y caja, línea a línea.</p>
+        </a>
+    </div>
+  </div>
+
+  <div class="mt-14">
+    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Artículos y análisis originales</span>
+    <h3 class="text-2xl font-extrabold text-white mt-2">Guías de educación financiera</h3>
+    <p class="text-sm text-gray-400 leading-relaxed mt-2 max-w-3xl">Guías completas, agrupadas por tema, para leer a tu ritmo o seguir la ruta recomendada.</p>
+
+      <div class="mt-12">
+        <h3 class="text-xl font-extrabold text-white">Primeros pasos</h3>
+        <p class="text-sm text-gray-400 mt-1">Si estás empezando, estas dos guías ponen los cimientos.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+          <a href="#articulo-empezar-a-invertir-desde-cero" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Primeros pasos</span>
         <h2 class="text-lg font-bold text-white mt-2 leading-snug">Cómo empezar a invertir desde cero en España con poco capital</h2>
         <p class="text-sm text-gray-400 leading-relaxed mt-2">Ordena tus finanzas, crea tu colchón y da los primeros pasos de inversión con aportaciones pequeñas y criterio.</p>
         <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
         <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
       </a>
-      <a href="#articulo-fondo-de-emergencia" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Finanzas personales</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Fondo de emergencia: cuánto guardar y dónde tenerlo</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">Cuántos meses de gastos guardar, cómo calcularlo con un ejemplo y qué características buscar en el sitio donde lo tengas.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-interes-compuesto" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Conceptos clave</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Interés compuesto explicado con ejemplos: por qué empezar pronto importa</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">La bola de nieve del dinero explicada con números: capital, aportaciones, tiempo y por qué la rentabilidad nunca está garantizada.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-fondos-indexados-vs-etf" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Productos y fiscalidad</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Fondos indexados frente a ETF en España: diferencias y fiscalidad básica</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué distingue a un fondo indexado de un ETF, cómo tributan en España de forma general y qué costes debes comparar.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-aportaciones-periodicas-dca" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Estrategia</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Aportaciones periódicas (DCA): invertir cada mes sin intentar adivinar el mercado</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">Cómo funciona invertir una cantidad fija cada mes, cuándo ayuda, cuándo no y cómo automatizarlo con cabeza.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-analisis-fundamental-5-metricas" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Análisis fundamental</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Las 5 métricas clave del análisis fundamental: moat, FCF, ROIC, balance y margen de seguridad</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">Nuestra forma de estudiar una empresa más allá de la cotización: ventaja competitiva, caja, rentabilidad del capital y precio.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-per-y-ev-ebitda" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Valoración</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">PER y EV/EBITDA sin caer en trampas: cómo leer los múltiplos de valoración</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué miden realmente el PER y el EV/EBITDA, ejemplos con empresas hipotéticas y los errores más comunes al compararlos.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-diversificacion-vs-concentracion" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Estrategia</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Diversificación frente a concentración: cuándo elegir cada estrategia</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">Ventajas y costes de repartir tu dinero frente a concentrarlo, según tu formación, tu tiempo y tu tolerancia al riesgo.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-inflacion-poder-adquisitivo" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Conceptos clave</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Inflación y poder adquisitivo: por qué tu dinero parado pierde valor</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué es la inflación, cómo erosiona tus ahorros con ejemplos numéricos y qué papel juega al decidir dónde guardar tu dinero.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-errores-principiante-estafas" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Seguridad</span>
-        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Errores de principiante y estafas financieras: cómo protegerte</h2>
-        <p class="text-sm text-gray-400 leading-relaxed mt-2">Señales de alarma de estafas, errores típicos al empezar y cómo verificar entidades en los registros oficiales.</p>
-        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
-        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
-      </a>
-      <a href="#articulo-perfil-de-riesgo-horizonte" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+          <a href="#articulo-perfil-de-riesgo-horizonte" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Primeros pasos</span>
         <h2 class="text-lg font-bold text-white mt-2 leading-snug">Perfil de riesgo y horizonte temporal: conócete antes de invertir</h2>
         <p class="text-sm text-gray-400 leading-relaxed mt-2">Capacidad y tolerancia al riesgo no son lo mismo: aprende a relacionar tus objetivos, tus plazos y tus decisiones.</p>
         <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
         <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
       </a>
-      <a href="#articulo-como-leer-cuenta-resultados" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        </div>
+      </div>
+      <div class="mt-12">
+        <h3 class="text-xl font-extrabold text-white">Finanzas personales</h3>
+        <p class="text-sm text-gray-400 mt-1">Colchón, tiempo e inflación: la base antes de elegir productos.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+          <a href="#articulo-fondo-de-emergencia" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Finanzas personales</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Fondo de emergencia: cuánto guardar y dónde tenerlo</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">Cuántos meses de gastos guardar, cómo calcularlo con un ejemplo y qué características buscar en el sitio donde lo tengas.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+          <a href="#articulo-interes-compuesto" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Conceptos clave</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Interés compuesto explicado con ejemplos: por qué empezar pronto importa</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">La bola de nieve del dinero explicada con números: capital, aportaciones, tiempo y por qué la rentabilidad nunca está garantizada.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+          <a href="#articulo-inflacion-poder-adquisitivo" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Conceptos clave</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Inflación y poder adquisitivo: por qué tu dinero parado pierde valor</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué es la inflación, cómo erosiona tus ahorros con ejemplos numéricos y qué papel juega al decidir dónde guardar tu dinero.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+        </div>
+      </div>
+      <div class="mt-12">
+        <h3 class="text-xl font-extrabold text-white">Productos y estrategia</h3>
+        <p class="text-sm text-gray-400 mt-1">Vehículos, aportaciones y cómo repartir tu dinero.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+          <a href="#articulo-fondos-indexados-vs-etf" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Productos y fiscalidad</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Fondos indexados frente a ETF en España: diferencias y fiscalidad básica</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué distingue a un fondo indexado de un ETF, cómo tributan en España de forma general y qué costes debes comparar.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+          <a href="#articulo-aportaciones-periodicas-dca" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Estrategia</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Aportaciones periódicas (DCA): invertir cada mes sin intentar adivinar el mercado</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">Cómo funciona invertir una cantidad fija cada mes, cuándo ayuda, cuándo no y cómo automatizarlo con cabeza.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+          <a href="#articulo-diversificacion-vs-concentracion" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Estrategia</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Diversificación frente a concentración: cuándo elegir cada estrategia</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">Ventajas y costes de repartir tu dinero frente a concentrarlo, según tu formación, tu tiempo y tu tolerancia al riesgo.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+        </div>
+      </div>
+      <div class="mt-12">
+        <h3 class="text-xl font-extrabold text-white">Análisis fundamental</h3>
+        <p class="text-sm text-gray-400 mt-1">Para estudiar empresas con criterio, más allá de la cotización.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+          <a href="#articulo-analisis-fundamental-5-metricas" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Análisis fundamental</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Las 5 métricas clave del análisis fundamental: moat, FCF, ROIC, balance y margen de seguridad</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">Nuestra forma de estudiar una empresa más allá de la cotización: ventaja competitiva, caja, rentabilidad del capital y precio.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+          <a href="#articulo-per-y-ev-ebitda" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Valoración</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">PER y EV/EBITDA sin caer en trampas: cómo leer los múltiplos de valoración</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué miden realmente el PER y el EV/EBITDA, ejemplos con empresas hipotéticas y los errores más comunes al compararlos.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+          <a href="#articulo-como-leer-cuenta-resultados" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Análisis fundamental</span>
         <h2 class="text-lg font-bold text-white mt-2 leading-snug">Cómo leer una cuenta de resultados sin ser contable</h2>
         <p class="text-sm text-gray-400 leading-relaxed mt-2">Ingresos, márgenes, beneficio neto y flujo de caja explicados con una empresa hipotética, línea a línea.</p>
         <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
         <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
       </a>
+        </div>
+      </div>
+      <div class="mt-12">
+        <h3 class="text-xl font-extrabold text-white">Seguridad</h3>
+        <p class="text-sm text-gray-400 mt-1">Protégete de errores típicos y de estafas.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+          <a href="#articulo-errores-principiante-estafas" class="block bg-cardBg border border-borderBg rounded-2xl p-6 hover:border-emerald-500/40 transition tarjeta-guia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Seguridad</span>
+        <h2 class="text-lg font-bold text-white mt-2 leading-snug">Errores de principiante y estafas financieras: cómo protegerte</h2>
+        <p class="text-sm text-gray-400 leading-relaxed mt-2">Señales de alarma de estafas, errores típicos al empezar y cómo verificar entidades en los registros oficiales.</p>
+        <p class="text-xs text-gray-500 mt-4">Equipo de Inversión en Pantalla · 11 de diciembre de 2026</p>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 inline-block">Leer la guía →</span>
+      </a>
+        </div>
+      </div>
   </div>
+
   <div class="bg-cardBg border border-borderBg rounded-2xl p-6 mt-10 max-w-3xl">
     <h2 class="text-lg font-bold text-white">Cómo escribimos estas guías</h2>
     <p class="text-sm text-gray-400 leading-relaxed mt-2">Partimos de conceptos contrastados, ejemplos numéricos sencillos y fuentes oficiales como la CNMV, el Banco de España, la Agencia Tributaria o el INE cuando procede. Actualizamos las guías cuando cambia la normativa o detectamos algo que mejorar. Conoce al equipo y nuestra metodología en <a href="#quienes-somos" class="text-emerald-400 underline">Quiénes somos</a>.</p>
   </div>
-</section>
 
+
+  <div class="mt-16 max-w-4xl mx-auto">
+    <div class="text-center">
+      <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase rounded-full border border-emerald-500/25">Centro de Formación &amp; Glosario</span>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-3">Glosario y formación progresiva</h3>
+      <p class="text-gray-400 text-sm mt-2">Explora nuestros módulos formativos estructurados para dominar desde los conceptos básicos hasta las estrategias avanzadas.</p>
+    </div>
+    <div class="space-y-8 mt-8">
+<!-- SELECTOR DE LOS 3 MÓDULOS DE APRENDIZAJE (ESTILO TEST) -->
+                    <div class="flex flex-wrap justify-center gap-3 mt-6">
+                        <button onclick="selectSubLearn('glosario')" id="btn-sublearn-glosario" class="sublearn-btn px-4 py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-emerald-500 text-black shadow-lg shadow-emerald-500/20">
+                            <i data-lucide="book-open" class="w-4 h-4"></i> Módulo 1: Glosario Financiero
+                        </button>
+                        <button onclick="selectSubLearn('concienciacion')" id="btn-sublearn-concienciacion" class="sublearn-btn px-4 py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-cardBg border border-borderBg text-gray-300 hover:text-white">
+                            <i data-lucide="flame" class="w-4 h-4 text-emerald-400"></i> Módulo 2: ¿Por qué invertir YA?
+                        </button>
+                        <button onclick="selectSubLearn('formacion')" id="btn-sublearn-formacion" class="sublearn-btn px-4 py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-cardBg border border-borderBg text-gray-300 hover:text-white">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Módulo 3: Formación Avanzada Progresiva
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ================= MÓDULO 1: GLOSARIO FINANCIERO ================= -->
+                <div id="sublearn-content-glosario" class="sublearn-content space-y-6">
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle space-y-6">
+                        <div class="flex items-center gap-3 border-b border-borderBg pb-4">
+                            <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
+                                <i data-lucide="book-open" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Módulo 1: Diccionario Financiero (Glosario)</h3>
+                                <p class="text-xs text-gray-400 mt-0.5">Los términos esenciales que todo joven inversor debe dominar a la perfección.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-4">
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">1. Interés Compuesto</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">El fenómeno por el cual los intereses obtenidos en un periodo se suman al capital principal, generando nuevos intereses en los periodos sucesivos. Es la base fundamental para construir riqueza a largo plazo gracias al efecto "bola de nieve".</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">2. Inflación</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">El incremento generalizado y continuo de los precios de los bienes y servicios en una economía durante un periodo de tiempo. Reduce el poder adquisitivo del dinero guardado sin rentabilidad.</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">3. ETF (Exchange Traded Fund)</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">Fondo de inversión cotizado que agrupa una cesta de activos (como las 500 mayores empresas de EE. UU.) y se negocia en bolsa en tiempo real exactamente igual que una acción individual.</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">4. Fondo de Emergencia</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">Una cantidad de dinero equivalente a entre 3 y 6 meses de tus gastos esenciales, guardada en un lugar seguro y de disponibilidad inmediata (como una cuenta remunerada) para imprevistos graves.</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">5. Análisis Fundamental</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">Método de estudio financiero que evalúa la salud económica, los estados contables, los ingresos, deudas y ventajas competitivas de una empresa para determinar su valor real o intrínseco.</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">6. Free Cash Flow (FCF)</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">El dinero real que le queda a una empresa después de pagar todos sus gastos operativos y de inversión en mantenimiento. Es uno de los indicadores más fiables de rentabilidad real.</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">7. ROIC</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">Métrica financiera que mide cuán eficiente y rentable es una empresa asignando el capital a proyectos que generan beneficios reales para sus accionistas.</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">8. PER</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">Ratio de valoración que relaciona el precio actual de cotización de una acción con el beneficio neto por acción que genera la compañía, ayudando a ver si está cara o barata (no hay que fijarse únicamente en el PER para determinar si está cara o barata, hay que analizar muchas más métricas).</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">9. Margen de Seguridad</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">El colchón o diferencia favorable entre el valor intrínseco estimado de una empresa y su precio real de cotización en el mercado bursátil, reduciendo el riesgo de pérdida.</p>
+                            </div>
+                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">10. Dividendos</h4>
+                                <p class="text-xs text-gray-300 leading-relaxed">La parte proporcional de los beneficios netos que una empresa decide repartir periódicamente en efectivo directamente a sus inversores y accionistas. En empresas maduras como PepsiCo o McDonald's suele ser más elevado.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= MÓDULO 2: CONCIENCIACIÓN (POR QUÉ INVERTIR YA) ================= -->
+                <div id="sublearn-content-concienciacion" class="sublearn-content hidden space-y-6">
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-10 rounded-2xl glow-subtle space-y-8">
+                        <div class="flex items-center gap-3 border-b border-borderBg pb-4">
+                            <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
+                                <i data-lucide="flame" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Módulo 2: Concienciación — ¿Por qué debes invertir YA?</h3>
+                                <p class="text-xs text-gray-400 mt-0.5">La psicología del tiempo, el coste de oportunidad real y por qué el dinero quieto en el banco te está empobreciendo.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4"></i> 1. El activo más valioso de tus 20 años no es el dinero, es el tiempo
+                            </h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                A los 20 años tienes algo que ningún capitalista de 50 años puede comprar con todo su dinero: <strong>décadas de margen temporal</strong>. El interés compuesto no es lineal; es exponencial. Una persona que invierte 50 € al mes desde los 20 hasta los 30 años y luego lo deja quieto, acumulará al jubilarse mucho más dinero que alguien que empieza a aportar 150 € al mes desde los 30 hasta los 65 años. Empezar antes significa que el dinero trabaja por ti durante el doble de ciclos de mercado.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+                                <i data-lucide="shield-alert" class="w-4 h-4"></i> 2. La falsa seguridad de la cuenta corriente (El impuesto invisible)
+                            </h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Existe la falsa creencia de que dejar los ahorros en la cuenta del banco o bajo el colchón es "cero riesgo". En realidad, estás asumiendo el riesgo más seguro de todos: <strong>perder poder adquisitivo si la inflación se mantiene</strong>. Con una inflación media histórica del 2.5% o 3% anual, 1.000 € guardados hoy dentro de 15 años podrán comprar un 35% menos de cosas. No invertir es, matemáticamente, decidir ser más pobre cada año.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+                                <i data-lucide="zap" class="w-4 h-4"></i> 3. El coste de oportunidad de esperar "al momento perfecto"
+                            </h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Muchos jóvenes posponen la inversión diciendo: *"Ya empezaré cuando tenga un trabajo estable y gane 3.000 € al mes"*. Este es un error crítico. La clave para empezar a invertir no es la cantidad, sino <strong>el hábito</strong>. Acostumbrarte a apartar una pequeña fracción fija de tus primeros ingresos (ya sean becas, trabajos de verano o sueldos parciales) crea una disciplina mental inquebrantable. Esperar a tener grandes cantidades solo sirve para perder los años de mayor tracción del interés compuesto.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> 4. El decálogo del joven inversor prudente
+                            </h4>
+                            <ul class="list-disc list-inside text-xs text-gray-300 space-y-2 pl-2">
+                                <li><strong>Nunca inviertas dinero que vayas a necesitar en los próximos 3-5 años.</strong> La bolsa a corto plazo es impredecible.</li>
+                                <li><strong>Construye primero tu colchón de seguridad</strong> (3-6 meses de gastos básicos en una cuenta remunerada).</li>
+                                <li><strong>Huye de las modas rápidas y criptomonedas especulativas</strong> sin sentido fundamental.</li>
+                                <li><strong>Automatiza tus aportaciones</strong> el mismo día que ingreses tu nómina o mesada para evitar la tentación de gastarlo.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= MÓDULO 3: FORMACIÓN AVANZADA PROGRESIVA ================= -->
+                <div id="sublearn-content-formacion" class="sublearn-content hidden space-y-6">
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-10 rounded-2xl glow-subtle space-y-8">
+                        <div class="flex items-center gap-3 border-b border-borderBg pb-4">
+                            <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Módulo 3: Formación Avanzada Progresiva</h3>
+                                <p class="text-xs text-gray-400 mt-0.5">Evolución de dificultad estructurada en 4 niveles para pasar de principiante absoluto a inversor con criterio técnico.</p>
+                            </div>
+                        </div>
+
+                        <!-- NIVEL 1 -->
+                        <div class="p-5 bg-darkBg border border-borderBg rounded-xl space-y-3">
+                            <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Nivel 1: Vehículos de Inversión y Costes Ocultos</span>
+                            <h4 class="text-sm font-bold text-white">Entendiendo qué es un TER y por qué las comisiones destruyen rentabilidad</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Cuando compras un producto financiero (fondo de gestión activa, planes de pensiones tradicionales, etc.), pagas comisiones de gestión y depósito. Aunque parezca que un 1.5% o 2% anual es poco, a lo largo de 25 o 30 años ese porcentaje puede devorar <strong>más del 40% de tus beneficios totales</strong> debido al interés compuesto inverso. Aquí es donde los fondos indexados y ETFs de bajo coste (con TER inferiores al 0.20%) marcan una diferencia colosal frente a la banca tradicional.
+                            </p>
+                        </div>
+
+                        <!-- NIVEL 2 -->
+                        <div class="p-5 bg-darkBg border border-borderBg rounded-xl space-y-3">
+                            <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Nivel 2: Diversificación vs. Concentración: Cuándo elegir cada estrategia</span>
+                            <h4 class="text-sm font-bold text-white">Del fondo indexado a la cartera por convicción</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                La <strong>diversificación</strong> es una excelente protección si <strong>no tienes el tiempo o los conocimientos suficientes</strong> para analizar empresas en profundidad. Sin embargo, <strong>estar más concentrado</strong> cuando se tienen los <strong>conocimientos avanzados y el criterio adecuado</strong> no es malo; como muestra el propio enfoque de Warren Buffett, el <strong>90% del portafolio de Berkshire Hathaway está concentrado en apenas 10 activos</strong>.
+                            </p>
+                        </div>
+
+                        <!-- NIVEL 3 -->
+                        <div class="p-5 bg-darkBg border border-borderBg rounded-xl space-y-3">
+                            <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Nivel 3: Ingeniería Fiscal en España (Fondos vs Acciones)</span>
+                            <h4 class="text-sm font-bold text-white">El superpoder del diferimiento fiscal por traspasos</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                En España existe una normativa fiscal única y sumamente ventajosa para los fondos de inversión: <strong>el régimen de diferimiento fiscal por traspasos</strong>. Si tú vendes una acción individual o un ETF cotizado en bolsa para comprar otro activo, Hacienda te obliga a declarar la ganancia en la declaración de la renta (IRPF) de ese mismo año y tributar entre un 19% y un 28%. En cambio, si mueves dinero <em>entre fondos de inversión</em>, el capital se traspasa íntegro sin pasar por caja, permitiendo que el 100% de tus impuestos aplazados sigan generando intereses compuestos durante décadas hasta que decidas retirar el dinero a tu cuenta corriente.
+                            </p>
+                        </div>
+
+                        <!-- NIVEL 4 -->
+                        <div class="p-5 bg-darkBg border border-borderBg rounded-xl space-y-3">
+                            <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Nivel 4: Psicología de Mercado y Gestión de Sesgos</span>
+                            <h4 class="text-sm font-bold text-white">Cómo blindar tu mente ante las caídas bursátiles (Bear Markets)</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                El mayor enemigo de un inversor no es la economía ni la inflación, es su propio espejo. Los sesgos cognitivos como la <strong>aversión a la pérdida</strong> (sentir el doble de dolor al perder 100 € que de alegría al ganarlos) o el <strong>efecto rebaño</strong> (vender asustado cuando todo el mundo vende en las noticias) destruyen patrimonios enteros. La solución avanzada es el diseño de un <em>Plan Financiero Inquebrantable</em>: definir de antemano qué harás cuando el mercado caiga un 30% (mantener el plan y seguir aportando de forma mecánica), eliminando la toma de decisiones emocional en momentos de alta volatilidad.
+                            </p>
+                        </div>
+                    </div>
+                
+
+            
+    </div>
+  </div>
+</section>
         </section>
+
         <!-- ===== SECCIÓN: articulo-empezar-a-invertir-desde-cero (visible, sin JavaScript) ===== -->
         <article id="articulo-empezar-a-invertir-desde-cero" class="seccion-principal oculta">
 
@@ -720,10 +1009,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Primeros pasos</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Primeros pasos</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Cómo empezar a invertir desde cero en España con poco capital</h2>
@@ -839,10 +1128,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Finanzas personales</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Finanzas personales</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Fondo de emergencia: cuánto guardar y dónde tenerlo</h2>
@@ -962,10 +1251,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Conceptos clave</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Conceptos clave</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Interés compuesto explicado con ejemplos: por qué empezar pronto importa</h2>
@@ -1085,10 +1374,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Productos y fiscalidad</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Productos y fiscalidad</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Fondos indexados frente a ETF en España: diferencias y fiscalidad básica</h2>
@@ -1211,10 +1500,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Estrategia</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Estrategia</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Aportaciones periódicas (DCA): invertir cada mes sin intentar adivinar el mercado</h2>
@@ -1309,10 +1598,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Análisis fundamental</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Análisis fundamental</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Las 5 métricas clave del análisis fundamental: moat, FCF, ROIC, balance y margen de seguridad</h2>
@@ -1399,10 +1688,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Valoración</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Valoración</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">PER y EV/EBITDA sin caer en trampas: cómo leer los múltiplos de valoración</h2>
@@ -1489,10 +1778,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Estrategia</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Estrategia</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Diversificación frente a concentración: cuándo elegir cada estrategia</h2>
@@ -1593,10 +1882,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Conceptos clave</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Conceptos clave</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Inflación y poder adquisitivo: por qué tu dinero parado pierde valor</h2>
@@ -1704,10 +1993,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Seguridad</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Seguridad</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Errores de principiante y estafas financieras: cómo protegerte</h2>
@@ -1828,10 +2117,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Primeros pasos</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Primeros pasos</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Perfil de riesgo y horizonte temporal: conócete antes de invertir</h2>
@@ -1949,10 +2238,10 @@
 <section class="tarjeta-lectura prosa-articulo">
   <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
     <a href="#inicio" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
-    <a href="#articulos" class="hover:text-emerald-400">Artículos</a> <span class="mx-1">/</span>
+    <a href="#aprende" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
     <span class="text-gray-300">Análisis fundamental</span>
   </nav>
-  <a href="#articulos" class="btn-volver">← Volver a artículos</a>
+  <a href="#aprende" class="btn-volver">← Volver a Aprende</a>
   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Análisis fundamental</p>
   <article>
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Cómo leer una cuenta de resultados sin ser contable</h2>
@@ -3233,195 +3522,7 @@
                 </div>
             </div>
         </section>
-        <!-- ===== SECCIÓN: aprende (visible, sin JavaScript) ===== -->
-        <section id="aprende" class="py-16 seccion-principal oculta">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-                
-                <!-- CABECERA DE LA PESTAÑA APRENDE -->
-                <div class="text-center">
-                    <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase rounded-full border border-emerald-500/25">Centro de Formación & Glosario</span>
-                    <h2 class="text-3xl font-extrabold text-white mt-3">Aprende a Invertir con Criterio</h2>
-                    <p class="text-gray-400 text-sm mt-2">Explora nuestros módulos formativos estructurados para dominar desde los conceptos básicos hasta las estrategias avanzadas.</p>
-
-                    <!-- SELECTOR DE LOS 3 MÓDULOS DE APRENDIZAJE (ESTILO TEST) -->
-                    <div class="flex flex-wrap justify-center gap-3 mt-6">
-                        <button onclick="selectSubLearn('glosario')" id="btn-sublearn-glosario" class="sublearn-btn px-4 py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-emerald-500 text-black shadow-lg shadow-emerald-500/20">
-                            <i data-lucide="book-open" class="w-4 h-4"></i> Módulo 1: Glosario Financiero
-                        </button>
-                        <button onclick="selectSubLearn('concienciacion')" id="btn-sublearn-concienciacion" class="sublearn-btn px-4 py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-cardBg border border-borderBg text-gray-300 hover:text-white">
-                            <i data-lucide="flame" class="w-4 h-4 text-emerald-400"></i> Módulo 2: ¿Por qué invertir YA?
-                        </button>
-                        <button onclick="selectSubLearn('formacion')" id="btn-sublearn-formacion" class="sublearn-btn px-4 py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-cardBg border border-borderBg text-gray-300 hover:text-white">
-                            <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Módulo 3: Formación Avanzada Progresiva
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ================= MÓDULO 1: GLOSARIO FINANCIERO ================= -->
-                <div id="sublearn-content-glosario" class="sublearn-content space-y-6">
-                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle space-y-6">
-                        <div class="flex items-center gap-3 border-b border-borderBg pb-4">
-                            <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
-                                <i data-lucide="book-open" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Módulo 1: Diccionario Financiero (Glosario)</h3>
-                                <p class="text-xs text-gray-400 mt-0.5">Los términos esenciales que todo joven inversor debe dominar a la perfección.</p>
-                            </div>
-                        </div>
-
-                        <div class="grid gap-4">
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">1. Interés Compuesto</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">El fenómeno por el cual los intereses obtenidos en un periodo se suman al capital principal, generando nuevos intereses en los periodos sucesivos. Es la base fundamental para construir riqueza a largo plazo gracias al efecto "bola de nieve".</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">2. Inflación</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">El incremento generalizado y continuo de los precios de los bienes y servicios en una economía durante un periodo de tiempo. Reduce el poder adquisitivo del dinero guardado sin rentabilidad.</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">3. ETF (Exchange Traded Fund)</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">Fondo de inversión cotizado que agrupa una cesta de activos (como las 500 mayores empresas de EE. UU.) y se negocia en bolsa en tiempo real exactamente igual que una acción individual.</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">4. Fondo de Emergencia</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">Una cantidad de dinero equivalente a entre 3 y 6 meses de tus gastos esenciales, guardada en un lugar seguro y de disponibilidad inmediata (como una cuenta remunerada) para imprevistos graves.</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">5. Análisis Fundamental</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">Método de estudio financiero que evalúa la salud económica, los estados contables, los ingresos, deudas y ventajas competitivas de una empresa para determinar su valor real o intrínseco.</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">6. Free Cash Flow (FCF)</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">El dinero real que le queda a una empresa después de pagar todos sus gastos operativos y de inversión en mantenimiento. Es uno de los indicadores más fiables de rentabilidad real.</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">7. ROIC</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">Métrica financiera que mide cuán eficiente y rentable es una empresa asignando el capital a proyectos que generan beneficios reales para sus accionistas.</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">8. PER</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">Ratio de valoración que relaciona el precio actual de cotización de una acción con el beneficio neto por acción que genera la compañía, ayudando a ver si está cara o barata (no hay que fijarse únicamente en el PER para determinar si está cara o barata, hay que analizar muchas más métricas).</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">9. Margen de Seguridad</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">El colchón o diferencia favorable entre el valor intrínseco estimado de una empresa y su precio real de cotización en el mercado bursátil, reduciendo el riesgo de pérdida.</p>
-                            </div>
-                            <div class="bg-darkBg border border-borderBg p-5 rounded-xl">
-                                <h4 class="text-base font-bold text-emerald-400 mb-1">10. Dividendos</h4>
-                                <p class="text-xs text-gray-300 leading-relaxed">La parte proporcional de los beneficios netos que una empresa decide repartir periódicamente en efectivo directamente a sus inversores y accionistas. En empresas maduras como PepsiCo o McDonald's suele ser más elevado.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ================= MÓDULO 2: CONCIENCIACIÓN (POR QUÉ INVERTIR YA) ================= -->
-                <div id="sublearn-content-concienciacion" class="sublearn-content hidden space-y-6">
-                    <div class="bg-cardBg border border-borderBg p-6 sm:p-10 rounded-2xl glow-subtle space-y-8">
-                        <div class="flex items-center gap-3 border-b border-borderBg pb-4">
-                            <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
-                                <i data-lucide="flame" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Módulo 2: Concienciación — ¿Por qué debes invertir YA?</h3>
-                                <p class="text-xs text-gray-400 mt-0.5">La psicología del tiempo, el coste de oportunidad real y por qué el dinero quieto en el banco te está empobreciendo.</p>
-                            </div>
-                        </div>
-
-                        <div class="space-y-4">
-                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
-                                <i data-lucide="clock" class="w-4 h-4"></i> 1. El activo más valioso de tus 20 años no es el dinero, es el tiempo
-                            </h4>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                A los 20 años tienes algo que ningún capitalista de 50 años puede comprar con todo su dinero: <strong>décadas de margen temporal</strong>. El interés compuesto no es lineal; es exponencial. Una persona que invierte 50 € al mes desde los 20 hasta los 30 años y luego lo deja quieto, acumulará al jubilarse mucho más dinero que alguien que empieza a aportar 150 € al mes desde los 30 hasta los 65 años. Empezar antes significa que el dinero trabaja por ti durante el doble de ciclos de mercado.
-                            </p>
-                        </div>
-
-                        <div class="space-y-4">
-                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
-                                <i data-lucide="shield-alert" class="w-4 h-4"></i> 2. La falsa seguridad de la cuenta corriente (El impuesto invisible)
-                            </h4>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                Existe la falsa creencia de que dejar los ahorros en la cuenta del banco o bajo el colchón es "cero riesgo". En realidad, estás asumiendo el riesgo más seguro de todos: <strong>perder poder adquisitivo si la inflación se mantiene</strong>. Con una inflación media histórica del 2.5% o 3% anual, 1.000 € guardados hoy dentro de 15 años podrán comprar un 35% menos de cosas. No invertir es, matemáticamente, decidir ser más pobre cada año.
-                            </p>
-                        </div>
-
-                        <div class="space-y-4">
-                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
-                                <i data-lucide="zap" class="w-4 h-4"></i> 3. El coste de oportunidad de esperar "al momento perfecto"
-                            </h4>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                Muchos jóvenes posponen la inversión diciendo: *"Ya empezaré cuando tenga un trabajo estable y gane 3.000 € al mes"*. Este es un error crítico. La clave para empezar a invertir no es la cantidad, sino <strong>el hábito</strong>. Acostumbrarte a apartar una pequeña fracción fija de tus primeros ingresos (ya sean becas, trabajos de verano o sueldos parciales) crea una disciplina mental inquebrantable. Esperar a tener grandes cantidades solo sirve para perder los años de mayor tracción del interés compuesto.
-                            </p>
-                        </div>
-
-                        <div class="space-y-4">
-                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
-                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> 4. El decálogo del joven inversor prudente
-                            </h4>
-                            <ul class="list-disc list-inside text-xs text-gray-300 space-y-2 pl-2">
-                                <li><strong>Nunca inviertas dinero que vayas a necesitar en los próximos 3-5 años.</strong> La bolsa a corto plazo es impredecible.</li>
-                                <li><strong>Construye primero tu colchón de seguridad</strong> (3-6 meses de gastos básicos en una cuenta remunerada).</li>
-                                <li><strong>Huye de las modas rápidas y criptomonedas especulativas</strong> sin sentido fundamental.</li>
-                                <li><strong>Automatiza tus aportaciones</strong> el mismo día que ingreses tu nómina o mesada para evitar la tentación de gastarlo.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ================= MÓDULO 3: FORMACIÓN AVANZADA PROGRESIVA ================= -->
-                <div id="sublearn-content-formacion" class="sublearn-content hidden space-y-6">
-                    <div class="bg-cardBg border border-borderBg p-6 sm:p-10 rounded-2xl glow-subtle space-y-8">
-                        <div class="flex items-center gap-3 border-b border-borderBg pb-4">
-                            <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
-                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Módulo 3: Formación Avanzada Progresiva</h3>
-                                <p class="text-xs text-gray-400 mt-0.5">Evolución de dificultad estructurada en 4 niveles para pasar de principiante absoluto a inversor con criterio técnico.</p>
-                            </div>
-                        </div>
-
-                        <!-- NIVEL 1 -->
-                        <div class="p-5 bg-darkBg border border-borderBg rounded-xl space-y-3">
-                            <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Nivel 1: Vehículos de Inversión y Costes Ocultos</span>
-                            <h4 class="text-sm font-bold text-white">Entendiendo qué es un TER y por qué las comisiones destruyen rentabilidad</h4>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                Cuando compras un producto financiero (fondo de gestión activa, planes de pensiones tradicionales, etc.), pagas comisiones de gestión y depósito. Aunque parezca que un 1.5% o 2% anual es poco, a lo largo de 25 o 30 años ese porcentaje puede devorar <strong>más del 40% de tus beneficios totales</strong> debido al interés compuesto inverso. Aquí es donde los fondos indexados y ETFs de bajo coste (con TER inferiores al 0.20%) marcan una diferencia colosal frente a la banca tradicional.
-                            </p>
-                        </div>
-
-                        <!-- NIVEL 2 -->
-                        <div class="p-5 bg-darkBg border border-borderBg rounded-xl space-y-3">
-                            <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Nivel 2: Diversificación vs. Concentración: Cuándo elegir cada estrategia</span>
-                            <h4 class="text-sm font-bold text-white">Del fondo indexado a la cartera por convicción</h4>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                La <strong>diversificación</strong> es una excelente protección si <strong>no tienes el tiempo o los conocimientos suficientes</strong> para analizar empresas en profundidad. Sin embargo, <strong>estar más concentrado</strong> cuando se tienen los <strong>conocimientos avanzados y el criterio adecuado</strong> no es malo; como muestra el propio enfoque de Warren Buffett, el <strong>90% del portafolio de Berkshire Hathaway está concentrado en apenas 10 activos</strong>.
-                            </p>
-                        </div>
-
-                        <!-- NIVEL 3 -->
-                        <div class="p-5 bg-darkBg border border-borderBg rounded-xl space-y-3">
-                            <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Nivel 3: Ingeniería Fiscal en España (Fondos vs Acciones)</span>
-                            <h4 class="text-sm font-bold text-white">El superpoder del diferimiento fiscal por traspasos</h4>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                En España existe una normativa fiscal única y sumamente ventajosa para los fondos de inversión: <strong>el régimen de diferimiento fiscal por traspasos</strong>. Si tú vendes una acción individual o un ETF cotizado en bolsa para comprar otro activo, Hacienda te obliga a declarar la ganancia en la declaración de la renta (IRPF) de ese mismo año y tributar entre un 19% y un 28%. En cambio, si mueves dinero <em>entre fondos de inversión</em>, el capital se traspasa íntegro sin pasar por caja, permitiendo que el 100% de tus impuestos aplazados sigan generando intereses compuestos durante décadas hasta que decidas retirar el dinero a tu cuenta corriente.
-                            </p>
-                        </div>
-
-                        <!-- NIVEL 4 -->
-                        <div class="p-5 bg-darkBg border border-borderBg rounded-xl space-y-3">
-                            <span class="inline-block px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Nivel 4: Psicología de Mercado y Gestión de Sesgos</span>
-                            <h4 class="text-sm font-bold text-white">Cómo blindar tu mente ante las caídas bursátiles (Bear Markets)</h4>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                El mayor enemigo de un inversor no es la economía ni la inflación, es su propio espejo. Los sesgos cognitivos como la <strong>aversión a la pérdida</strong> (sentir el doble de dolor al perder 100 € que de alegría al ganarlos) o el <strong>efecto rebaño</strong> (vender asustado cuando todo el mundo vende en las noticias) destruyen patrimonios enteros. La solución avanzada es el diseño de un <em>Plan Financiero Inquebrantable</em>: definir de antemano qué harás cuando el mercado caiga un 30% (mantener el plan y seguir aportando de forma mecánica), eliminando la toma de decisiones emocional en momentos de alta volatilidad.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
+        
         <!-- ===== SECCIÓN: quienes-somos (visible, sin JavaScript) ===== -->
         <section id="quienes-somos" class="py-16 seccion-principal oculta">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -3678,7 +3779,7 @@
                     </a>
                 </div>
                 <div class="text-center mt-10">
-                    <a href="#articulos" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-black font-bold px-6 py-3 rounded-xl transition text-sm">Ver todas las guías</a>
+                    <a href="#aprende" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-black font-bold px-6 py-3 rounded-xl transition text-sm">Ver todas las guías</a>
                 </div>
             </div>
         </section>
@@ -3839,7 +3940,7 @@
 
             <!-- ENLACES LEGALES OBLIGATORIOS PARA GOOGLE ADSENSE -->
             <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 mb-6 text-xs font-semibold text-gray-300 border-b border-borderBg pb-6">
-                <a href="#articulos" class="hover:text-emerald-400 transition">Artículos</a>
+                <a href="#aprende" class="hover:text-emerald-400 transition">Aprende</a>
                 <a href="#quienes-somos" class="hover:text-emerald-400 transition">Quiénes somos</a>
                 <a href="#contacto" class="hover:text-emerald-400 transition">Contacto</a>
                 <a href="#privacidad" class="hover:text-emerald-400 transition">Política de Privacidad</a>
@@ -4673,10 +4774,10 @@
     </script>
 
 
-    <!-- ENRUTADO v3: secciones separadas, una visible cada vez -->
+    <!-- ENRUTADO v4: secciones separadas, una visible cada vez. #articulos (enlace antiguo) lleva a Aprende. -->
     <script>
     (function () {
-        var PRINCIPALES = ['inicio','articulos','herramientas','tests','aprende','quienes-somos',
+        var PRINCIPALES = ['inicio','aprende','herramientas','tests','quienes-somos',
             'contacto','privacidad','cookies','aviso-legal','faq',
             'articulo-empezar-a-invertir-desde-cero','articulo-fondo-de-emergencia',
             'articulo-interes-compuesto','articulo-fondos-indexados-vs-etf',
@@ -4684,19 +4785,31 @@
             'articulo-per-y-ev-ebitda','articulo-diversificacion-vs-concentracion',
             'articulo-inflacion-poder-adquisitivo','articulo-errores-principiante-estafas',
             'articulo-perfil-de-riesgo-horizonte','articulo-como-leer-cuenta-resultados'];
+        var ALIAS = { 'articulos': 'aprende' };
         var ANCLAS_INICIO = ['calculadora','cafe-vs-inversion','hero','aprende-resumen'];
         var TITULOS = {
             'inicio': 'Inversión en Pantalla | Educación Financiera e Interés Compuesto para Jóvenes',
-            'articulos': 'Artículos y guías de educación financiera | Inversión en Pantalla',
+            'aprende': 'Aprende a invertir con criterio: guías, glosario y formación | Inversión en Pantalla',
             'herramientas': 'Herramientas financieras interactivas | Inversión en Pantalla',
             'tests': 'Tests de inversión | Inversión en Pantalla',
-            'aprende': 'Aprende a invertir con criterio | Inversión en Pantalla',
             'quienes-somos': 'Quiénes somos | Inversión en Pantalla',
             'contacto': 'Contacto | Inversión en Pantalla',
             'privacidad': 'Política de Privacidad | Inversión en Pantalla',
             'cookies': 'Política de Cookies | Inversión en Pantalla',
             'aviso-legal': 'Aviso Legal y Condiciones de Uso | Inversión en Pantalla',
             'faq': 'Preguntas frecuentes | Inversión en Pantalla'
+        };
+        var DESCRIPCIONES = {
+            'inicio': 'Educación financiera gratuita para jóvenes: calculadora de interés compuesto, herramientas interactivas, tests y guías de análisis fundamental para aprender a invertir con criterio en España.',
+            'aprende': 'Guías completas de educación financiera, glosario y formación progresiva para jóvenes en España: primeros pasos, fondos indexados, análisis fundamental y seguridad frente a estafas.',
+            'herramientas': 'Simulador de cartera, calculadora FIRE, inflación, coste de oportunidad y más herramientas gratuitas de educación financiera.',
+            'tests': 'Tests gratuitos de perfil de riesgo, conocimientos de bolsa y psicología del inversor para jóvenes que empiezan a invertir.',
+            'quienes-somos': 'Somos tres estudiantes universitarios que creamos Inversión en Pantalla para acercar la educación financiera a los jóvenes.',
+            'contacto': 'Contacta con el equipo de Inversión en Pantalla por correo o formulario para dudas educativas sobre inversión y finanzas personales.',
+            'privacidad': 'Cómo trata Inversión en Pantalla tus datos personales: responsable, finalidades, proveedores, cookies con consentimiento y tus derechos RGPD.',
+            'cookies': 'Qué cookies usa Inversión en Pantalla, cuáles necesitan tu consentimiento y cómo aceptarlas, rechazarlas o borrarlas.',
+            'aviso-legal': 'Aviso legal de Inversión en Pantalla: finalidad educativa, descargo de responsabilidad CNMV, enlaces promocionales y propiedad intelectual.',
+            'faq': 'Preguntas frecuentes sobre Inversión en Pantalla y cómo enviarnos tus dudas de educación financiera.'
         };
         function mostrar(id) {
             PRINCIPALES.forEach(function (clave) {
@@ -4710,14 +4823,26 @@
                 titulo = h ? h.textContent.trim() + ' | Inversión en Pantalla' : TITULOS['inicio'];
             }
             document.title = titulo;
+            var descripcion = DESCRIPCIONES[id] || DESCRIPCIONES['inicio'];
+            ['metaDescription','ogDescription','twitterDescription'].forEach(function (mid) {
+                var meta = document.getElementById(mid);
+                if (meta) meta.setAttribute('content', descripcion);
+            });
+            ['ogTitle','twitterTitle'].forEach(function (mid) {
+                var meta = document.getElementById(mid);
+                if (meta) meta.setAttribute('content', titulo);
+            });
             document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
-                a.classList.toggle('nav-activo', a.getAttribute('href') === '#' + id);
+                var href = a.getAttribute('href');
+                var activo = href === '#' + id || (id.indexOf('articulo-') === 0 && href === '#aprende');
+                a.classList.toggle('nav-activo', activo);
             });
         }
         function enrutar() {
             try {
                 var clave = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
                 if (!clave) { mostrar('inicio'); return; }
+                if (ALIAS[clave]) clave = ALIAS[clave];
                 if (PRINCIPALES.indexOf(clave) !== -1) {
                     mostrar(clave);
                     window.scrollTo(0, 0);
