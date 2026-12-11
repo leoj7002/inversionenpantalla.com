@@ -202,8 +202,10 @@
         header nav a.nav-activo { color:#34d399 !important; text-shadow: 0 0 14px rgba(52,211,153,.35); }
         .tarjeta-guia:hover { border-color: rgba(52,211,153,.65) !important;
             box-shadow: 0 18px 40px -16px rgba(16,185,129,.45); }
-        #aprende .tarjeta-guia > span:first-child { background: linear-gradient(135deg,#10b981,#34d399);
+        /* v12: degradado solo en los círculos numerados de la ruta, nunca en las etiquetas de categoría */
+        #aprende .tarjeta-guia > span.numero-ruta:first-child { background: linear-gradient(135deg,#10b981,#34d399);
             box-shadow: 0 6px 18px -6px rgba(16,185,129,.7); }
+        #aprende .tarjeta-guia > span.text-emerald-400:first-child { background: transparent; box-shadow: none; }
         #hero .group { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
         #hero .group:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(0,0,0,.7); }
         #calculadora .glow-subtle { box-shadow: 0 18px 45px -20px rgba(16,185,129,.28); }
@@ -543,67 +545,67 @@
     <p class="text-sm text-gray-400 leading-relaxed mt-2 max-w-3xl">Si no sabes por dónde empezar, lee las guías en este orden: primero los cimientos y tu seguridad, después los productos y la estrategia, y al final el análisis de empresas.</p>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-6">
         <a href="#articulo-empezar-a-invertir-desde-cero" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">1</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">1</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Empieza desde cero</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Ordena tus finanzas y da los primeros pasos con poco capital.</p>
         </a>
         <a href="#articulo-fondo-de-emergencia" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">2</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">2</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Crea tu fondo de emergencia</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Tu colchón de seguridad antes de invertir el primer euro.</p>
         </a>
         <a href="#articulo-interes-compuesto" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">3</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">3</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Entiende el interés compuesto</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">La bola de nieve que hace crecer tu dinero con el tiempo.</p>
         </a>
         <a href="#articulo-inflacion-poder-adquisitivo" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">4</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">4</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Vence a la inflación</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Por qué el dinero parado pierde poder adquisitivo.</p>
         </a>
         <a href="#articulo-perfil-de-riesgo-horizonte" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">5</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">5</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Conoce tu perfil de riesgo</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Tu plazo y tu tolerancia mandan sobre tus decisiones.</p>
         </a>
         <a href="#articulo-fondos-indexados-vs-etf" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">6</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">6</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Fondos indexados o ETF</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Diferencias, costes y fiscalidad básica en España.</p>
         </a>
         <a href="#articulo-aportaciones-periodicas-dca" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">7</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">7</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Aporta cada mes (DCA)</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Constancia sin intentar adivinar el mercado.</p>
         </a>
         <a href="#articulo-diversificacion-vs-concentracion" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">8</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">8</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Diversifica con criterio</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Cuándo repartir y cuándo concentrar tu cartera.</p>
         </a>
         <a href="#articulo-que-hacer-cuando-la-bolsa-cae" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">9</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">9</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Qué hacer si la bolsa cae fuerte</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Calma, plan y compras con descuento sin hacer locuras.</p>
         </a>
         <a href="#articulo-errores-principiante-estafas" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">10</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">10</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Evita errores y estafas</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Señales de alarma que todo principiante debe conocer.</p>
         </a>
         <a href="#articulo-analisis-fundamental-5-metricas" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">11</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">11</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Analiza empresas: 5 métricas</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Moat, caja, ROIC, balance y margen de seguridad.</p>
         </a>
         <a href="#articulo-per-y-ev-ebitda" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">12</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">12</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Lee los múltiplos</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">PER y EV/EBITDA sin caer en trampas.</p>
         </a>
         <a href="#articulo-como-leer-cuenta-resultados" class="block bg-darkBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/50 transition tarjeta-guia">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">13</span>
+          <span class="numero-ruta inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 text-black text-sm font-extrabold">13</span>
           <h3 class="text-base font-bold text-white mt-3 leading-snug">Lee una cuenta de resultados</h3>
           <p class="text-sm text-gray-400 leading-relaxed mt-1">Ingresos, márgenes y caja, línea a línea.</p>
         </a>
