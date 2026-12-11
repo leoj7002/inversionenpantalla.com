@@ -181,18 +181,32 @@
         .tv-ticker-wrapper iframe { min-height: 40px !important; }
         section[id], article[id] { scroll-margin-top: 104px; }
         .tarjeta-guia p { font-size: .93rem; }
-        .fundamentos-grid > div { height: 100%; }
-        @media (min-width: 1024px) {
-            .fundamentos-grid { grid-template-columns: repeat(6, minmax(0,1fr)); }
-            .fundamentos-grid > div:nth-child(-n+3) { grid-column: span 2; }
-            .fundamentos-grid > div:nth-child(n+4) { grid-column: span 3; }
-        }
         .termino-glosario { transition: border-color .18s ease, transform .18s ease; }
         .termino-glosario:hover { border-color: rgba(16,185,129,.45); transform: translateY(-2px); }
         .termino-glosario h4 { color:#fff; }
         footer .aviso-cnmv p { font-size: .86rem; line-height: 1.75; color:#c3cede; }
         .btn-principal { min-height: 48px; }
         .btn-secundario { min-height: 48px; }
+
+        /* ===== v6: chispa seria, inicio ligero, tickers arriba ===== */
+        .tv-ticker-wrapper { min-height: 42px; opacity: .96; border-bottom: 1px solid #1f293d; background: rgba(11,15,23,.92); }
+        .tv-ticker-wrapper iframe { min-height: 42px !important; }
+        .hero-v6::after { content:""; position:absolute; inset:auto -10% -55% -10%; height:70%;
+            background: radial-gradient(ellipse 55% 60% at 50% 100%, rgba(16,185,129,.20), rgba(16,185,129,0) 70%);
+            pointer-events:none; }
+        .btn-principal { background: linear-gradient(135deg,#10b981,#34d399) !important;
+            box-shadow: 0 10px 28px -10px rgba(16,185,129,.55); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-principal:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(16,185,129,.65); }
+        #resTotal, #cafeTotalInvertido { color:#34d399 !important; text-shadow: 0 0 22px rgba(52,211,153,.35); }
+        #resInterest { color:#5eead4 !important; }
+        header nav a.nav-activo { color:#34d399 !important; text-shadow: 0 0 14px rgba(52,211,153,.35); }
+        .tarjeta-guia:hover { border-color: rgba(52,211,153,.65) !important;
+            box-shadow: 0 18px 40px -16px rgba(16,185,129,.45); }
+        #aprende .tarjeta-guia > span:first-child { background: linear-gradient(135deg,#10b981,#34d399);
+            box-shadow: 0 6px 18px -6px rgba(16,185,129,.7); }
+        #hero .group { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+        #hero .group:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(0,0,0,.7); }
+        #calculadora .glow-subtle { box-shadow: 0 18px 45px -20px rgba(16,185,129,.28); }
     </style>
     <noscript><style>.seccion-principal.oculta{display:block !important;}</style></noscript>
 </head>
@@ -224,6 +238,7 @@
                         <a href="#herramientas" onclick="selectSubTool('calculadora-inflacion');" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="trending-down" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Calculadora de Inflación</a>
                         <a href="#herramientas" onclick="selectSubTool('simulador-historico');" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="history" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Simulador Histórico Gigantes</a>
                         <a href="#herramientas" onclick="selectSubTool('coste-oportunidad');" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="clock" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Coste de Oportunidad</a>
+                        <a href="#cafe-vs-inversion" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="coffee" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Café vs Inversión</a>
                     </div>
                 </div>
                 <a href="#tests" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i> Tests</a>
@@ -262,13 +277,47 @@
 
     </header>
 
+            <!-- TICKER TRADINGVIEW (arriba del todo, bajo la cabecera) -->
+        <div class="w-full bg-darkBg/60 border-y border-borderBg tv-ticker-wrapper" aria-hidden="true">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+                {
+                "symbols": [
+                    { "proName": "FOREXCOM:SPXUSD", "title": "S&P 500" },
+                    { "proName": "FOREXCOM:NSXUSD", "title": "NASDAQ" },
+                    { "proName": "FOREXCOM:DJI", "title": "Dow Jones" },
+                    { "proName": "NASDAQ:META", "title": "Meta" },
+                    { "proName": "NASDAQ:GOOGL", "title": "Google" },
+                    { "proName": "NASDAQ:NVDA", "title": "Nvidia" },
+                    { "proName": "NASDAQ:MSFT", "title": "Microsoft" },
+                    { "proName": "NYSE:UBER", "title": "Uber" },
+                    { "proName": "NASDAQ:NXT", "title": "Nextpower" },
+                    { "proName": "NASDAQ:MU", "title": "Micron" },
+                    { "proName": "NASDAQ:AAPL", "title": "Apple" },
+                    { "proName": "NASDAQ:TSLA", "title": "Tesla" },
+                    { "proName": "NASDAQ:AMZN", "title": "Amazon" },
+                    { "proName": "NASDAQ:NFLX", "title": "Netflix" },
+                    { "proName": "NASDAQ:PEP", "title": "PepsiCo" },
+                    { "proName": "NYSE:MCD", "title": "McDonald's" }
+                ],
+                "showSymbolLogo": true,
+                "isTransparent": true,
+                "displayMode": "adaptive",
+                "colorTheme": "dark",
+                "locale": "es"
+                }
+                </script>
+            </div>
+        </div>
+
     <main class="flex-grow">
 
         <!-- ===== SECCIÓN: inicio (visible, sin JavaScript) ===== -->
         <section id="inicio" class="seccion-principal">
             <!-- HERO SECTION -->
-            <section id="hero" class="relative pt-12 pb-20 overflow-hidden">
-                <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.15),rgba(255,255,255,0))]"></div>
+            <section id="hero" class="relative pt-12 pb-14 overflow-hidden hero-v6">
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.26),rgba(255,255,255,0))]"></div>
                 
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div class="text-center max-w-4xl mx-auto mb-12">
@@ -349,67 +398,8 @@
                         </div>
                     </div>
 
-                    <div class="grid md:grid-cols-3 gap-6 mt-12">
-                        <div class="bg-cardBg/60 border border-borderBg p-6 rounded-2xl hover:border-emerald-500/40 transition-all">
-                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mb-4">
-                                <i data-lucide="flame" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Vence a la Inflación</h3>
-                            <p class="text-sm text-gray-400">Si dejas 1.000 € guardados durante 10 años con una inflación media del 3%, tu dinero perderá casi un 25% de su valor real de compra.</p>
-                        </div>
-
-                        <div class="bg-cardBg/60 border border-borderBg p-6 rounded-2xl hover:border-emerald-500/40 transition-all">
-                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mb-4">
-                                <i data-lucide="zap" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Efecto Bola de Nieve</h3>
-                            <p class="text-sm text-gray-400">El interés compuesto no solo genera ganancias sobre tu capital inicial, sino sobre los propios beneficios que vas acumulando año tras año.</p>
-                        </div>
-
-                        <div class="bg-cardBg/60 border border-borderBg p-6 rounded-2xl hover:border-emerald-500/40 transition-all">
-                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mb-4">
-                                <i data-lucide="shield-check" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Independencia Financiera</h3>
-                            <p class="text-sm text-gray-400">Aprender a invertir bien mediante metodologías pasivas diversificadas reduce el riesgo y construye la base para tu estabilidad futura.</p>
-                        </div>
-                    </div>
                 </div>
             </section>
-
-            <!-- TICKER TRADINGVIEW (discreto, bajo el hero) --><!-- TICKER TRADINGVIEW -->
-        <div class="w-full bg-darkBg/60 border-y border-borderBg tv-ticker-wrapper" aria-hidden="true">
-            <div class="tradingview-widget-container">
-                <div class="tradingview-widget-container__widget"></div>
-                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-                {
-                "symbols": [
-                    { "proName": "FOREXCOM:SPXUSD", "title": "S&P 500" },
-                    { "proName": "FOREXCOM:NSXUSD", "title": "NASDAQ" },
-                    { "proName": "FOREXCOM:DJI", "title": "Dow Jones" },
-                    { "proName": "NASDAQ:META", "title": "Meta" },
-                    { "proName": "NASDAQ:GOOGL", "title": "Google" },
-                    { "proName": "NASDAQ:NVDA", "title": "Nvidia" },
-                    { "proName": "NASDAQ:MSFT", "title": "Microsoft" },
-                    { "proName": "NYSE:UBER", "title": "Uber" },
-                    { "proName": "NASDAQ:NXT", "title": "Nextpower" },
-                    { "proName": "NASDAQ:MU", "title": "Micron" },
-                    { "proName": "NASDAQ:AAPL", "title": "Apple" },
-                    { "proName": "NASDAQ:TSLA", "title": "Tesla" },
-                    { "proName": "NASDAQ:AMZN", "title": "Amazon" },
-                    { "proName": "NASDAQ:NFLX", "title": "Netflix" },
-                    { "proName": "NASDAQ:PEP", "title": "PepsiCo" },
-                    { "proName": "NYSE:MCD", "title": "McDonald's" }
-                ],
-                "showSymbolLogo": true,
-                "isTransparent": true,
-                "displayMode": "adaptive",
-                "colorTheme": "dark",
-                "locale": "es"
-                }
-                </script>
-            </div>
-        </div>
 
             <!-- CALCULATOR SECTION -->
             <section id="calculadora" class="py-16 bg-gradient-to-b from-transparent via-cardBg/30 to-transparent border-y border-borderBg">
@@ -514,120 +504,17 @@
                 </div>
             </section>
 
-            <!-- SECCIÓN: CAFÉ VS INVERSIÓN -->
-            <section id="cafe-vs-inversion" class="py-16 bg-gradient-to-b from-transparent via-cardBg/20 to-transparent border-t border-borderBg">
-                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-                    <div class="text-center">
-                        <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase rounded-full border border-emerald-500/25">Calculadora de Hábitos</span>
-                        <h2 class="text-3xl font-extrabold text-white mt-3">El Poder de los Pequeños Ahorros (Café vs Inversión)</h2>
-                        <p class="text-gray-400 text-sm mt-2">Descubre cuánto se acumula a largo plazo si en vez de gastar en pequeños caprichos diarios los pones a trabajar.</p>
-                    </div>
-
-                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle grid md:grid-cols-2 gap-8 items-center">
-                        <div class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-300 mb-1">Gasto diario equivalente (€)</label>
-                                <input type="number" id="cafeGasto" value="3" min="1" max="20" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
-                                <span class="text-[11px] text-gray-400 mt-1 block">Ej: Un café, una bebida o un snack diario (aprox. 90€ al mes).</span>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-300 mb-1">Años invirtiendo</label>
-                                <input type="number" id="cafeAnios" value="20" min="1" max="40" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
-                            </div>
-                            <div class="p-4 bg-darkBg border border-emerald-500/30 rounded-xl">
-                                <span class="text-xs text-gray-400 block">Dinero ahorrado sin invertir:</span>
-                                <span id="cafeTotalAportado" class="text-lg font-bold text-gray-200">0 €</span>
-                            </div>
+            <!-- Acceso breve a Aprende (los fundamentos viven en las guías) -->
+            <section class="py-10 border-t border-borderBg">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-cardBg border border-emerald-500/25 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 tarjeta-guia">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-white">¿No sabes por dónde empezar?</h2>
+                            <p class="text-sm text-gray-300 leading-relaxed mt-1">Sigue la ruta recomendada de 13 guías, en orden y sin humo.</p>
                         </div>
-
-                        <div class="bg-darkBg border border-borderBg p-6 rounded-2xl text-center space-y-4">
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Capital si lo inviertes al 8% anual</span>
-                            <span id="cafeTotalInvertido" class="text-4xl font-black text-emerald-400 block">0 €</span>
-                            <p class="text-xs text-gray-400 leading-relaxed">
-                                Pequeños cambios inofensivos en tus hábitos diarios a los 20 años pueden financiar gran parte de tu libertad financiera futura gracias al interés compuesto.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- EDUCATIONAL GUIDES SECTION (RECUPERADA) -->
-            <section id="aprende-resumen" class="py-16 border-t border-borderBg">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="text-center max-w-2xl mx-auto mb-12">
-                        <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Aprende los Fundamentos</span>
-                        <h2 class="text-3xl font-extrabold text-white mt-1">Cómo Invertir Bien y Con Seguridad</h2>
-                        <p class="text-gray-400 text-sm mt-2">Conceptos sencillos que todo joven de 19 o 20 años debe conocer antes de invertir su dinero.</p>
-                    </div>
-
-                    <div class="fundamentos-grid grid md:grid-cols-2 gap-6">
-                        <div class="bg-cardBg border border-borderBg p-6 rounded-2xl hover:border-emerald-500/40 transition-all flex flex-col justify-between">
-                            <div>
-                                <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit mb-4">
-                                    <i data-lucide="layers" class="w-6 h-6"></i>
-                                </div>
-                                <h3 class="text-lg font-bold text-white mb-2">1. Estrategia y Diversificación</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">El análisis fundamental te permite elegir a las mejores empresas del mundo, pero conlleva tiempo y esfuerzo aprender. Para quienes buscan simplificar su estrategia, los ETFs y fondos indexados les ofrecen diversificación global y buena rentabilidad a largo plazo sin necesidad de vigilar gráficos cada día.</p>
-                            </div>
-                            <div class="mt-6 pt-4 border-t border-borderBg/60">
-                                <button onclick="irASeccion('tests')" class="text-xs font-bold text-emerald-400 hover:underline">Test de inversión</button>
-                            </div>
-                        </div>
-
-                        <div class="bg-cardBg border border-borderBg p-6 rounded-2xl hover:border-emerald-500/40 transition-all flex flex-col justify-between">
-                            <div>
-                                <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit mb-4">
-                                    <i data-lucide="piggy-bank" class="w-6 h-6"></i>
-                                </div>
-                                <h3 class="text-lg font-bold text-white mb-2">2. Fondo de Emergencia</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">Antes de invertir el primer euro, guarda de 3 a 6 meses de tus gastos en una cuenta remunerada o en un producto líquido y de bajo riesgo, comprobando su cobertura y condiciones. Nunca inviertas dinero que vayas a necesitar a corto plazo. Hoy en día entidades como MyInvestor te ofrecen intereses por tener el dinero en la cuenta.</p>
-                            </div>
-                            <div class="mt-6 pt-4 border-t border-borderBg/60">
-                                <span class="text-xs font-bold text-emerald-400 block">Tu colchón de tranquilidad</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-cardBg border border-borderBg p-6 rounded-2xl hover:border-emerald-500/40 transition-all flex flex-col justify-between">
-                            <div>
-                                <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit mb-4">
-                                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-                                </div>
-                                <h3 class="text-lg font-bold text-white mb-2">3. Evita Estafas y Humo</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">Desconfía de quien prometa rentabilidades garantizadas elevadas, criptomonedas milagrosas o hacerse rico en semanas en redes sociales. La inversión real es aburrida, constante y basada en fundamentos económicos sólidos. Como dijo Warren Buffett: "El mercado de valores es un mecanismo para transferir dinero de los impacientes a los pacientes".</p>
-                            </div>
-                            <div class="mt-6 pt-4 border-t border-borderBg/60">
-                                <span class="text-xs font-bold text-emerald-400 block">Garantía de supervivencia</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-cardBg border border-borderBg p-6 rounded-2xl hover:border-emerald-500/40 transition-all flex flex-col justify-between">
-                            <div>
-                                <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit mb-4">
-                                    <i data-lucide="scale" class="w-6 h-6"></i>
-                                </div>
-                                <h3 class="text-lg font-bold text-white mb-2">4. Límites Legales (CNMV)</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">Es fundamental diferenciar entre <strong>Educación Financiera</strong> (enseñar conceptos) y <strong>Asesoramiento Financiero</strong> (decir a alguien en qué fondo poner su dinero específico), que requiere licencia regulatoria. Nosotros buscamos promover la cultura financiera entre los jóvenes.</p>
-                            </div>
-                            <div class="mt-6 pt-4 border-t border-borderBg/60">
-                                <span class="text-xs font-bold text-emerald-400 block">Marco ético e informativo</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-cardBg border border-borderBg p-6 rounded-2xl hover:border-emerald-500/40 transition-all flex flex-col justify-between">
-                            <div>
-                                <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit mb-4">
-                                    <i data-lucide="newspaper" class="w-6 h-6"></i>
-                                </div>
-                                <h3 class="text-lg font-bold text-white mb-2">5. Actualidad Diaria</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">Para mantenerte informado con las mejores noticias del mercado bursátil y la economía en tiempo real, te aconsejamos seguir la comunidad de Instagram <a href="https://www.instagram.com/bolsahoy/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-semibold hover:underline">BolsaHoy</a>, donde comparten análisis rápidos y de calidad.</p>
-                            </div>
-                            <div class="mt-6 pt-4 border-t border-borderBg/60">
-                                <a href="https://www.instagram.com/bolsahoy/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-400 hover:underline flex items-center gap-1">
-                                    <span>Seguir @bolsahoy</span>
-                                    <i data-lucide="external-link" class="w-3 h-3"></i>
-                                </a>
-                            </div>
-                        </div>
+                        <a href="#aprende" class="btn-principal inline-flex shrink-0 items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-6 py-3 rounded-xl transition text-sm">
+                            <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i> Empieza por la ruta recomendada
+                        </a>
                     </div>
                 </div>
             </section>
@@ -639,7 +526,7 @@
     <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Guías y glosario</span>
     <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 leading-tight">Aprende a invertir con criterio</h2>
     <p class="text-gray-300 leading-relaxed mt-4">Todo nuestro contenido educativo en un solo sitio: 13 guías completas escritas por nuestro equipo universitario y un glosario rápido, para jóvenes que empiezan a gestionar su dinero en España. Todo es educativo y gratuito; no es asesoramiento financiero ni una recomendación de compra o venta.</p>
-    <p class="text-gray-400 leading-relaxed mt-3">Si prefieres practicar con números, prueba la <a href="#calculadora" class="text-emerald-400 underline">calculadora de interés compuesto</a> y la <a href="#cafe-vs-inversion" class="text-emerald-400 underline">calculadora de pequeños ahorros</a> de la página de inicio, y pon a prueba lo aprendido en nuestros <a href="#tests" class="text-emerald-400 underline">tests</a>.</p>
+    <p class="text-gray-400 leading-relaxed mt-3">Si prefieres practicar con números, prueba la <a href="#calculadora" class="text-emerald-400 underline">calculadora de interés compuesto</a> y la <a href="#cafe-vs-inversion" class="text-emerald-400 underline">calculadora de pequeños ahorros</a> de Herramientas, y pon a prueba lo aprendido en nuestros <a href="#tests" class="text-emerald-400 underline">tests</a>.</p>
   </div>
 
   <div class="mt-12 bg-cardBg border border-borderBg rounded-2xl p-6 sm:p-8">
@@ -2424,7 +2311,7 @@
                     <h2 class="text-3xl font-extrabold text-white mt-3">Herramientas Financieras Interactivas</h2>
                     <p class="text-gray-400 text-sm mt-2">Selecciona la herramienta que quieras probar para planificar tu futuro y tomar el control de tus finanzas.</p>
 
-                    <!-- SELECTOR DE SUB-HERRAMIENTAS (6 OPCIONES) -->
+                    <!-- SELECTOR DE SUB-HERRAMIENTAS (7 OPCIONES) -->
                     <div class="flex flex-wrap justify-center gap-2 mt-8 p-1.5 bg-cardBg border border-borderBg rounded-2xl max-w-5xl mx-auto">
                         <button onclick="selectSubTool('simulador-cartera')" id="btn-subtool-simulador-cartera" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-emerald-500 text-black">
                             <i data-lucide="pie-chart" class="w-4 h-4"></i> Simulador de Cartera
@@ -2443,6 +2330,9 @@
                         </button>
                         <button onclick="selectSubTool('coste-oportunidad')" id="btn-subtool-coste-oportunidad" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-gray-400 hover:text-white">
                             <i data-lucide="clock" class="w-4 h-4"></i> Coste de Oportunidad
+                        </button>
+                        <button onclick="selectSubTool('cafe-vs-inversion')" id="btn-subtool-cafe-vs-inversion" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-gray-400 hover:text-white">
+                            <i data-lucide="coffee" class="w-4 h-4"></i> Café vs Inversión
                         </button>
                     </div>
                 </div>
@@ -2727,6 +2617,45 @@
                             <p class="text-xs text-gray-400 leading-relaxed">El tiempo en el mercado es infinitamente más importante que tratar de sincronizar el momento perfecto para entrar, el tiempo en el mercado vence al "timing" en el mercado. Este cálculo ha sido basándonos en la rentabilidad media histórica de la bolsa(10% anual).</p>
                         </div>
                     </div>
+                </div>
+                <!-- SUB-HERRAMIENTA 7: CAFÉ VS INVERSIÓN (movida desde Inicio en v6) -->
+                <div id="subtool-cafe-vs-inversion" class="subtool-content hidden max-w-4xl mx-auto space-y-6">
+<!-- SECCIÓN: CAFÉ VS INVERSIÓN -->
+            <div id="cafe-vs-inversion" class="scroll-mt-32">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <div class="text-center">
+                        <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase rounded-full border border-emerald-500/25">Calculadora de Hábitos</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-3">El Poder de los Pequeños Ahorros (Café vs Inversión)</h3>
+                        <p class="text-gray-400 text-sm mt-2">Descubre cuánto se acumula a largo plazo si en vez de gastar en pequeños caprichos diarios los pones a trabajar.</p>
+                    </div>
+
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Gasto diario equivalente (€)</label>
+                                <input type="number" id="cafeGasto" value="3" min="1" max="20" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                                <span class="text-[11px] text-gray-400 mt-1 block">Ej: Un café, una bebida o un snack diario (aprox. 90€ al mes).</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Años invirtiendo</label>
+                                <input type="number" id="cafeAnios" value="20" min="1" max="40" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div class="p-4 bg-darkBg border border-emerald-500/30 rounded-xl">
+                                <span class="text-xs text-gray-400 block">Dinero ahorrado sin invertir:</span>
+                                <span id="cafeTotalAportado" class="text-lg font-bold text-gray-200">0 €</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-darkBg border border-borderBg p-6 rounded-2xl text-center space-y-4">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Capital si lo inviertes al 8% anual</span>
+                            <span id="cafeTotalInvertido" class="text-4xl font-black text-emerald-400 block">0 €</span>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Pequeños cambios inofensivos en tus hábitos diarios a los 20 años pueden financiar gran parte de tu libertad financiera futura gracias al interés compuesto.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
                 </div>
             </div>
         </section>
@@ -4828,7 +4757,7 @@
     })();
     </script>
 
-    <!-- ENRUTADO v5: secciones separadas, una visible cada vez. #articulos (enlace antiguo) lleva a Aprende. -->
+    <!-- ENRUTADO v6: secciones separadas, una visible cada vez. #articulos (enlace antiguo) lleva a Aprende; #cafe-vs-inversion lleva a Herramientas. -->
     <script>
     (function () {
         var PRINCIPALES = ['inicio','aprende','herramientas','tests','quienes-somos',
@@ -4840,8 +4769,8 @@
             'articulo-inflacion-poder-adquisitivo','articulo-errores-principiante-estafas',
             'articulo-perfil-de-riesgo-horizonte','articulo-como-leer-cuenta-resultados',
             'articulo-que-hacer-cuando-la-bolsa-cae'];
-        var ALIAS = { 'articulos': 'aprende' };
-        var ANCLAS_INICIO = ['calculadora','cafe-vs-inversion','hero','aprende-resumen'];
+        var ALIAS = { 'articulos': 'aprende', 'aprende-resumen': 'aprende', 'fundamentos': 'aprende' };
+        var ANCLAS_INICIO = ['calculadora','hero'];
         var TITULOS = {
             'inicio': 'Inversión en Pantalla | Educación Financiera e Interés Compuesto para Jóvenes',
             'aprende': 'Aprende a invertir con criterio: 13 guías y glosario rápido | Inversión en Pantalla',
@@ -4857,7 +4786,7 @@
         var DESCRIPCIONES = {
             'inicio': 'Educación financiera gratuita para jóvenes: calculadora de interés compuesto, herramientas interactivas, tests y guías de análisis fundamental para aprender a invertir con criterio en España.',
             'aprende': '13 guías completas de educación financiera y glosario rápido para jóvenes en España: primeros pasos, fondos indexados, análisis fundamental, caídas de bolsa y seguridad frente a estafas.',
-            'herramientas': 'Simulador de cartera, calculadora FIRE, inflación, coste de oportunidad y más herramientas gratuitas de educación financiera.',
+            'herramientas': 'Simulador de cartera, café vs inversión, calculadora FIRE, inflación, coste de oportunidad y más herramientas gratuitas de educación financiera.',
             'tests': 'Tests gratuitos de perfil de riesgo, conocimientos de bolsa y psicología del inversor para jóvenes que empiezan a invertir.',
             'quienes-somos': 'Somos tres estudiantes universitarios que creamos Inversión en Pantalla para acercar la educación financiera a los jóvenes.',
             'contacto': 'Contacta con el equipo de Inversión en Pantalla por correo o formulario para dudas educativas sobre inversión y finanzas personales.',
@@ -4901,6 +4830,17 @@
                 if (PRINCIPALES.indexOf(clave) !== -1) {
                     mostrar(clave);
                     window.scrollTo(0, 0);
+                    return;
+                }
+                if (clave === 'cafe-vs-inversion') {
+                    mostrar('herramientas');
+                    if (typeof selectSubTool === 'function') {
+                        try { selectSubTool('cafe-vs-inversion'); } catch (e) {}
+                    }
+                    setTimeout(function () {
+                        var destinoCafe = document.getElementById('cafe-vs-inversion');
+                        if (destinoCafe) destinoCafe.scrollIntoView({ behavior: 'smooth' });
+                    }, 60);
                     return;
                 }
                 if (ANCLAS_INICIO.indexOf(clave) !== -1) {
