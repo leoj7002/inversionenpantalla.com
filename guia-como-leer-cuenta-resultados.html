@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        // Google Consent Mode v2: denegado por defecto hasta que la persona acepte.
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'functionality_storage': 'granted',
+            'security_storage': 'granted',
+            'wait_for_update': 500
+        });
+        try {
+            if (localStorage.getItem('cookieConsent') === 'accepted') {
+                gtag('consent', 'update', {
+                    'ad_storage': 'granted',
+                    'ad_user_data': 'granted',
+                    'ad_personalization': 'granted',
+                    'analytics_storage': 'granted'
+                });
+            }
+        } catch (e) {}
+        gtag('js', new Date());
+        gtag('config', 'G-42140FQRF4', { 'anonymize_ip': true });
+    </script>
+    <script>
+        // Solo en producción (https): en local (file://) los scripts de Google
+        // pueden quedarse cargando y bloquear la página de pruebas.
+        if (location.protocol === 'https:') {
+            var gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-42140FQRF4';
+            document.head.appendChild(gaScript);
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo leer una cuenta de resultados sin ser contable | Inversión en Pantalla</title>
+    <meta name="description" content="La cuenta de resultados cuenta una historia: cuánto vende una empresa, cuánto le cuesta venderlo, qué gastos soporta y cuánto beneficio queda al final. No…">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://inversionenpantalla.com/guia-como-leer-cuenta-resultados.html">
+    <meta name="google-adsense-account" content="ca-pub-7638079818476731">
+    <script>
+        // AdSense solo en producción (https): en local no se carga y no bloquea.
+        // La meta google-adsense-account de arriba queda siempre en el código.
+        if (location.protocol === 'https:') {
+            var adsScript = document.createElement('script');
+            adsScript.async = true;
+            adsScript.crossOrigin = 'anonymous';
+            adsScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7638079818476731';
+            document.head.appendChild(adsScript);
+        }
+    </script>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Inversión en Pantalla">
+    <meta property="og:title" content="Cómo leer una cuenta de resultados sin ser contable | Inversión en Pantalla">
+    <meta property="og:description" content="La cuenta de resultados cuenta una historia: cuánto vende una empresa, cuánto le cuesta venderlo, qué gastos soporta y cuánto beneficio queda al final. No…">
+    <meta property="og:url" content="https://inversionenpantalla.com/guia-como-leer-cuenta-resultados.html">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Cómo leer una cuenta de resultados sin ser contable | Inversión en Pantalla">
+    <meta name="twitter:description" content="La cuenta de resultados cuenta una historia: cuánto vende una empresa, cuánto le cuesta venderlo, qué gastos soporta y cuánto beneficio queda al final. No…">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Cómo leer una cuenta de resultados sin ser contable", "description": "La cuenta de resultados cuenta una historia: cuánto vende una empresa, cuánto le cuesta venderlo, qué gastos soporta y cuánto beneficio queda al final. No…", "inLanguage": "es-ES", "author": {"@type": "Organization", "name": "Equipo de Inversión en Pantalla", "url": "https://inversionenpantalla.com/quienes-somos.html"}, "publisher": {"@id": "https://inversionenpantalla.com/#organizacion"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://inversionenpantalla.com/guia-como-leer-cuenta-resultados.html"}, "datePublished": "2026-12-11"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://inversionenpantalla.com/"}, {"@type": "ListItem", "position": 2, "name": "Aprende", "item": "https://inversionenpantalla.com/aprende.html"}, {"@type": "ListItem", "position": 3, "name": "Cómo leer una cuenta de resultados sin ser contable", "item": "https://inversionenpantalla.com/guia-como-leer-cuenta-resultados.html"}]}, {"@type": "Organization", "@id": "https://inversionenpantalla.com/#organizacion", "name": "Inversión en Pantalla", "url": "https://inversionenpantalla.com/", "email": "inversionenpantalla@gmail.com", "description": "Proyecto educativo universitario y gratuito de educación financiera para jóvenes."}]}
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b0f17%22/><polyline points=%2218,72 40,52 56,62 82,28%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%2210%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        },
+                        darkBg: '#0b0f17',
+                        cardBg: '#131b2e',
+                        borderBg: '#1f293d'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- FontAwesome para Logos Oficiales de Redes Sociales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js for interactive dynamic charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f17;
+            color: #f3f4f6;
+        }
+        .glow-emerald {
+            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.3);
+        }
+        .glow-subtle {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: #1f293d;
+            border-radius: 8px;
+            height: 8px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        .tv-ticker-wrapper {
+            width: 100%;
+            min-height: 46px;
+            display: block;
+        }
+        .tv-ticker-wrapper iframe {
+            min-height: 46px !important;
+        }
+            html { scroll-behavior: smooth; }
+        section[id], article[id] { scroll-margin-top: 150px; }
+        article a, .prose-links a { color:#34d399; text-decoration:underline; text-underline-offset:2px; }
+        article a:hover, .prose-links a:hover { color:#6ee7b7; }
+    
+        /* ===== v3: secciones separadas + lectura bonita ===== */
+        .tarjeta-lectura {
+            max-width: 48rem; margin: 2.5rem auto; padding: 2.5rem 2.75rem;
+            background: #131b2e; border: 1px solid #1f293d; border-radius: 1.25rem;
+            box-shadow: 0 18px 45px -18px rgba(0,0,0,.65);
+        }
+        @media (max-width: 640px) { .tarjeta-lectura { margin: 1.25rem 1rem; padding: 1.6rem 1.25rem; } }
+        .prosa-articulo { font-size: 1.05rem; line-height: 1.85; color: #d1d5db; }
+        .prosa-articulo p { margin: 0 0 1.15rem; line-height: 1.85; }
+        .prosa-articulo h2 { color:#fff; font-weight:800; line-height:1.25; }
+        .prosa-articulo h3 { color:#fff; font-weight:700; line-height:1.35; margin:2rem 0 .6rem; font-size:1.15rem; }
+        .prosa-articulo ul, .prosa-articulo ol { margin:0 0 1.25rem 1.4rem; line-height:1.8; }
+        .prosa-articulo ul { list-style: disc; } .prosa-articulo ol { list-style: decimal; }
+        .prosa-articulo li { margin-bottom:.45rem; }
+        .prosa-articulo strong { color:#f9fafb; }
+        .prosa-articulo a { color:#34d399; text-decoration:underline; text-underline-offset:3px; }
+        .prosa-articulo a:hover { color:#6ee7b7; }
+        .prosa-articulo blockquote { border-left:4px solid #10b981; background:rgba(16,185,129,.07);
+            padding:1rem 1.25rem; border-radius:0 .9rem .9rem 0; margin:1.5rem 0; color:#e5e7eb; }
+        .prosa-articulo table { display:block; overflow-x:auto; width:100%; border-collapse:collapse; margin:1.25rem 0 1.75rem; font-size:.92rem; }
+        .prosa-articulo th { background:rgba(16,185,129,.10); color:#fff; text-align:left; }
+        .prosa-articulo th, .prosa-articulo td { border:1px solid #1f293d; padding:.7rem .9rem; }
+        .prosa-articulo hr { border:none; border-top:1px solid #1f293d; margin:2rem 0; }
+        .meta-articulo { color:#9ca3af; font-size:.85rem; margin:.9rem 0 1.8rem; padding-bottom:1.4rem; border-bottom:1px solid #1f293d; }
+        .btn-volver { display:inline-flex; align-items:center; gap:.4rem; color:#34d399; font-weight:600; font-size:.88rem;
+            border:1px solid rgba(16,185,129,.4); border-radius:.75rem; padding:.5rem .9rem; margin-bottom:1.4rem; text-decoration:none !important; }
+        .btn-volver:hover { background:rgba(16,185,129,.1); color:#6ee7b7; }
+        .aviso-educativo { background:rgba(245,158,11,.07); border:1px solid rgba(245,158,11,.35);
+            border-radius:.9rem; padding:1rem 1.2rem; font-size:.92rem; line-height:1.7; color:#fde68a; margin:1.75rem 0; }
+        .tarjeta-guia { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+        .tarjeta-guia:hover { transform: translateY(-4px); border-color: rgba(16,185,129,.55) !important;
+            box-shadow: 0 16px 35px -16px rgba(16,185,129,.35); }
+        .nav-activo { color:#34d399 !important; }
+
+        /* ===== v5: pulido visual, jerarquía y contraste ===== */
+        :root { --texto-suave:#b6c2d4; --texto-tenue:#9fb0c7; }
+        body { font-size: 16px; }
+        .text-gray-400 { color: var(--texto-suave) !important; }
+        .text-gray-500 { color: var(--texto-tenue) !important; }
+        header nav .text-emerald-400 { color: #8fa3bf !important; }
+        header nav a.nav-activo { color: #34d399 !important; }
+        header nav a { padding-top:.55rem; padding-bottom:.55rem; }
+        .uppercase { letter-spacing: .045em !important; }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+            outline: 2px solid #34d399; outline-offset: 3px; border-radius: .5rem;
+        }
+        .tv-ticker-wrapper { min-height: 40px; opacity: .82; }
+        .tv-ticker-wrapper iframe { min-height: 40px !important; }
+        section[id], article[id] { scroll-margin-top: 104px; }
+        .tarjeta-guia p { font-size: .93rem; }
+        .termino-glosario { transition: border-color .18s ease, transform .18s ease; }
+        .termino-glosario:hover { border-color: rgba(16,185,129,.45); transform: translateY(-2px); }
+        .termino-glosario h4 { color:#fff; }
+        footer .aviso-cnmv p { font-size: .86rem; line-height: 1.75; color:#c3cede; }
+        .btn-principal { min-height: 48px; }
+        .btn-secundario { min-height: 48px; }
+
+        /* ===== v6: chispa seria, inicio ligero, tickers arriba ===== */
+        .tv-ticker-wrapper { min-height: 42px; opacity: .96; border-bottom: 1px solid #1f293d; background: rgba(11,15,23,.92); }
+        .tv-ticker-wrapper iframe { min-height: 42px !important; }
+        .hero-v6::after { content:""; position:absolute; inset:auto -10% -55% -10%; height:70%;
+            background: radial-gradient(ellipse 55% 60% at 50% 100%, rgba(16,185,129,.20), rgba(16,185,129,0) 70%);
+            pointer-events:none; }
+        .btn-principal { background: linear-gradient(135deg,#10b981,#34d399) !important;
+            box-shadow: 0 10px 28px -10px rgba(16,185,129,.55); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-principal:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(16,185,129,.65); }
+        #resTotal { color:#34d399 !important; text-shadow: 0 0 22px rgba(52,211,153,.35); }
+        #resInterest { color:#5eead4 !important; }
+        header nav a.nav-activo { color:#34d399 !important; text-shadow: 0 0 14px rgba(52,211,153,.35); }
+        .tarjeta-guia:hover { border-color: rgba(52,211,153,.65) !important;
+            box-shadow: 0 18px 40px -16px rgba(16,185,129,.45); }
+        /* v12: degradado solo en los círculos numerados de la ruta, nunca en las etiquetas de categoría */
+        #aprende .tarjeta-guia > span.numero-ruta:first-child { background: linear-gradient(135deg,#10b981,#34d399);
+            box-shadow: 0 6px 18px -6px rgba(16,185,129,.7); }
+        #aprende .tarjeta-guia > span.text-emerald-400:first-child { background: transparent; box-shadow: none; }
+        #hero .group { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+        #hero .group:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(0,0,0,.7); }
+        #calculadora .glow-subtle { box-shadow: 0 18px 45px -20px rgba(16,185,129,.28); }
+
+        /* ===== v8/v10: títulos sin subrayado verde y botón de contacto visual ===== */
+        h1,h2,h3,h4,.tarjeta-guia,.tarjeta-guia h3 { text-decoration:none !important; text-decoration-line:none !important; border-bottom:none !important; }
+        h1 a,h2 a,h3 a,h4 a,.tarjeta-guia a,a.tarjeta-guia { text-decoration:none !important; text-decoration-line:none !important; border-bottom:none !important; }
+        .btn-preguntanos { min-height:48px; background:linear-gradient(135deg,#10b981,#34d399);
+            color:#0f172a; box-shadow:0 10px 28px -10px rgba(16,185,129,.55);
+            transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-preguntanos:hover { transform:translateY(-1px);
+            box-shadow:0 14px 34px -10px rgba(16,185,129,.65); }
+    </style>
+    <!-- v19: estilos solo del Laboratorio de valoración y la calculadora PER -->
+    <style>
+        /* ===== v16 (añadido sobre el archivo activo): Laboratorio de valoración + calculadora PER ===== */
+        .laboratorio-valoracion { background:linear-gradient(135deg, rgba(16,185,129,.16), rgba(19,27,46,.96) 55%, rgba(20,184,166,.10));
+            border:1px solid rgba(52,211,153,.38); box-shadow:0 24px 55px -28px rgba(16,185,129,.45); }
+        .laboratorio-valoracion .escenario-mini { background:rgba(11,15,23,.55); border:1px solid rgba(148,163,184,.22); }
+                .per-lab, .per-lab * { box-sizing:border-box; min-width:0; }
+        .per-lab { background:linear-gradient(160deg, rgba(16,185,129,.10), rgba(19,27,46,.98) 45%); border:1px solid rgba(52,211,153,.32);
+            border-radius:1.25rem; padding:1.25rem; margin:1.25rem 0 2rem; overflow:hidden; }
+        .per-lab .per-ayuda-caja { background:rgba(11,15,23,.55); border:1px solid rgba(148,163,184,.22); border-radius:1rem; padding:1rem 1.1rem; margin-top:1.1rem; }
+        .per-lab .per-ayuda-caja li { margin:.45rem 0; }
+        .per-lab .per-datos { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.25rem; }
+        .per-lab .per-escenarios { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.25rem; }
+        @media (min-width:640px) { .per-lab .per-datos { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        @media (min-width:900px) { .per-lab .per-escenarios { grid-template-columns:repeat(3,minmax(0,1fr)); } .per-lab { padding:1.6rem; } }
+        .per-lab .per-campo { background:rgba(11,15,23,.45); border:1px solid rgba(148,163,184,.18); border-radius:.9rem; padding:.85rem; }
+                .per-lab .per-fila { display:block; }
+        .per-lab .per-fila label { display:block; width:100%; margin:0 0 .55rem; font-size:.9rem; font-weight:700; color:#e5e7eb; line-height:1.3; }
+        .per-lab .per-numero { display:flex; align-items:center; gap:.35rem; width:100%; max-width:9rem; }
+        .per-lab .per-numero input[type=number] { flex:1 1 auto; min-width:0; }
+        .per-lab .per-numero span { flex:0 0 auto; font-size:.78rem; color:#9ca3af; }
+        .per-lab input[type=number] { width:100%; max-width:100%; background:#0b0f17; border:1px solid #26334d; border-radius:.6rem;
+            padding:.42rem .5rem; color:#fff; font-size:.95rem; font-weight:700; text-align:right; }
+        .per-lab input[type=number]:focus { outline:2px solid rgba(52,211,153,.65); outline-offset:1px; }
+        .per-lab input[type=range] { display:block; width:100%; max-width:100%; margin:.7rem 0 .15rem; accent-color:#10b981; }
+        .per-lab .per-ayuda { font-size:.8rem; line-height:1.45; color:#9ca3af; margin:.45rem 0 0; }
+        .per-lab .per-tarjeta { background:rgba(11,15,23,.62); border:1px solid rgba(148,163,184,.22); border-radius:1rem; padding:1rem; overflow:hidden; }
+        .per-lab .per-tarjeta .per-campo { margin-top:.8rem; }
+        .per-lab .per-resultado { border-top:1px solid rgba(148,163,184,.2); margin-top:1rem; padding-top:.9rem; }
+        .per-lab .per-precio { font-size:1.9rem; line-height:1.1; font-weight:800; margin:.25rem 0; overflow-wrap:anywhere; }
+        .per-lab .per-barra-fondo { height:.65rem; background:rgba(148,163,184,.18); border-radius:999px; overflow:hidden; margin-top:.7rem; }
+        .per-lab .per-barra { height:100%; border-radius:999px; min-width:2%; max-width:100%; }
+        .per-lab .per-formula { font-size:.78rem; line-height:1.5; color:#9ca3af; overflow-wrap:anywhere; }
+        @media (prefers-reduced-motion: reduce) { .per-lab .per-barra { transition:none; } }
+            .per-lab .per-buscador { background:rgba(11,15,23,.55); border:1px solid rgba(52,211,153,.28); border-radius:1rem; padding:1rem 1.1rem; margin-top:1.1rem; }
+        .per-lab .per-buscador-fila { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.7rem; }
+        .per-lab .per-buscador input[type=text] { flex:1 1 14rem; min-width:0; background:#0b0f17; border:1px solid #26334d; border-radius:.65rem; padding:.65rem .8rem; color:#f9fafb; font-size:.95rem; }
+        .per-lab .per-buscador input[type=text]:focus { outline:2px solid rgba(52,211,153,.65); outline-offset:1px; }
+        .per-lab .per-buscador button { flex:0 0 auto; background:#10b981; color:#052e22; font-weight:800; border:0; border-radius:.65rem; padding:.65rem 1rem; cursor:pointer; font-size:.92rem; }
+        .per-lab .per-buscador button:hover { background:#34d399; }
+        .per-lab .per-buscador-aviso { display:none; color:#fde68a; font-size:.85rem; margin-top:.6rem; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-emerald-500 selection:text-black">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/90 border-b border-borderBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 relative">
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Inversion<span class="text-emerald-400">EnPantalla</span></span>
+                    <span class="text-[11px] text-gray-400 block font-medium -mt-1">Educación Financiera</span>
+                </div>
+            </div>
+            
+            <!-- Navegación de Escritorio: enlaces de ancla a secciones visibles de esta misma página -->
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-gray-300 mx-auto" aria-label="Navegación principal">
+                <a href="index.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="home" class="w-4 h-4 text-emerald-400"></i> Inicio</a>
+                <a href="aprende.html" class="nav-activo hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Aprende</a>
+                <div class="relative group">
+                    <a href="herramientas.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold py-2"><i data-lucide="wrench" class="w-4 h-4 text-emerald-400"></i> Herramientas <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i></a>
+                    <div class="absolute left-0 mt-1 w-72 bg-cardBg border border-borderBg rounded-xl shadow-2xl p-2 hidden group-hover:block z-50">
+                        <a href="herramientas.html#simulador-cartera" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="pie-chart" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Simulador de Cartera</a>
+                        <a href="herramientas.html#comparador-bancos" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="building-2" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Banco vs. Remunerada</a>
+                        <a href="herramientas.html#calculadora-fire" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="flame" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Libertad Financiera (FIRE)</a>
+                        <a href="herramientas.html#calculadora-inflacion" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="trending-down" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Calculadora de Inflación</a>
+                        <a href="herramientas.html#simulador-historico" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="history" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Simulador Histórico Gigantes</a>
+                        <a href="herramientas.html#coste-oportunidad" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="clock" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Coste de Oportunidad</a>
+                    </div>
+                </div>
+                <a href="tests.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i> Tests</a>
+                <a href="quienes-somos.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="users" class="w-4 h-4 text-emerald-400"></i> Quiénes somos</a>
+                <a href="contacto.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i> Contacto</a>
+            </nav>
+
+            <!-- Botón de Escritorio (Oculto en móvil) -->
+            <div class="hidden lg:flex shrink-0">
+                <a href="index.html#calculadora" class="inline-flex items-center gap-2 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/10 font-semibold px-4 py-2.5 rounded-xl transition-all text-sm">
+                    <span>Simular Inversión</span>
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Botón Menú Hamburguesa para Móvil (Visible solo en móvil arriba a la derecha) -->
+            <div class="lg:hidden flex items-center">
+                <button id="mobileMenuBtn" aria-label="Abrir o cerrar el menú" aria-expanded="false" class="p-3 bg-cardBg border border-borderBg rounded-xl text-gray-200 hover:text-emerald-300 transition">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Menú Desplegable Móvil: enlaces de ancla que cierran el menú y saltan a la sección -->
+            <div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 w-full bg-cardBg border-b border-borderBg px-6 py-6 space-y-2 shadow-2xl z-50 max-h-[80vh] overflow-y-auto">
+                <a href="index.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="home" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Inicio</a>
+                <a href="aprende.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Aprende</a>
+                <a href="herramientas.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="wrench" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Herramientas</a>
+                <a href="tests.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Tests</a>
+                <a href="quienes-somos.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="users" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Quiénes somos</a>
+                <a href="contacto.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="mail" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Contacto</a>
+                <div class="pt-2">
+                    <a href="index.html#calculadora" onclick="toggleMobileMenu();" class="block text-center bg-emerald-500 text-black font-bold px-4 py-3.5 rounded-xl text-sm shadow-md">Simular Inversión</a>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+            <!-- TICKER TRADINGVIEW (arriba del todo, bajo la cabecera) -->
+        <div class="w-full bg-darkBg/60 border-y border-borderBg tv-ticker-wrapper" aria-hidden="true">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="application/json" id="tvTickerConfig">
+                {
+                "symbols": [
+                    { "proName": "FOREXCOM:SPXUSD", "title": "S&P 500" },
+                    { "proName": "FOREXCOM:NSXUSD", "title": "NASDAQ" },
+                    { "proName": "FOREXCOM:DJI", "title": "Dow Jones" },
+                    { "proName": "NASDAQ:META", "title": "Meta" },
+                    { "proName": "NASDAQ:GOOGL", "title": "Google" },
+                    { "proName": "NASDAQ:NVDA", "title": "Nvidia" },
+                    { "proName": "NASDAQ:MSFT", "title": "Microsoft" },
+                    { "proName": "NYSE:UBER", "title": "Uber" },
+                    { "proName": "NASDAQ:NXT", "title": "Nextpower" },
+                    { "proName": "NASDAQ:MU", "title": "Micron" },
+                    { "proName": "NASDAQ:AAPL", "title": "Apple" },
+                    { "proName": "NASDAQ:TSLA", "title": "Tesla" },
+                    { "proName": "NASDAQ:AMZN", "title": "Amazon" },
+                    { "proName": "NASDAQ:NFLX", "title": "Netflix" },
+                    { "proName": "NASDAQ:PEP", "title": "PepsiCo" },
+                    { "proName": "NYSE:MCD", "title": "McDonald's" }
+                ],
+                "showSymbolLogo": true,
+                "isTransparent": true,
+                "displayMode": "adaptive",
+                "colorTheme": "dark",
+                "locale": "es"
+                }
+                </script>
+                <script>
+                // Cinta de cotizaciones solo en producción (https).
+                if (location.protocol === 'https:') {
+                    var tvScript = document.createElement('script');
+                    tvScript.type = 'text/javascript';
+                    tvScript.async = true;
+                    tvScript.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+                    tvScript.textContent = document.getElementById('tvTickerConfig').textContent;
+                    document.currentScript.parentNode.appendChild(tvScript);
+                }
+                </script>
+            </div>
+        </div>
+
+    <main class="flex-grow">
+
+        <article id="articulo-como-leer-cuenta-resultados" class="">
+
+
+<section class="tarjeta-lectura prosa-articulo">
+  <nav class="text-xs text-gray-500 mb-6" aria-label="Migas de pan">
+    <a href="index.html" class="hover:text-emerald-400">Inicio</a> <span class="mx-1">/</span>
+    <a href="aprende.html" class="hover:text-emerald-400">Aprende</a> <span class="mx-1">/</span>
+    <span class="text-gray-300">Análisis fundamental</span>
+  </nav>
+  <a href="aprende.html" class="btn-volver">← Volver a Aprende</a>
+  <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Análisis fundamental</p>
+  <article>
+<h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Cómo leer una cuenta de resultados sin ser contable</h1>
+<p class="meta-articulo">Equipo de Inversión en Pantalla · 11 de diciembre de 2026 · 6 min de lectura</p>
+<p class="text-gray-300 leading-relaxed mb-4">La cuenta de resultados cuenta una historia: cuánto vende una empresa, cuánto le cuesta venderlo, qué gastos soporta y cuánto beneficio queda al final. No necesitas ser contable para empezar a leerla, pero sí necesitas ir línea a línea, comparar varios años y no quedarte con una sola cifra. Esta guía usa una empresa inventada para que puedas practicar sin recomendaciones ni nombres reales.</p>
+
+<h2 class="text-2xl font-bold text-white mt-10 mb-3">Primero, ubica el documento</h2>
+<p class="text-gray-300 leading-relaxed mb-4">La cuenta de resultados es una de las cuentas anuales, junto al balance y al estado de flujos de efectivo. Resume un periodo, por ejemplo un trimestre o un año. El balance, en cambio, es una fotografía en una fecha: qué tiene la empresa y qué debe. Confundirlos lleva a errores, como creer que un beneficio alto significa automáticamente que hay mucho dinero en caja.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Antes de mirar cifras, comprueba el periodo, la moneda, si los datos están en euros, miles o millones, y si son resultados consolidados de todo el grupo o solo de una sociedad. Revisa también las notas y el informe de auditoría cuando existan. La <a href="https://www.cnmv.es/" rel="noopener noreferrer" target="_blank" class="text-emerald-300 underline">CNMV</a> supervisa la información de las sociedades cotizadas en España y publica materiales para inversores.</p>
+
+<h2 class="text-2xl font-bold text-white mt-10 mb-3">Ingresos: ¿vende más o solo sube precios?</h2>
+<p class="text-gray-300 leading-relaxed mb-4">La primera línea suele ser la cifra de negocios o ingresos. Representa las ventas de productos o servicios, normalmente sin IVA. Que crezcan es una señal a estudiar, no una conclusión. Pregunta si el crecimiento viene de vender más unidades, subir precios, comprar otra empresa, un efecto de divisa o un ingreso extraordinario que no se repetirá.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Compara con años anteriores y con el sector: sin contexto, un porcentaje dice poco.</p>
+
+<h2 class="text-2xl font-bold text-white mt-10 mb-3">Margen bruto: lo que queda tras el coste directo</h2>
+<p class="text-gray-300 leading-relaxed mb-4">Al restar el coste de ventas —materias primas, fabricación o coste directo del servicio— obtenemos el beneficio bruto. El margen bruto es ese beneficio dividido entre los ingresos. Sirve para ver si la empresa tiene capacidad de fijar precios o si sus costes directos se comen gran parte de cada venta.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Imagina una tienda inventada, Ejemplo S. A., con ingresos de 1.000.000 de euros y coste de ventas de 600.000. Su beneficio bruto sería 400.000 euros y su margen bruto, el 40 %. Si al año siguiente vende 1.100.000 pero el coste sube a 715.000, el beneficio bruto baja a 385.000 y el margen al 35 %. Vende más, pero cada euro de venta deja menos. Esa tensión es justo lo que debes detectar.</p>
+
+<h2 class="text-2xl font-bold text-white mt-10 mb-3">Gastos operativos y beneficio operativo</h2>
+<p class="text-gray-300 leading-relaxed mb-4">Después llegan gastos como personal, alquileres, marketing, investigación, amortizaciones y otros costes de funcionamiento. Restándolos del beneficio bruto se obtiene una medida del resultado operativo, a menudo llamada EBIT cuando incluye amortizaciones. Aquí conviene distinguir gastos recurrentes de partidas puntuales, como una reestructuración o una venta de activos.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Siguiendo con Ejemplo S. A., si sus gastos operativos fueran 300.000 euros, el beneficio operativo sería 100.000 euros sobre ingresos de 1.000.000: un margen operativo del 10 %. Si otra empresa similar obtiene un 18 % de forma sostenida, puede ser más eficiente, tener otra mezcla de productos o estar invirtiendo menos en futuro. No concluyas demasiado rápido; investiga el porqué.</p>
+
+<table class="w-full text-sm text-left text-gray-300 border border-borderBg rounded-xl overflow-hidden mb-6">
+<thead>
+<tr>
+<th class="px-4 py-3 border border-borderBg text-white">Línea de Ejemplo S. A. (inventada)</th>
+<th class="px-4 py-3 border border-borderBg text-white">Importe</th>
+<th class="px-4 py-3 border border-borderBg text-white">Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="px-4 py-3 border border-borderBg">Ingresos</td>
+<td class="px-4 py-3 border border-borderBg">1.000.000 €</td>
+<td class="px-4 py-3 border border-borderBg">Ventas del periodo</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border border-borderBg">Coste de ventas</td>
+<td class="px-4 py-3 border border-borderBg">600.000 €</td>
+<td class="px-4 py-3 border border-borderBg">Coste directo de vender</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border border-borderBg">Beneficio bruto</td>
+<td class="px-4 py-3 border border-borderBg">400.000 €</td>
+<td class="px-4 py-3 border border-borderBg">Margen bruto del 40 %</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border border-borderBg">Gastos operativos</td>
+<td class="px-4 py-3 border border-borderBg">300.000 €</td>
+<td class="px-4 py-3 border border-borderBg">Personal, alquiler, marketing y otros</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border border-borderBg">Beneficio operativo</td>
+<td class="px-4 py-3 border border-borderBg">100.000 €</td>
+<td class="px-4 py-3 border border-borderBg">Margen operativo del 10 %</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border border-borderBg">Intereses e impuestos hipotéticos</td>
+<td class="px-4 py-3 border border-borderBg">30.000 €</td>
+<td class="px-4 py-3 border border-borderBg">Coste de deuda y tributos simplificados</td>
+</tr>
+<tr>
+<td class="px-4 py-3 border border-borderBg">Beneficio neto</td>
+<td class="px-4 py-3 border border-borderBg">70.000 €</td>
+<td class="px-4 py-3 border border-borderBg">Margen neto del 7 %</td>
+</tr>
+</tbody>
+</table>
+
+<h2 class="text-2xl font-bold text-white mt-10 mb-3">Intereses, impuestos y beneficio neto</h2>
+<p class="text-gray-300 leading-relaxed mb-4">Tras el resultado operativo se restan o suman resultados financieros: intereses de la deuda, ingresos por inversiones o diferencias de cambio. Después se aplican impuestos y se llega al beneficio neto. En el ejemplo, restar 30.000 euros de intereses e impuestos deja un beneficio neto de 70.000, un margen neto del 7 %. Es la cifra que más titulares genera, pero no debería leerse aislada.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Un beneficio neto puede crecer porque el negocio mejora o porque se vendió un inmueble, se redujo un impuesto puntual o se recortaron gastos necesarios para el futuro. También puede caer por una amortización o provisión que no implica salida inmediata de caja. Por eso los analistas miran la calidad del beneficio: si es recurrente, si se convierte en efectivo y si la deuda es asumible.</p>
+
+<h3 class="text-lg font-semibold text-emerald-300 mt-6 mb-2">Beneficio no es lo mismo que caja</h3>
+<p class="text-gray-300 leading-relaxed mb-4">Una empresa puede registrar ventas a crédito y mostrar beneficio aunque aún no haya cobrado. También puede pagar a proveedores tarde o acumular inventario que no se vende. El estado de flujos de efectivo ayuda a comprobar si el beneficio se transforma en dinero. Si durante años el beneficio sube pero la caja operativa no acompaña, conviene preguntar por qué.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Además, el balance revela cuánta deuda hay y cuándo vence; una sola página no cuenta toda la historia.</p>
+
+<h3 class="text-lg font-semibold text-emerald-300 mt-6 mb-2">Lista de comprobación para practicar</h3>
+<ol class="list-decimal pl-6 space-y-2 text-gray-300 mb-4">
+<li>Confirma periodo, moneda, unidades y si los datos son consolidados.</li>
+<li>Compara ingresos y márgenes con al menos tres ejercicios.</li>
+<li>Separa resultados recurrentes de partidas extraordinarias.</li>
+<li>Calcula márgenes bruto, operativo y neto; no mires solo euros.</li>
+<li>Revisa deuda e intereses en el balance y la caja en flujos de efectivo.</li>
+<li>Lee notas y riesgos antes de formarte una opinión.</li>
+</ol>
+
+<h2 class="text-2xl font-bold text-white mt-10 mb-3">Errores frecuentes de principiante</h2>
+<ul class="list-disc pl-6 space-y-2 text-gray-300 mb-4">
+<li>Celebrar que las ventas suben sin mirar si los márgenes se estrechan.</li>
+<li>Comparar empresas de sectores distintos como si sus márgenes fueran equivalentes.</li>
+<li>Usar un solo trimestre, afectado por estacionalidad, como si fuera un año completo.</li>
+<li>Ignorar deuda, caja y necesidades de inversión para mantener el negocio.</li>
+<li>Confundir beneficio por acción con una garantía de rentabilidad futura.</li>
+<li>Comprar por un titular sin entender el negocio ni tu <a href="guia-perfil-de-riesgo-horizonte.html" class="text-emerald-300 underline">perfil de riesgo</a>.</li>
+</ul>
+<p class="text-gray-300 leading-relaxed mb-4">También es importante recordar que analizar una empresa no obliga a invertir en ella. Puedes estudiarla, seguirla y decidir no hacer nada. Esa paciencia protege frente a modas y frente a los <a href="guia-errores-principiante-estafas.html" class="text-emerald-300 underline">errores y estafas</a> que suelen aprovechar la prisa.</p>
+
+<h2 class="text-2xl font-bold text-white mt-10 mb-3">Conclusión: lee la historia completa</h2>
+<p class="text-gray-300 leading-relaxed mb-4">Una cuenta de resultados se entiende mejor como una cadena: ingresos, coste directo, gastos, financiación, impuestos y beneficio. Cada eslabón plantea preguntas. Practica con ejemplos inventados, compara varios años y cruza la información con balance y caja. Si quieres seguir con conceptos básicos, prueba la <a href="index.html#calculadora" class="text-emerald-300 underline">calculadora</a> o conoce <a href="quienes-somos.html" class="text-emerald-300 underline">quiénes somos</a>.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Equipo de Inversión en Pantalla · Publicado el 11 de diciembre de 2026</p>
+<p class="text-gray-300 leading-relaxed mb-4">Contenido educativo: no es asesoramiento financiero ni una recomendación de compra o venta. Antes de invertir, infórmate y, si lo necesitas, consulta a un profesional autorizado; puedes contrastar información en la CNMV.</p>
+
+  </article>
+  <div class="bg-cardBg border border-borderBg rounded-2xl p-6 mt-12">
+    <h2 class="text-lg font-bold text-white">Practica con nuestras herramientas</h2>
+    <p class="text-sm text-gray-400 leading-relaxed mt-2">Pon los conceptos en práctica con la <a href="index.html#calculadora" class="text-emerald-400 underline">calculadora de interés compuesto</a> y las <a href="herramientas.html" class="text-emerald-400 underline">herramientas interactivas</a>. Son simulaciones educativas con supuestos que eliges tú, no promesas de rentabilidad.</p>
+  </div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+  <h2 class="text-2xl font-bold text-white mb-5">Guías relacionadas</h2>
+  <div class="grid sm:grid-cols-3 gap-5">
+        <a href="guia-empezar-a-invertir-desde-cero.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Primeros pasos</span>
+          <span class="block text-base font-bold text-white mt-2 leading-snug">Cómo empezar a invertir desde cero en España con poco capital</span>
+          <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+        </a>
+        <a href="guia-fondo-de-emergencia.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Finanzas personales</span>
+          <span class="block text-base font-bold text-white mt-2 leading-snug">Fondo de emergencia: cuánto guardar y dónde tenerlo</span>
+          <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+        </a>
+        <a href="guia-interes-compuesto.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Conceptos clave</span>
+          <span class="block text-base font-bold text-white mt-2 leading-snug">Interés compuesto explicado con ejemplos: por qué empezar pronto importa</span>
+          <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+        </a>
+  </div>
+</section>
+
+        </article>
+
+    </main>
+
+    <!-- FOOTER WITH CNMV DISCLAIMER & LEGAL LINKS REQUIRED FOR ADSENSE -->
+    <footer class="bg-darkBg border-t border-borderBg py-12 text-gray-300 text-[13px]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="aviso-cnmv bg-cardBg/60 border border-borderBg/80 rounded-2xl p-6 sm:p-8 mb-8">
+                <div class="flex items-start gap-3">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                    <div class="space-y-2">
+                        <span class="font-bold text-white text-base block mb-1">Aviso legal y descargo de responsabilidad (CNMV)</span>
+                        <p class="leading-relaxed text-gray-400">El contenido presente en esta plataforma web tiene una finalidad exclusivamente <strong>divulgativa, informativa y pedagógica</strong> sobre conceptos básicos de economía y finanzas personales. <strong>En ningún caso constituye recomendación explícita de compra o venta de ningún activo financiero, ni asesoramiento personalizado de inversión</strong> en los términos previstos por la normativa vigente regulada por la Comisión Nacional del Mercado de Valores (CNMV).</p>
+                        <p class="leading-relaxed text-gray-400">Las rentabilidades pasadas no garantizan rentabilidades futuras. Las simulaciones realizadas en la calculadora son meras proyecciones teóricas basadas en supuestos numéricos y no representan promesas de rendimiento real. Antes de tomar cualquier decisión de inversión, te recomendamos realizar tu propio análisis y estar seguro de tus decisiones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENLACES LEGALES OBLIGATORIOS PARA GOOGLE ADSENSE -->
+            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 mb-6 text-xs font-semibold text-gray-300 border-b border-borderBg pb-6">
+                <a href="aprende.html" class="hover:text-emerald-400 transition">Aprende</a>
+                <a href="quienes-somos.html" class="hover:text-emerald-400 transition">Quiénes somos</a>
+                <a href="contacto.html" class="hover:text-emerald-400 transition">Contacto</a>
+                <a href="privacidad.html" class="hover:text-emerald-400 transition">Política de Privacidad</a>
+                <a href="cookies.html" class="hover:text-emerald-400 transition">Política de Cookies</a>
+                <a href="aviso-legal.html" class="hover:text-emerald-400 transition">Aviso Legal y Condiciones</a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+                <div>
+                    <span class="text-white font-bold text-sm">InversionEnPantalla - Proyecto Educativo Universitario</span>
+                    <p class="mt-0.5">Creado por estudiantes para promover la cultura financiera responsable.</p>
+                </div>
+                <div class="text-gray-500">
+                    &copy; <span id="currentYear"></span> InversionEnPantalla. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BANNER DE COOKIES (OBLIGATORIO ADSENSE / RGPD) -->
+    <div id="cookieBanner" class="fixed bottom-0 left-0 right-0 z-50 bg-cardBg border-t border-borderBg p-4 sm:p-6 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 hidden">
+        <div class="text-xs text-gray-300 max-w-4xl">
+            <span class="font-bold text-white block mb-1">Uso de cookies y privacidad</span>
+            Usamos cookies técnicas necesarias y, solo si aceptas, cookies de análisis (Google Analytics) y, en su caso, de publicidad. Si rechazas, el análisis y la publicidad personalizada quedan desactivados. Lee nuestra <a href="cookies.html" class="text-emerald-400 underline font-semibold">Política de Cookies</a> para más información.
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+            <button onclick="acceptCookies()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-xs transition shadow-md">
+                Aceptar
+            </button>
+            <button onclick="rejectCookies()" class="bg-darkBg hover:bg-borderBg text-gray-300 font-semibold px-4 py-2.5 rounded-xl text-xs border border-borderBg transition">
+                Rechazar
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        if (window.lucide) { lucide.createIcons(); }
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon) icon.setAttribute('data-lucide', mobileMenu.classList.contains('hidden') ? 'menu' : 'x');
+            if (window.lucide) { lucide.createIcons(); }
+        }
+        if (mobileMenuBtn) { mobileMenuBtn.addEventListener('click', toggleMobileMenu); }
+        function checkCookieConsent() {
+            let consent = null;
+            try { consent = localStorage.getItem('cookieConsent'); } catch(e) {}
+            if (!consent) { document.getElementById('cookieBanner').classList.remove('hidden'); }
+        }
+        function updateConsent(granted) {
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', {
+                    'ad_storage': granted ? 'granted' : 'denied',
+                    'ad_user_data': granted ? 'granted' : 'denied',
+                    'ad_personalization': granted ? 'granted' : 'denied',
+                    'analytics_storage': granted ? 'granted' : 'denied'
+                });
+            }
+        }
+        function acceptCookies() {
+            try { localStorage.setItem('cookieConsent', 'accepted'); } catch(e) {}
+            updateConsent(true);
+            document.getElementById('cookieBanner').classList.add('hidden');
+        }
+        function rejectCookies() {
+            try { localStorage.setItem('cookieConsent', 'rejected'); } catch(e) {}
+            updateConsent(false);
+            document.getElementById('cookieBanner').classList.add('hidden');
+        }
+        window.addEventListener('DOMContentLoaded', checkCookieConsent);
+
+    </script>
+</body>
+</html>

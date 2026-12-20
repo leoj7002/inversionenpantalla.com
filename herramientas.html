@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        // Google Consent Mode v2: denegado por defecto hasta que la persona acepte.
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'functionality_storage': 'granted',
+            'security_storage': 'granted',
+            'wait_for_update': 500
+        });
+        try {
+            if (localStorage.getItem('cookieConsent') === 'accepted') {
+                gtag('consent', 'update', {
+                    'ad_storage': 'granted',
+                    'ad_user_data': 'granted',
+                    'ad_personalization': 'granted',
+                    'analytics_storage': 'granted'
+                });
+            }
+        } catch (e) {}
+        gtag('js', new Date());
+        gtag('config', 'G-42140FQRF4', { 'anonymize_ip': true });
+    </script>
+    <script>
+        // Solo en producción (https): en local (file://) los scripts de Google
+        // pueden quedarse cargando y bloquear la página de pruebas.
+        if (location.protocol === 'https:') {
+            var gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-42140FQRF4';
+            document.head.appendChild(gaScript);
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas financieras interactivas | Inversión en Pantalla</title>
+    <meta name="description" content="Simulador de cartera, calculadora FIRE, inflación, coste de oportunidad y más herramientas gratuitas de educación financiera.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://inversionenpantalla.com/herramientas.html">
+    <meta name="google-adsense-account" content="ca-pub-7638079818476731">
+    <script>
+        // AdSense solo en producción (https): en local no se carga y no bloquea.
+        // La meta google-adsense-account de arriba queda siempre en el código.
+        if (location.protocol === 'https:') {
+            var adsScript = document.createElement('script');
+            adsScript.async = true;
+            adsScript.crossOrigin = 'anonymous';
+            adsScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7638079818476731';
+            document.head.appendChild(adsScript);
+        }
+    </script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inversión en Pantalla">
+    <meta property="og:title" content="Herramientas financieras interactivas | Inversión en Pantalla">
+    <meta property="og:description" content="Simulador de cartera, calculadora FIRE, inflación, coste de oportunidad y más herramientas gratuitas de educación financiera.">
+    <meta property="og:url" content="https://inversionenpantalla.com/herramientas.html">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Herramientas financieras interactivas | Inversión en Pantalla">
+    <meta name="twitter:description" content="Simulador de cartera, calculadora FIRE, inflación, coste de oportunidad y más herramientas gratuitas de educación financiera.">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Herramientas financieras interactivas", "url": "https://inversionenpantalla.com/herramientas.html", "inLanguage": "es-ES"}, {"@type": "Organization", "@id": "https://inversionenpantalla.com/#organizacion", "name": "Inversión en Pantalla", "url": "https://inversionenpantalla.com/", "email": "inversionenpantalla@gmail.com", "description": "Proyecto educativo universitario y gratuito de educación financiera para jóvenes."}]}
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b0f17%22/><polyline points=%2218,72 40,52 56,62 82,28%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%2210%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        },
+                        darkBg: '#0b0f17',
+                        cardBg: '#131b2e',
+                        borderBg: '#1f293d'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- FontAwesome para Logos Oficiales de Redes Sociales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js for interactive dynamic charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f17;
+            color: #f3f4f6;
+        }
+        .glow-emerald {
+            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.3);
+        }
+        .glow-subtle {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: #1f293d;
+            border-radius: 8px;
+            height: 8px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        .tv-ticker-wrapper {
+            width: 100%;
+            min-height: 46px;
+            display: block;
+        }
+        .tv-ticker-wrapper iframe {
+            min-height: 46px !important;
+        }
+            html { scroll-behavior: smooth; }
+        section[id], article[id] { scroll-margin-top: 150px; }
+        article a, .prose-links a { color:#34d399; text-decoration:underline; text-underline-offset:2px; }
+        article a:hover, .prose-links a:hover { color:#6ee7b7; }
+    
+        /* ===== v3: secciones separadas + lectura bonita ===== */
+        .tarjeta-lectura {
+            max-width: 48rem; margin: 2.5rem auto; padding: 2.5rem 2.75rem;
+            background: #131b2e; border: 1px solid #1f293d; border-radius: 1.25rem;
+            box-shadow: 0 18px 45px -18px rgba(0,0,0,.65);
+        }
+        @media (max-width: 640px) { .tarjeta-lectura { margin: 1.25rem 1rem; padding: 1.6rem 1.25rem; } }
+        .prosa-articulo { font-size: 1.05rem; line-height: 1.85; color: #d1d5db; }
+        .prosa-articulo p { margin: 0 0 1.15rem; line-height: 1.85; }
+        .prosa-articulo h2 { color:#fff; font-weight:800; line-height:1.25; }
+        .prosa-articulo h3 { color:#fff; font-weight:700; line-height:1.35; margin:2rem 0 .6rem; font-size:1.15rem; }
+        .prosa-articulo ul, .prosa-articulo ol { margin:0 0 1.25rem 1.4rem; line-height:1.8; }
+        .prosa-articulo ul { list-style: disc; } .prosa-articulo ol { list-style: decimal; }
+        .prosa-articulo li { margin-bottom:.45rem; }
+        .prosa-articulo strong { color:#f9fafb; }
+        .prosa-articulo a { color:#34d399; text-decoration:underline; text-underline-offset:3px; }
+        .prosa-articulo a:hover { color:#6ee7b7; }
+        .prosa-articulo blockquote { border-left:4px solid #10b981; background:rgba(16,185,129,.07);
+            padding:1rem 1.25rem; border-radius:0 .9rem .9rem 0; margin:1.5rem 0; color:#e5e7eb; }
+        .prosa-articulo table { display:block; overflow-x:auto; width:100%; border-collapse:collapse; margin:1.25rem 0 1.75rem; font-size:.92rem; }
+        .prosa-articulo th { background:rgba(16,185,129,.10); color:#fff; text-align:left; }
+        .prosa-articulo th, .prosa-articulo td { border:1px solid #1f293d; padding:.7rem .9rem; }
+        .prosa-articulo hr { border:none; border-top:1px solid #1f293d; margin:2rem 0; }
+        .meta-articulo { color:#9ca3af; font-size:.85rem; margin:.9rem 0 1.8rem; padding-bottom:1.4rem; border-bottom:1px solid #1f293d; }
+        .btn-volver { display:inline-flex; align-items:center; gap:.4rem; color:#34d399; font-weight:600; font-size:.88rem;
+            border:1px solid rgba(16,185,129,.4); border-radius:.75rem; padding:.5rem .9rem; margin-bottom:1.4rem; text-decoration:none !important; }
+        .btn-volver:hover { background:rgba(16,185,129,.1); color:#6ee7b7; }
+        .aviso-educativo { background:rgba(245,158,11,.07); border:1px solid rgba(245,158,11,.35);
+            border-radius:.9rem; padding:1rem 1.2rem; font-size:.92rem; line-height:1.7; color:#fde68a; margin:1.75rem 0; }
+        .tarjeta-guia { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+        .tarjeta-guia:hover { transform: translateY(-4px); border-color: rgba(16,185,129,.55) !important;
+            box-shadow: 0 16px 35px -16px rgba(16,185,129,.35); }
+        .nav-activo { color:#34d399 !important; }
+
+        /* ===== v5: pulido visual, jerarquía y contraste ===== */
+        :root { --texto-suave:#b6c2d4; --texto-tenue:#9fb0c7; }
+        body { font-size: 16px; }
+        .text-gray-400 { color: var(--texto-suave) !important; }
+        .text-gray-500 { color: var(--texto-tenue) !important; }
+        header nav .text-emerald-400 { color: #8fa3bf !important; }
+        header nav a.nav-activo { color: #34d399 !important; }
+        header nav a { padding-top:.55rem; padding-bottom:.55rem; }
+        .uppercase { letter-spacing: .045em !important; }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+            outline: 2px solid #34d399; outline-offset: 3px; border-radius: .5rem;
+        }
+        .tv-ticker-wrapper { min-height: 40px; opacity: .82; }
+        .tv-ticker-wrapper iframe { min-height: 40px !important; }
+        section[id], article[id] { scroll-margin-top: 104px; }
+        .tarjeta-guia p { font-size: .93rem; }
+        .termino-glosario { transition: border-color .18s ease, transform .18s ease; }
+        .termino-glosario:hover { border-color: rgba(16,185,129,.45); transform: translateY(-2px); }
+        .termino-glosario h4 { color:#fff; }
+        footer .aviso-cnmv p { font-size: .86rem; line-height: 1.75; color:#c3cede; }
+        .btn-principal { min-height: 48px; }
+        .btn-secundario { min-height: 48px; }
+
+        /* ===== v6: chispa seria, inicio ligero, tickers arriba ===== */
+        .tv-ticker-wrapper { min-height: 42px; opacity: .96; border-bottom: 1px solid #1f293d; background: rgba(11,15,23,.92); }
+        .tv-ticker-wrapper iframe { min-height: 42px !important; }
+        .hero-v6::after { content:""; position:absolute; inset:auto -10% -55% -10%; height:70%;
+            background: radial-gradient(ellipse 55% 60% at 50% 100%, rgba(16,185,129,.20), rgba(16,185,129,0) 70%);
+            pointer-events:none; }
+        .btn-principal { background: linear-gradient(135deg,#10b981,#34d399) !important;
+            box-shadow: 0 10px 28px -10px rgba(16,185,129,.55); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-principal:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(16,185,129,.65); }
+        #resTotal { color:#34d399 !important; text-shadow: 0 0 22px rgba(52,211,153,.35); }
+        #resInterest { color:#5eead4 !important; }
+        header nav a.nav-activo { color:#34d399 !important; text-shadow: 0 0 14px rgba(52,211,153,.35); }
+        .tarjeta-guia:hover { border-color: rgba(52,211,153,.65) !important;
+            box-shadow: 0 18px 40px -16px rgba(16,185,129,.45); }
+        /* v12: degradado solo en los círculos numerados de la ruta, nunca en las etiquetas de categoría */
+        #aprende .tarjeta-guia > span.numero-ruta:first-child { background: linear-gradient(135deg,#10b981,#34d399);
+            box-shadow: 0 6px 18px -6px rgba(16,185,129,.7); }
+        #aprende .tarjeta-guia > span.text-emerald-400:first-child { background: transparent; box-shadow: none; }
+        #hero .group { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+        #hero .group:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(0,0,0,.7); }
+        #calculadora .glow-subtle { box-shadow: 0 18px 45px -20px rgba(16,185,129,.28); }
+
+        /* ===== v8/v10: títulos sin subrayado verde y botón de contacto visual ===== */
+        h1,h2,h3,h4,.tarjeta-guia,.tarjeta-guia h3 { text-decoration:none !important; text-decoration-line:none !important; border-bottom:none !important; }
+        h1 a,h2 a,h3 a,h4 a,.tarjeta-guia a,a.tarjeta-guia { text-decoration:none !important; text-decoration-line:none !important; border-bottom:none !important; }
+        .btn-preguntanos { min-height:48px; background:linear-gradient(135deg,#10b981,#34d399);
+            color:#0f172a; box-shadow:0 10px 28px -10px rgba(16,185,129,.55);
+            transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-preguntanos:hover { transform:translateY(-1px);
+            box-shadow:0 14px 34px -10px rgba(16,185,129,.65); }
+    </style>
+    <!-- v19: estilos solo del Laboratorio de valoración y la calculadora PER -->
+    <style>
+        /* ===== v16 (añadido sobre el archivo activo): Laboratorio de valoración + calculadora PER ===== */
+        .laboratorio-valoracion { background:linear-gradient(135deg, rgba(16,185,129,.16), rgba(19,27,46,.96) 55%, rgba(20,184,166,.10));
+            border:1px solid rgba(52,211,153,.38); box-shadow:0 24px 55px -28px rgba(16,185,129,.45); }
+        .laboratorio-valoracion .escenario-mini { background:rgba(11,15,23,.55); border:1px solid rgba(148,163,184,.22); }
+                .per-lab, .per-lab * { box-sizing:border-box; min-width:0; }
+        .per-lab { background:linear-gradient(160deg, rgba(16,185,129,.10), rgba(19,27,46,.98) 45%); border:1px solid rgba(52,211,153,.32);
+            border-radius:1.25rem; padding:1.25rem; margin:1.25rem 0 2rem; overflow:hidden; }
+        .per-lab .per-ayuda-caja { background:rgba(11,15,23,.55); border:1px solid rgba(148,163,184,.22); border-radius:1rem; padding:1rem 1.1rem; margin-top:1.1rem; }
+        .per-lab .per-ayuda-caja li { margin:.45rem 0; }
+        .per-lab .per-datos { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.25rem; }
+        .per-lab .per-escenarios { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.25rem; }
+        @media (min-width:640px) { .per-lab .per-datos { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        @media (min-width:900px) { .per-lab .per-escenarios { grid-template-columns:repeat(3,minmax(0,1fr)); } .per-lab { padding:1.6rem; } }
+        .per-lab .per-campo { background:rgba(11,15,23,.45); border:1px solid rgba(148,163,184,.18); border-radius:.9rem; padding:.85rem; }
+                .per-lab .per-fila { display:block; }
+        .per-lab .per-fila label { display:block; width:100%; margin:0 0 .55rem; font-size:.9rem; font-weight:700; color:#e5e7eb; line-height:1.3; }
+        .per-lab .per-numero { display:flex; align-items:center; gap:.35rem; width:100%; max-width:9rem; }
+        .per-lab .per-numero input[type=number] { flex:1 1 auto; min-width:0; }
+        .per-lab .per-numero span { flex:0 0 auto; font-size:.78rem; color:#9ca3af; }
+        .per-lab input[type=number] { width:100%; max-width:100%; background:#0b0f17; border:1px solid #26334d; border-radius:.6rem;
+            padding:.42rem .5rem; color:#fff; font-size:.95rem; font-weight:700; text-align:right; }
+        .per-lab input[type=number]:focus { outline:2px solid rgba(52,211,153,.65); outline-offset:1px; }
+        .per-lab input[type=range] { display:block; width:100%; max-width:100%; margin:.7rem 0 .15rem; accent-color:#10b981; }
+        .per-lab .per-ayuda { font-size:.8rem; line-height:1.45; color:#9ca3af; margin:.45rem 0 0; }
+        .per-lab .per-tarjeta { background:rgba(11,15,23,.62); border:1px solid rgba(148,163,184,.22); border-radius:1rem; padding:1rem; overflow:hidden; }
+        .per-lab .per-tarjeta .per-campo { margin-top:.8rem; }
+        .per-lab .per-resultado { border-top:1px solid rgba(148,163,184,.2); margin-top:1rem; padding-top:.9rem; }
+        .per-lab .per-precio { font-size:1.9rem; line-height:1.1; font-weight:800; margin:.25rem 0; overflow-wrap:anywhere; }
+        .per-lab .per-barra-fondo { height:.65rem; background:rgba(148,163,184,.18); border-radius:999px; overflow:hidden; margin-top:.7rem; }
+        .per-lab .per-barra { height:100%; border-radius:999px; min-width:2%; max-width:100%; }
+        .per-lab .per-formula { font-size:.78rem; line-height:1.5; color:#9ca3af; overflow-wrap:anywhere; }
+        @media (prefers-reduced-motion: reduce) { .per-lab .per-barra { transition:none; } }
+            .per-lab .per-buscador { background:rgba(11,15,23,.55); border:1px solid rgba(52,211,153,.28); border-radius:1rem; padding:1rem 1.1rem; margin-top:1.1rem; }
+        .per-lab .per-buscador-fila { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.7rem; }
+        .per-lab .per-buscador input[type=text] { flex:1 1 14rem; min-width:0; background:#0b0f17; border:1px solid #26334d; border-radius:.65rem; padding:.65rem .8rem; color:#f9fafb; font-size:.95rem; }
+        .per-lab .per-buscador input[type=text]:focus { outline:2px solid rgba(52,211,153,.65); outline-offset:1px; }
+        .per-lab .per-buscador button { flex:0 0 auto; background:#10b981; color:#052e22; font-weight:800; border:0; border-radius:.65rem; padding:.65rem 1rem; cursor:pointer; font-size:.92rem; }
+        .per-lab .per-buscador button:hover { background:#34d399; }
+        .per-lab .per-buscador-aviso { display:none; color:#fde68a; font-size:.85rem; margin-top:.6rem; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-emerald-500 selection:text-black">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/90 border-b border-borderBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 relative">
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Inversion<span class="text-emerald-400">EnPantalla</span></span>
+                    <span class="text-[11px] text-gray-400 block font-medium -mt-1">Educación Financiera</span>
+                </div>
+            </div>
+            
+            <!-- Navegación de Escritorio: enlaces de ancla a secciones visibles de esta misma página -->
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-gray-300 mx-auto" aria-label="Navegación principal">
+                <a href="index.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="home" class="w-4 h-4 text-emerald-400"></i> Inicio</a>
+                <a href="aprende.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Aprende</a>
+                <div class="relative group">
+                    <a href="herramientas.html" class="nav-activo hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold py-2"><i data-lucide="wrench" class="w-4 h-4 text-emerald-400"></i> Herramientas <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i></a>
+                    <div class="absolute left-0 mt-1 w-72 bg-cardBg border border-borderBg rounded-xl shadow-2xl p-2 hidden group-hover:block z-50">
+                        <a href="herramientas.html#simulador-cartera" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="pie-chart" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Simulador de Cartera</a>
+                        <a href="herramientas.html#comparador-bancos" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="building-2" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Banco vs. Remunerada</a>
+                        <a href="herramientas.html#calculadora-fire" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="flame" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Libertad Financiera (FIRE)</a>
+                        <a href="herramientas.html#calculadora-inflacion" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="trending-down" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Calculadora de Inflación</a>
+                        <a href="herramientas.html#simulador-historico" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="history" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Simulador Histórico Gigantes</a>
+                        <a href="herramientas.html#coste-oportunidad" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="clock" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Coste de Oportunidad</a>
+                    </div>
+                </div>
+                <a href="tests.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i> Tests</a>
+                <a href="quienes-somos.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="users" class="w-4 h-4 text-emerald-400"></i> Quiénes somos</a>
+                <a href="contacto.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i> Contacto</a>
+            </nav>
+
+            <!-- Botón de Escritorio (Oculto en móvil) -->
+            <div class="hidden lg:flex shrink-0">
+                <a href="index.html#calculadora" class="inline-flex items-center gap-2 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/10 font-semibold px-4 py-2.5 rounded-xl transition-all text-sm">
+                    <span>Simular Inversión</span>
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Botón Menú Hamburguesa para Móvil (Visible solo en móvil arriba a la derecha) -->
+            <div class="lg:hidden flex items-center">
+                <button id="mobileMenuBtn" aria-label="Abrir o cerrar el menú" aria-expanded="false" class="p-3 bg-cardBg border border-borderBg rounded-xl text-gray-200 hover:text-emerald-300 transition">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Menú Desplegable Móvil: enlaces de ancla que cierran el menú y saltan a la sección -->
+            <div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 w-full bg-cardBg border-b border-borderBg px-6 py-6 space-y-2 shadow-2xl z-50 max-h-[80vh] overflow-y-auto">
+                <a href="index.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="home" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Inicio</a>
+                <a href="aprende.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Aprende</a>
+                <a href="herramientas.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="wrench" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Herramientas</a>
+                <a href="tests.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Tests</a>
+                <a href="quienes-somos.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="users" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Quiénes somos</a>
+                <a href="contacto.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="mail" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Contacto</a>
+                <div class="pt-2">
+                    <a href="index.html#calculadora" onclick="toggleMobileMenu();" class="block text-center bg-emerald-500 text-black font-bold px-4 py-3.5 rounded-xl text-sm shadow-md">Simular Inversión</a>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+            <!-- TICKER TRADINGVIEW (arriba del todo, bajo la cabecera) -->
+        <div class="w-full bg-darkBg/60 border-y border-borderBg tv-ticker-wrapper" aria-hidden="true">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="application/json" id="tvTickerConfig">
+                {
+                "symbols": [
+                    { "proName": "FOREXCOM:SPXUSD", "title": "S&P 500" },
+                    { "proName": "FOREXCOM:NSXUSD", "title": "NASDAQ" },
+                    { "proName": "FOREXCOM:DJI", "title": "Dow Jones" },
+                    { "proName": "NASDAQ:META", "title": "Meta" },
+                    { "proName": "NASDAQ:GOOGL", "title": "Google" },
+                    { "proName": "NASDAQ:NVDA", "title": "Nvidia" },
+                    { "proName": "NASDAQ:MSFT", "title": "Microsoft" },
+                    { "proName": "NYSE:UBER", "title": "Uber" },
+                    { "proName": "NASDAQ:NXT", "title": "Nextpower" },
+                    { "proName": "NASDAQ:MU", "title": "Micron" },
+                    { "proName": "NASDAQ:AAPL", "title": "Apple" },
+                    { "proName": "NASDAQ:TSLA", "title": "Tesla" },
+                    { "proName": "NASDAQ:AMZN", "title": "Amazon" },
+                    { "proName": "NASDAQ:NFLX", "title": "Netflix" },
+                    { "proName": "NASDAQ:PEP", "title": "PepsiCo" },
+                    { "proName": "NYSE:MCD", "title": "McDonald's" }
+                ],
+                "showSymbolLogo": true,
+                "isTransparent": true,
+                "displayMode": "adaptive",
+                "colorTheme": "dark",
+                "locale": "es"
+                }
+                </script>
+                <script>
+                // Cinta de cotizaciones solo en producción (https).
+                if (location.protocol === 'https:') {
+                    var tvScript = document.createElement('script');
+                    tvScript.type = 'text/javascript';
+                    tvScript.async = true;
+                    tvScript.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+                    tvScript.textContent = document.getElementById('tvTickerConfig').textContent;
+                    document.currentScript.parentNode.appendChild(tvScript);
+                }
+                </script>
+            </div>
+        </div>
+
+    <main class="flex-grow">
+
+        <section id="herramientas" class="py-16 ">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase rounded-full border border-emerald-500/25">Panel Interactivo</span>
+                    <h1 class="text-3xl font-extrabold text-white mt-3">Herramientas Financieras Interactivas</h1>
+                    <p class="text-gray-400 text-sm mt-2">Selecciona la herramienta que quieras probar para planificar tu futuro y tomar el control de tus finanzas.</p>
+
+                    <!-- SELECTOR DE SUB-HERRAMIENTAS (7 OPCIONES) -->
+                    <div class="flex flex-wrap justify-center gap-2 mt-8 p-1.5 bg-cardBg border border-borderBg rounded-2xl max-w-5xl mx-auto">
+                        <button onclick="selectSubTool('simulador-cartera')" id="btn-subtool-simulador-cartera" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-emerald-500 text-black">
+                            <i data-lucide="pie-chart" class="w-4 h-4"></i> Simulador de Cartera
+                        </button>
+                        <button onclick="selectSubTool('comparador-bancos')" id="btn-subtool-comparador-bancos" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-gray-400 hover:text-white">
+                            <i data-lucide="building-2" class="w-4 h-4"></i> Banco vs Remunerada
+                        </button>
+                        <button onclick="selectSubTool('calculadora-fire')" id="btn-subtool-calculadora-fire" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-gray-400 hover:text-white">
+                            <i data-lucide="flame" class="w-4 h-4"></i> Libertad Financiera (FIRE)
+                        </button>
+                        <button onclick="selectSubTool('calculadora-inflacion')" id="btn-subtool-calculadora-inflacion" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-gray-400 hover:text-white">
+                            <i data-lucide="trending-down" class="w-4 h-4"></i> Calculadora de Inflación
+                        </button>
+                        <button onclick="selectSubTool('simulador-historico')" id="btn-subtool-simulador-historico" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-gray-400 hover:text-white">
+                            <i data-lucide="history" class="w-4 h-4"></i> Histórico Gigantes & Índices
+                        </button>
+                        <button onclick="selectSubTool('coste-oportunidad')" id="btn-subtool-coste-oportunidad" class="subtool-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-gray-400 hover:text-white">
+                            <i data-lucide="clock" class="w-4 h-4"></i> Coste de Oportunidad
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-HERRAMIENTA 1: SIMULADOR DE CARTERA -->
+                <div id="subtool-simulador-cartera" class="subtool-content">
+                    <div class="mb-8 p-4 bg-cardBg border border-red-500/30 rounded-2xl text-left flex flex-col sm:flex-row items-center justify-between gap-4 glow-subtle max-w-4xl mx-auto">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 bg-red-500/10 text-red-500 rounded-xl shrink-0">
+                                <i data-lucide="youtube" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white flex items-center gap-1.5">¿Buscas estimaciones realistas para tus acciones?</h4>
+                                <p class="text-xs text-gray-300 mt-0.5 leading-relaxed">En nuestro <strong>canal de YouTube</strong> subimos análisis fundamentales detallados de grandes empresas (Meta, Microsoft, Amazon...).</p>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/@inversionenpantalla" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center text-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-xl transition text-xs whitespace-nowrap shrink-0 shadow-md shadow-red-600/20">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                            <span>Ver Análisis en YouTube</span>
+                        </a>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-6 bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle space-y-6">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-white">Diseña Tu Cesta (Máx. 10 Acciones)</h3>
+                                    <p class="text-xs text-gray-400 mt-0.5">Escribe el nombre, capital y rentabilidad anualizada.</p>
+                                </div>
+                                <button type="button" id="addStockBtn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow-md shadow-emerald-500/20">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Añadir Acción
+                                </button>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Capital Total a Simular (€)</label>
+                                <div class="flex items-center gap-1 bg-darkBg px-3 py-2 rounded-xl border border-borderBg">
+                                    <span class="text-emerald-400 font-bold">€</span>
+                                    <input type="number" id="totalCapitalInput" value="10000" min="100" step="500" class="w-full bg-transparent font-bold text-white focus:outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div id="stocksListContainer" class="space-y-4 max-h-[420px] overflow-y-auto pr-2"></div>
+
+                            <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-xs text-emerald-300 flex items-center justify-between">
+                                <span id="capitalStatusText">Capital asignado: 10.000 € / 10.000 €</span>
+                                <span id="capitalBadge" class="font-bold text-emerald-400">100% Asignado</span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="bg-cardBg border border-borderBg p-6 rounded-2xl glow-subtle">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-base font-bold text-white">Distribución de Pesos</h3>
+                                    <span id="portfolioReturnBadge" class="px-3 py-1 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold rounded-lg">Rentabilidad Cartera: 0.0%</span>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-4 items-center">
+                                    <div class="h-60 w-full flex items-center justify-center relative">
+                                        <canvas id="portfolioChart"></canvas>
+                                    </div>
+                                    <div id="customLegendContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                                </div>
+                            </div>
+
+                            <div class="bg-cardBg border border-borderBg p-6 rounded-2xl space-y-3">
+                                <h4 class="text-sm font-bold text-white mb-2">Resumen de Rentabilidad Ponderada</h4>
+                                <div class="flex justify-between text-xs text-gray-300 border-b border-borderBg pb-2">
+                                    <span>Capital Total Invertido:</span>
+                                    <span id="resSummaryCapital" class="font-bold text-white">10.000 €</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-300 border-b border-borderBg pb-2">
+                                    <span>Rentabilidad Anualizada Ponderada:</span>
+                                    <span id="resSummaryReturn" class="font-bold text-emerald-400">0.0%</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-300 pt-1">
+                                    <span>Valor Final Estimado (5 años):</span>
+                                    <span id="resSummaryFinalValue" class="font-bold text-teal-300">0 €</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-HERRAMIENTA 2: COMPARADOR DE BANCOS -->
+                <div id="subtool-comparador-bancos" class="subtool-content hidden max-w-4xl mx-auto space-y-6">
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-white">¿Cuánto dinero ganas pasándote a una cuenta remunerada?</h3>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Ahorros en tu cuenta (€)</label>
+                                <input type="number" id="bankSavings" value="3000" min="100" step="100" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Años sin mover el dinero</label>
+                                <input type="number" id="bankYears" value="5" min="1" max="20" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Interés Cuenta Corriente Habitual (%)</label>
+                                <input type="number" id="bankRateOld" value="0.0" step="0.1" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-gray-400 focus:outline-none" readonly>
+                            </div>
+                        </div>
+
+                        <div class="bg-darkBg border border-borderBg p-6 rounded-2xl text-center space-y-4">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Resultado en Cuenta Remunerada (2.5% TAE)</span>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg">
+                                <span class="text-xs text-gray-400 block">Ganancia extra por mover tu dinero:</span>
+                                <span id="bankExtraEarnings" class="text-3xl font-black text-emerald-400 block mt-1">+0 €</span>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed">Compara la remuneración y las condiciones vigentes antes de contratar; pueden cambiar.</p>
+                            <a href="https://newapp.myinvestor.es/do/SIGNUP?promotionalCode=GXIVR" target="_blank" rel="sponsored nofollow noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-4 py-2.5 rounded-xl transition text-xs shadow-md shadow-emerald-500/20 w-full">
+                                <span>Abrir cuenta remunerada en MyInvestor</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a><p class="text-[11px] text-gray-500 leading-relaxed mt-2">Enlace promocional: podemos recibir una compensación. No es una recomendación.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-HERRAMIENTA 3: LIBERTAD FINANCIERA (FIRE) + EXPLICACIÓN REGLA DEL 4% -->
+                <div id="subtool-calculadora-fire" class="subtool-content hidden max-w-4xl mx-auto space-y-6">
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-white">Calculadora de Libertad Financiera (FIRE)</h3>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Edad actual</label>
+                                <input type="number" id="fireAge" value="20" min="16" max="60" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Gasto mensual deseado en el futuro (€)</label>
+                                <input type="number" id="fireExpenses" value="1500" min="500" step="100" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Ahorro e inversión mensual (€)</label>
+                                <input type="number" id="fireSavings" value="300" min="50" step="50" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="bg-darkBg border border-borderBg p-6 rounded-2xl text-center space-y-4">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Tu Objetivo FIRE (Regla del 4%)</span>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg space-y-1">
+                                <span class="text-xs text-gray-400 block">Capital objetivo necesario:</span>
+                                <span id="fireTargetCapital" class="text-2xl font-black text-emerald-400 block">450.000 €</span>
+                            </div>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg space-y-1">
+                                <span class="text-xs text-gray-400 block">Edad estimada de jubilación anticipada:</span>
+                                <span id="fireRetirementAge" class="text-2xl font-black text-teal-300 block">43 años</span>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed">Calculado asumiendo un 7% de rentabilidad media anual ajustada en fondos indexados.</p>
+                        </div>
+                    </div>
+
+                    <!-- CAJA EXPLICATIVA DE LA REGLA DEL 4% -->
+                    <div class="bg-cardBg border border-emerald-500/30 p-6 rounded-2xl glow-subtle space-y-3">
+                        <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+                            <i data-lucide="info" class="w-5 h-5"></i>
+                            <h4>¿Qué es la Regla del 4% en el movimiento FIRE?</h4>
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            La <strong>regla del 4%</strong> es un principio financiero que indica que puedes retirar un 4% del total de tu capital invertido durante el primer año de tu jubilación anticipada, y ajustar esa cantidad según la inflación en los años siguientes, con una probabilidad muy alta de que tus ahorros nunca se agoten durante al menos 30 años.
+                        </p>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Matemáticamente, esto significa que para vivir de tus inversiones necesitas acumular exactamente 25 veces tus gastos anuales. Por ejemplo, si necesitas 1.800€ al mes (21.600€ al año), tu meta será alcanzar un patrimonio de 540.000€ invertidos generando rentabilidad de forma pasiva.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SUB-HERRAMIENTA 4: CALCULADORA DE INFLACIÓN -->
+                <div id="subtool-calculadora-inflacion" class="subtool-content hidden max-w-4xl mx-auto space-y-6">
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-white">Calculadora de Pérdida por Inflación</h3>
+                            <p class="text-xs text-gray-400">Descubre cuánto poder de compra pierde tu dinero estanco en una cuenta corriente al cabo de los años.</p>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Dinero ahorrado actualmente (€)</label>
+                                <input type="number" id="infAmount" value="5000" min="100" step="500" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Años transcurridos</label>
+                                <input type="number" id="infYears" value="10" min="1" max="30" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Inflación media estimada anual (%)</label>
+                                <input type="number" id="infRate" value="3.0" min="0.5" max="10" step="0.5" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="bg-darkBg border border-borderBg p-6 rounded-2xl text-center space-y-4">
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block">Poder Adquisitivo Real Futuro</span>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg space-y-1">
+                                <span id="infTextLabel" class="text-xs text-gray-400 block">Lo que valdrán tus 5.000 € en el futuro:</span>
+                                <span id="infRealValue" class="text-3xl font-black text-amber-400 block">3.720 €</span>
+                            </div>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg space-y-1">
+                                <span class="text-xs text-gray-400 block">Pérdida estimada de valor:</span>
+                                <span id="infLossValue" class="text-xl font-bold text-red-400 block">-1.280 € (-25.6%)</span>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed">La inflación actúa como un impuesto silencioso que reduce tu capacidad de compra año tras año si no pones a trabajar el dinero.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-HERRAMIENTA 5: SIMULADOR HISTÓRICO DE GIGANTES E ÍNDICES -->
+                <div id="subtool-simulador-historico" class="subtool-content hidden max-w-4xl mx-auto space-y-6">
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-white">Simulador Histórico de Gigantes & Índices</h3>
+                            <p class="text-xs text-gray-400">Descubre cuánto valdría hoy tu dinero si hubieras invertido en el pasado en las empresas más famosas o en los índices globales.</p>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Dinero a invertir (€)</label>
+                                <input type="number" id="histAmount" value="1000" min="100" step="100" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Selecciona el Activo</label>
+                                <select id="histAsset" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                                    <option value="sp500">S&P 500 (Índice General)</option>
+                                    <option value="nasdaq">Nasdaq 100 (Índice Tecnológico)</option>
+                                    <option value="microsoft">Microsoft (MSFT)</option>
+                                    <option value="apple">Apple (AAPL)</option>
+                                    <option value="nvidia">Nvidia (NVDA)</option>
+                                    <option value="alphabet">Alphabet / Google (GOOGL)</option>
+                                    <option value="amazon">Amazon (AMZN)</option>
+                                    <option value="meta">Meta / Facebook (META)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Momento de la inversión</label>
+                                <select id="histTime" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                                    <option value="1">Hace 1 año</option>
+                                    <option value="3">Hace 3 años</option>
+                                    <option value="5" selected>Hace 5 años</option>
+                                    <option value="10">Hace 10 años</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="bg-darkBg border border-borderBg p-6 rounded-2xl text-center space-y-4">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Valor Actual Estimado de tu Inversión</span>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg space-y-1">
+                                <span class="text-xs text-gray-400 block">Tu capital hoy se convertiría en:</span>
+                                <span id="histResultValue" class="text-3xl font-black text-emerald-400 block">0 €</span>
+                            </div>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg space-y-1">
+                                <span class="text-xs text-gray-400 block">Beneficio neto obtenido:</span>
+                                <span id="histResultProfit" class="text-xl font-bold text-teal-300 block">+0 €</span>
+                            </div>
+                            <p id="histComment" class="text-xs text-gray-400 leading-relaxed">Las grandes empresas tecnológicas y los índices globales han demostrado una enorme resiliencia y rentabilidad a lo largo de los ciclos de mercado.</p>
+                            <!-- ENLACE BONITO DE BÚSQUEDA EN GOOGLE -->
+                            <div id="histGoogleLinkContainer" class="pt-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-HERRAMIENTA 6: COSTE DE OPORTUNIDAD -->
+                <div id="subtool-coste-oportunidad" class="subtool-content hidden max-w-4xl mx-auto space-y-6">
+                    <div class="bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-white">Calculadora del Coste de Oportunidad de Esperar</h3>
+                            <p class="text-xs text-gray-400">¿Cuánto te cuesta posponer el inicio de tus inversiones 5 años? Compara empezar hoy frente a esperar.</p>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Aportación mensual (€)</label>
+                                <input type="number" id="coMonthly" value="150" min="50" step="50" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Años que planeas invertir en total</label>
+                                <input type="number" id="coYears" value="25" min="5" max="40" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Años de retraso al empezar (ej: 5 años)</label>
+                                <input type="number" id="coDelay" value="5" min="1" max="15" class="w-full bg-darkBg border border-borderBg rounded-xl p-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="bg-darkBg border border-borderBg p-6 rounded-2xl text-center space-y-4">
+                            <span class="text-xs font-bold text-rose-400 uppercase tracking-wider block">Dinero Perdido por Esperar</span>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg space-y-1">
+                                <span class="text-xs text-gray-400 block">Patrimonio que dejas de ganar:</span>
+                                <span id="coLossResult" class="text-3xl font-black text-rose-400 block">0 €</span>
+                            </div>
+                            <div class="p-4 bg-cardBg rounded-xl border border-borderBg space-y-1">
+                                <span class="text-xs text-gray-400 block">Capital final si empiezas hoy vs tarde:</span>
+                                <span id="coCompareResult" class="text-sm font-bold text-gray-200 block">0 € vs 0 €</span>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed">El tiempo en el mercado es infinitamente más importante que tratar de sincronizar el momento perfecto para entrar, el tiempo en el mercado vence al "timing" en el mercado. Este cálculo ha sido basándonos en la rentabilidad media histórica de la bolsa(10% anual).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER WITH CNMV DISCLAIMER & LEGAL LINKS REQUIRED FOR ADSENSE -->
+    <footer class="bg-darkBg border-t border-borderBg py-12 text-gray-300 text-[13px]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="aviso-cnmv bg-cardBg/60 border border-borderBg/80 rounded-2xl p-6 sm:p-8 mb-8">
+                <div class="flex items-start gap-3">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                    <div class="space-y-2">
+                        <span class="font-bold text-white text-base block mb-1">Aviso legal y descargo de responsabilidad (CNMV)</span>
+                        <p class="leading-relaxed text-gray-400">El contenido presente en esta plataforma web tiene una finalidad exclusivamente <strong>divulgativa, informativa y pedagógica</strong> sobre conceptos básicos de economía y finanzas personales. <strong>En ningún caso constituye recomendación explícita de compra o venta de ningún activo financiero, ni asesoramiento personalizado de inversión</strong> en los términos previstos por la normativa vigente regulada por la Comisión Nacional del Mercado de Valores (CNMV).</p>
+                        <p class="leading-relaxed text-gray-400">Las rentabilidades pasadas no garantizan rentabilidades futuras. Las simulaciones realizadas en la calculadora son meras proyecciones teóricas basadas en supuestos numéricos y no representan promesas de rendimiento real. Antes de tomar cualquier decisión de inversión, te recomendamos realizar tu propio análisis y estar seguro de tus decisiones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENLACES LEGALES OBLIGATORIOS PARA GOOGLE ADSENSE -->
+            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 mb-6 text-xs font-semibold text-gray-300 border-b border-borderBg pb-6">
+                <a href="aprende.html" class="hover:text-emerald-400 transition">Aprende</a>
+                <a href="quienes-somos.html" class="hover:text-emerald-400 transition">Quiénes somos</a>
+                <a href="contacto.html" class="hover:text-emerald-400 transition">Contacto</a>
+                <a href="privacidad.html" class="hover:text-emerald-400 transition">Política de Privacidad</a>
+                <a href="cookies.html" class="hover:text-emerald-400 transition">Política de Cookies</a>
+                <a href="aviso-legal.html" class="hover:text-emerald-400 transition">Aviso Legal y Condiciones</a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+                <div>
+                    <span class="text-white font-bold text-sm">InversionEnPantalla - Proyecto Educativo Universitario</span>
+                    <p class="mt-0.5">Creado por estudiantes para promover la cultura financiera responsable.</p>
+                </div>
+                <div class="text-gray-500">
+                    &copy; <span id="currentYear"></span> InversionEnPantalla. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BANNER DE COOKIES (OBLIGATORIO ADSENSE / RGPD) -->
+    <div id="cookieBanner" class="fixed bottom-0 left-0 right-0 z-50 bg-cardBg border-t border-borderBg p-4 sm:p-6 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 hidden">
+        <div class="text-xs text-gray-300 max-w-4xl">
+            <span class="font-bold text-white block mb-1">Uso de cookies y privacidad</span>
+            Usamos cookies técnicas necesarias y, solo si aceptas, cookies de análisis (Google Analytics) y, en su caso, de publicidad. Si rechazas, el análisis y la publicidad personalizada quedan desactivados. Lee nuestra <a href="cookies.html" class="text-emerald-400 underline font-semibold">Política de Cookies</a> para más información.
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+            <button onclick="acceptCookies()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-xs transition shadow-md">
+                Aceptar
+            </button>
+            <button onclick="rejectCookies()" class="bg-darkBg hover:bg-borderBg text-gray-300 font-semibold px-4 py-2.5 rounded-xl text-xs border border-borderBg transition">
+                Rechazar
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        lucide.createIcons();
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        }
+
+        if(mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        }
+
+        // Navegación interna: solo desplaza a la sección. No oculta ningún contenido;
+        // todas las secciones están visibles en la página aunque JavaScript falle.
+        function irASeccion(id) { window.location.hash = id; }
+
+        // LÓGICA GESTIÓN DE COOKIES & BANNER
+        function checkCookieConsent() {
+            let consent = null;
+            try { consent = localStorage.getItem('cookieConsent'); } catch(e) {}
+            if (!consent) {
+                document.getElementById('cookieBanner').classList.remove('hidden');
+            }
+        }
+        function updateConsent(granted) {
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', {
+                    'ad_storage': granted ? 'granted' : 'denied',
+                    'ad_user_data': granted ? 'granted' : 'denied',
+                    'ad_personalization': granted ? 'granted' : 'denied',
+                    'analytics_storage': granted ? 'granted' : 'denied'
+                });
+            }
+        }
+        function acceptCookies() {
+            try { localStorage.setItem('cookieConsent', 'accepted'); } catch(e) {}
+            updateConsent(true);
+            document.getElementById('cookieBanner').classList.add('hidden');
+        }
+        function rejectCookies() {
+            try { localStorage.setItem('cookieConsent', 'rejected'); } catch(e) {}
+            updateConsent(false);
+            document.getElementById('cookieBanner').classList.add('hidden');
+        }
+        window.addEventListener('DOMContentLoaded', checkCookieConsent);
+
+        // LÓGICA SUB-HERRAMIENTAS INTERACTIVAS
+        function selectSubTool(subToolId) {
+            document.querySelectorAll('.subtool-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('subtool-' + subToolId).classList.remove('hidden');
+
+            document.querySelectorAll('.subtool-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-black');
+                btn.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById('btn-subtool-' + subToolId);
+            if(activeBtn) {
+                activeBtn.classList.remove('text-gray-400');
+                activeBtn.classList.add('bg-emerald-500', 'text-black');
+            }
+        }
+
+        // LÓGICA SUB-TESTS (PERFIL VS CONOCIMIENTOS VS PSICOLOGÍA)
+        function selectSubTest(testId) {
+            document.querySelectorAll('.subtest-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('subtest-content-' + testId).classList.remove('hidden');
+
+            document.querySelectorAll('.subtest-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-black', 'shadow-lg', 'shadow-emerald-500/20');
+                btn.classList.add('bg-cardBg', 'border', 'border-borderBg', 'text-gray-300');
+            });
+            const activeBtn = document.getElementById('btn-subtest-' + testId);
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-cardBg', 'border', 'border-borderBg', 'text-gray-300');
+                activeBtn.classList.add('bg-emerald-500', 'text-black', 'shadow-lg', 'shadow-emerald-500/20');
+            }
+        }
+
+        // LÓGICA SUB-MÓDULOS DE APRENDIZAJE (APRENDA)
+
+        // CÁLCULOS COMPARADOR BANCO
+        const bankSavings = document.getElementById('bankSavings');
+        const bankYears = document.getElementById('bankYears');
+        const bankExtraEarnings = document.getElementById('bankExtraEarnings');
+
+        function calcBank() {
+            if(!bankSavings) return;
+            const savings = parseFloat(bankSavings.value) || 0;
+            const years = parseInt(bankYears.value) || 1;
+            const rateRemunerated = 0.025; // 2.5% TAE
+            const finalValue = savings * Math.pow(1 + rateRemunerated, years);
+            const extra = finalValue - savings;
+            bankExtraEarnings.textContent = '+' + formatEUR(extra);
+        }
+        if(bankSavings) {
+            bankSavings.addEventListener('input', calcBank);
+            bankYears.addEventListener('input', calcBank);
+            calcBank();
+        }
+
+        // CÁLCULOS FIRE
+        const fireAge = document.getElementById('fireAge');
+        const fireExpenses = document.getElementById('fireExpenses');
+        const fireSavings = document.getElementById('fireSavings');
+        const fireTargetCapital = document.getElementById('fireTargetCapital');
+        const fireRetirementAge = document.getElementById('fireRetirementAge');
+
+        function calcFIRE() {
+            if(!fireAge) return;
+            const age = parseInt(fireAge.value) || 20;
+            const monthlyExp = parseFloat(fireExpenses.value) || 1000;
+            const monthlySav = parseFloat(fireSavings.value) || 200;
+
+            const annualExp = monthlyExp * 12;
+            const targetCap = annualExp * 25; // Regla del 4%
+            fireTargetCapital.textContent = formatEUR(targetCap);
+
+            let currentCap = 0;
+            let yearsNeeded = 0;
+            const annualReturn = 0.07;
+            const rMonthly = annualReturn / 12;
+
+            while(currentCap < targetCap && yearsNeeded < 60) {
+                for(let m = 0; m < 12; m++) {
+                    currentCap = (currentCap + monthlySav) * (1 + rMonthly);
+                }
+                yearsNeeded++;
+            }
+            fireRetirementAge.textContent = (age + yearsNeeded) + ' años (' + yearsNeeded + ' años de inversión)';
+        }
+        if(fireAge) {
+            fireAge.addEventListener('input', calcFIRE);
+            fireExpenses.addEventListener('input', calcFIRE);
+            fireSavings.addEventListener('input', calcFIRE);
+            calcFIRE();
+        }
+
+        // CÁLCULOS INFLACIÓN (CON TEXTO DINÁMICO ACTUALIZADO)
+        const infAmount = document.getElementById('infAmount');
+        const infYears = document.getElementById('infYears');
+        const infRate = document.getElementById('infRate');
+        const infRealValue = document.getElementById('infRealValue');
+        const infLossValue = document.getElementById('infLossValue');
+        const infTextLabel = document.getElementById('infTextLabel');
+
+        function calcInflation() {
+            if(!infAmount) return;
+            const P = parseFloat(infAmount.value) || 0;
+            const y = parseInt(infYears.value) || 1;
+            const r = (parseFloat(infRate.value) || 3) / 100;
+
+            const realVal = P / Math.pow(1 + r, y);
+            const loss = P - realVal;
+            const lossPercent = P > 0 ? (loss / P) * 100 : 0;
+
+            if(infTextLabel) {
+                infTextLabel.textContent = `Lo que valdrán tus ${formatEUR(P)} en el futuro:`;
+            }
+            infRealValue.textContent = formatEUR(realVal);
+            infLossValue.textContent = '-' + formatEUR(loss) + ' (-' + lossPercent.toFixed(1) + '%)';
+        }
+        if(infAmount) {
+            infAmount.addEventListener('input', calcInflation);
+            infYears.addEventListener('input', calcInflation);
+            infRate.addEventListener('input', calcInflation);
+            calcInflation();
+        }
+
+        // --- SIMULADOR HISTÓRICO DE GIGANTES E ÍNDICES ---
+        const histAmount = document.getElementById('histAmount');
+        const histAsset = document.getElementById('histAsset');
+        const histTime = document.getElementById('histTime');
+        const histResultValue = document.getElementById('histResultValue');
+        const histResultProfit = document.getElementById('histResultProfit');
+        const histComment = document.getElementById('histComment');
+        const histGoogleLinkContainer = document.getElementById('histGoogleLinkContainer');
+
+        const assetHistoricalReturns = {
+            'sp500': 0.11,
+            'nasdaq': 0.15,
+            'microsoft': 0.22,
+            'apple': 0.24,
+            'nvidia': 0.45,
+            'alphabet': 0.18,
+            'amazon': 0.17,
+            'meta': 0.20
+        };
+
+        const assetSearchQueries = {
+            'sp500': 'stock s&p 500',
+            'nasdaq': 'stock nasdaq-100',
+            'microsoft': 'stock microsoft',
+            'apple': 'stock apple',
+            'nvidia': 'stock nvidia',
+            'alphabet': 'stock alphabet',
+            'amazon': 'stock amazon',
+            'meta': 'stock meta'
+        };
+
+        function calcHistorical() {
+            if(!histAmount) return;
+            const P = parseFloat(histAmount.value) || 0;
+            const assetKey = histAsset.value;
+            const years = parseInt(histTime.value) || 1;
+            const cagr = assetHistoricalReturns[assetKey] || 0.10;
+
+            const futureVal = P * Math.pow(1 + cagr, years);
+            const profit = futureVal - P;
+
+            histResultValue.textContent = formatEUR(futureVal);
+            histResultProfit.textContent = '+' + formatEUR(profit);
+            histComment.textContent = `Simulación basada en un rendimiento histórico estimado del ${(cagr * 100).toFixed(0)}% anual para ${histAsset.options[histAsset.selectedIndex].text} en los últimos ${years} años.`;
+
+            // Enlace de búsqueda en Google con el formato "Ver gráfica de [Nombre del Activo]"
+            const searchQuery = assetSearchQueries[assetKey] || `stock ${assetKey}`;
+            const assetName = histAsset.options[histAsset.selectedIndex].text;
+            const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
+            if(histGoogleLinkContainer) {
+                histGoogleLinkContainer.innerHTML = `
+                    <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-semibold rounded-xl text-xs transition shadow-sm">
+                        <span>📈 Ver gráfica de ${assetName}</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                `;
+                lucide.createIcons();
+            }
+        }
+
+        if(histAmount) {
+            histAmount.addEventListener('input', calcHistorical);
+            histAsset.addEventListener('change', calcHistorical);
+            histTime.addEventListener('change', calcHistorical);
+            calcHistorical();
+        }
+
+        // --- COSTE DE OPORTUNIDAD ---
+        const coMonthly = document.getElementById('coMonthly');
+        const coYears = document.getElementById('coYears');
+        const coDelay = document.getElementById('coDelay');
+        const coLossResult = document.getElementById('coLossResult');
+        const coCompareResult = document.getElementById('coCompareResult');
+
+        function calcOpportunityCost() {
+            if(!coMonthly) return;
+            const pmt = parseFloat(coMonthly.value) || 0;
+            const totalY = parseInt(coYears.value) || 25;
+            const delayY = parseInt(coDelay.value) || 5;
+            const r = 0.08 / 12;
+
+            let totalNow = 0;
+            const monthsTotal = totalY * 12;
+            for(let m = 0; m < monthsTotal; m++) {
+                totalNow = (totalNow + pmt) * (1 + r);
+            }
+
+            let totalDelayed = 0;
+            const monthsDelayed = (totalY - delayY) * 12;
+            for(let m = 0; m < monthsDelayed; m++) {
+                totalDelayed = (totalDelayed + pmt) * (1 + r);
+            }
+
+            const loss = totalNow - totalDelayed;
+            coLossResult.textContent = formatEUR(loss);
+            coCompareResult.textContent = `${formatEUR(totalNow)} (hoy) vs ${formatEUR(totalDelayed)} (tarde)`;
+        }
+
+        if(coMonthly) {
+            coMonthly.addEventListener('input', calcOpportunityCost);
+            coYears.addEventListener('input', calcOpportunityCost);
+            coDelay.addEventListener('input', calcOpportunityCost);
+            calcOpportunityCost();
+        }
+
+        // --- SIMULADOR DE ACCIONES & CARTERA ---
+        let portfolioStocks = [
+            { name: "Apple", capital: 2000, returnRate: 10 },
+            { name: "Microsoft", capital: 2000, returnRate: 9 },
+            { name: "Nvidia", capital: 2000, returnRate: 15 },
+            { name: "Coca-Cola", capital: 2000, returnRate: 7 },
+            { name: "Iberdrola", capital: 2000, returnRate: 6 }
+        ];
+
+        const stocksListContainer = document.getElementById('stocksListContainer');
+        const addStockBtn = document.getElementById('addStockBtn');
+        const totalCapitalInput = document.getElementById('totalCapitalInput');
+        const capitalStatusText = document.getElementById('capitalStatusText');
+        const capitalBadge = document.getElementById('capitalBadge');
+        const portfolioReturnBadge = document.getElementById('portfolioReturnBadge');
+        const resSummaryCapital = document.getElementById('resSummaryCapital');
+        const resSummaryReturn = document.getElementById('resSummaryReturn');
+        const resSummaryFinalValue = document.getElementById('resSummaryFinalValue');
+        const customLegendContainer = document.getElementById('customLegendContainer');
+
+        let portfolioChartInstance = null;
+        const backgroundColors = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#84cc16', '#f97316', '#6366f1', '#14b8a6'];
+
+        function renderStocksList() {
+            if(!stocksListContainer) return;
+            stocksListContainer.innerHTML = '';
+            portfolioStocks.forEach((stock, index) => {
+                const stockItem = document.createElement('div');
+                stockItem.className = 'p-3.5 bg-darkBg border border-borderBg rounded-xl space-y-3';
+                stockItem.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 w-full">
+                            <span class="text-xs font-bold text-emerald-400 whitespace-nowrap">Empresa ${index + 1}:</span>
+                            <input type="text" value="${stock.name}" data-index="${index}" placeholder="Ej: Apple" class="stock-name bg-transparent font-bold text-white text-xs w-full focus:outline-none border-b border-transparent focus:border-emerald-500">
+                        </div>
+                        ${portfolioStocks.length > 1 ? `<button type="button" onclick="removeStock(${index})" class="text-gray-500 hover:text-red-400 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] text-gray-400 mb-1">Capital Asignado (€)</label>
+                            <input type="number" value="${stock.capital}" data-index="${index}" min="0" class="stock-capital w-full bg-cardBg border border-borderBg rounded-lg p-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-gray-400 mb-1">Rentabilidad Anualizada (%)</label>
+                            <input type="number" value="${stock.returnRate}" data-index="${index}" step="0.5" class="stock-return w-full bg-cardBg border border-borderBg rounded-lg p-2 text-xs font-bold text-emerald-400 focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+                `;
+                stocksListContainer.appendChild(stockItem);
+            });
+            lucide.createIcons();
+            attachStockListeners();
+            calculatePortfolio();
+        }
+
+        function attachStockListeners() {
+            document.querySelectorAll('.stock-name').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const cleanName = e.target.value.trim();
+                    portfolioStocks[e.target.dataset.index].name = cleanName ? cleanName : `Empresa ${parseInt(e.target.dataset.index) + 1}`;
+                    calculatePortfolio();
+                });
+            });
+            document.querySelectorAll('.stock-capital').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    portfolioStocks[e.target.dataset.index].capital = parseFloat(e.target.value) || 0;
+                    calculatePortfolio();
+                });
+            });
+            document.querySelectorAll('.stock-return').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    portfolioStocks[e.target.dataset.index].returnRate = parseFloat(e.target.value) || 0;
+                    calculatePortfolio();
+                });
+            });
+        }
+
+        function removeStock(index) {
+            if (portfolioStocks.length > 1) {
+                portfolioStocks.splice(index, 1);
+                renderStocksList();
+            }
+        }
+
+        if(addStockBtn) {
+            addStockBtn.addEventListener('click', () => {
+                if (portfolioStocks.length < 10) {
+                    portfolioStocks.push({ name: `Empresa ${portfolioStocks.length + 1}`, capital: 1000, returnRate: 8 });
+                    renderStocksList();
+                } else {
+                    alert("Puedes añadir un máximo de 10 acciones.");
+                }
+            });
+        }
+
+        if(totalCapitalInput) {
+            totalCapitalInput.addEventListener('input', () => { calculatePortfolio(); });
+        }
+
+        function formatEUR(val) {
+            return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(val);
+        }
+
+        function calculatePortfolio() {
+            if(!totalCapitalInput) return;
+            const totalTargetCapital = parseFloat(totalCapitalInput.value) || 0;
+            let currentAllocatedCapital = portfolioStocks.reduce((sum, s) => sum + s.capital, 0);
+
+            capitalStatusText.textContent = `Capital asignado: ${formatEUR(currentAllocatedCapital)} / ${formatEUR(totalTargetCapital)}`;
+            if (currentAllocatedCapital === totalTargetCapital) {
+                capitalBadge.textContent = "100% Asignado";
+                capitalBadge.className = "font-bold text-emerald-400";
+            } else {
+                capitalBadge.textContent = "Descuadre de capital";
+                capitalBadge.className = "font-bold text-amber-400";
+            }
+
+            resSummaryCapital.textContent = formatEUR(currentAllocatedCapital);
+
+            let weightedReturnSum = 0;
+            portfolioStocks.forEach(stock => { weightedReturnSum += (stock.capital * stock.returnRate); });
+
+            const portfolioAverageReturn = currentAllocatedCapital > 0 ? (weightedReturnSum / currentAllocatedCapital) : 0;
+            resSummaryReturn.textContent = portfolioAverageReturn.toFixed(2) + '%';
+            portfolioReturnBadge.textContent = `Rentabilidad Cartera: ${portfolioAverageReturn.toFixed(2)}%`;
+
+            const years = 5;
+            const finalEstimatedValue = currentAllocatedCapital * Math.pow(1 + (portfolioAverageReturn / 100), years);
+            resSummaryFinalValue.textContent = formatEUR(finalEstimatedValue);
+
+            const labels = portfolioStocks.map(s => s.name);
+            const dataValues = portfolioStocks.map(s => s.capital);
+
+            customLegendContainer.innerHTML = '';
+            portfolioStocks.forEach((stock, idx) => {
+                const percentage = currentAllocatedCapital > 0 ? ((stock.capital / currentAllocatedCapital) * 100).toFixed(1) : 0;
+                const legendItem = document.createElement('div');
+                legendItem.className = 'flex items-center justify-between p-2 bg-darkBg border border-borderBg rounded-lg text-xs';
+                legendItem.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background-color: ${backgroundColors[idx % backgroundColors.length]};"></span>
+                        <span class="font-bold text-white truncate max-w-[100px]">${stock.name}</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-emerald-400 font-bold">${percentage}%</span>
+                        <span class="text-gray-400 text-[10px] block">${formatEUR(stock.capital)}</span>
+                    </div>
+                `;
+                customLegendContainer.appendChild(legendItem);
+            });
+
+            const chartCanvas = document.getElementById('portfolioChart');
+            if(chartCanvas) {
+                const ctx = chartCanvas.getContext('2d');
+                if (portfolioChartInstance) portfolioChartInstance.destroy();
+
+                portfolioChartInstance = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: dataValues,
+                            backgroundColor: backgroundColors.slice(0, portfolioStocks.length),
+                            borderWidth: 2,
+                            borderColor: '#131b2e'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#131b2e',
+                                titleColor: '#fff',
+                                bodyColor: '#d1d5db',
+                                borderColor: '#1f293d',
+                                borderWidth: 1,
+                                callbacks: {
+                                    label: function(context) {
+                                        const val = context.raw;
+                                        const percentage = currentAllocatedCapital > 0 ? ((val / currentAllocatedCapital) * 100).toFixed(1) : 0;
+                                        return ` ${context.label}: ${formatEUR(val)} (${percentage}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // --- QUIZ LOGIC (PERFIL) ---
+        const quizForm = document.getElementById('quizForm');
+        const quizResult = document.getElementById('quizResult');
+        const profileTitle = document.getElementById('profileTitle');
+        const profileDesc = document.getElementById('profileDesc');
+        const profileAssets = document.getElementById('profileAssets');
+        const compassDot = document.getElementById('compassDot');
+        const compassLabel = document.getElementById('compassLabel');
+
+        if(quizForm) {
+            quizForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let totalScore = 0;
+                for (let i = 1; i <= 15; i++) {
+                    const val = quizForm[`p${i}`] ? parseInt(quizForm[`p${i}`].value) : 1;
+                    totalScore += val;
+                }
+
+                const minScore = 15, maxScore = 45;
+                let percentage = ((totalScore - minScore) / (maxScore - minScore)) * 100;
+                percentage = Math.max(5, Math.min(95, percentage));
+                compassDot.style.left = `${percentage}%`;
+
+                if (totalScore <= 22) {
+                    profileTitle.textContent = "Inversor Conservador 🛡️";
+                    profileDesc.textContent = "Priorizas la seguridad y la preservación absoluta del capital frente a la volatilidad.";
+                    profileAssets.textContent = "Cuentas remuneradas, letras del Tesoro y depósitos, comprobando siempre su cobertura y condiciones.";
+                    compassLabel.textContent = "Ubicación: Perfil Conservador";
+                } else if (totalScore <= 35) {
+                    profileTitle.textContent = "Inversor Moderado ⚖️";
+                    profileDesc.textContent = "Buscas un equilibrio ideal entre crecimiento a largo plazo y control del riesgo.";
+                    profileAssets.textContent = "Fondos indexados globales mixtos (acciones y bonos) y cartera diversificada.";
+                    compassLabel.textContent = "Ubicación: Perfil Moderado";
+                } else {
+                    profileTitle.textContent = "Inversor Dinámico / Crecimiento 🚀";
+                    profileDesc.textContent = "Tienes un perfil preparado para asumir oscilaciones de mercado en busca de máxima rentabilidad.";
+                    profileAssets.textContent = "100% Renta variable global (fondos MSCI World / S&P 500) y ETFs sectoriales.";
+                    compassLabel.textContent = "Ubicación: Perfil Dinámico";
+                }
+
+                quizResult.classList.remove('hidden');
+                quizResult.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // --- KNOWLEDGE QUIZ LOGIC (CONOCIMIENTOS DE BOLSA) CON EXPLICACIONES ---
+        const knowledgeQuizForm = document.getElementById('knowledgeQuizForm');
+        const knowledgeResult = document.getElementById('knowledgeResult');
+        const knowledgeTitle = document.getElementById('knowledgeTitle');
+        const knowledgeDesc = document.getElementById('knowledgeDesc');
+        const knowledgeScoreText = document.getElementById('knowledgeScoreText');
+        const knowledgeFailedContainer = document.getElementById('knowledgeFailedContainer');
+        const knowledgeFailedList = document.getElementById('knowledgeFailedList');
+
+        const knowledgeQuestionsData = [
+            { id: 1, title: "1. ¿Cuál es la principal ventaja matemática del interés compuesto frente al simple?", explanation: "El interés compuesto calcula los beneficios acumulados aplicando el porcentaje sobre el principal y los intereses generados previamente." },
+            { id: 2, title: "2. ¿Por qué los fondos indexados globales suelen superar a la gestión activa a largo plazo?", explanation: "Debido principalmente a sus menores comisiones de gestión y a la diversificación amplia sin sesgo sectorial." },
+            { id: 3, title: "3. Si una empresa cotiza con un PER de 30, ¿qué nos indica de forma general?", explanation: "Que los inversores están pagando 30 euros por cada euro de beneficio neto anual generado por la compañía." },
+            { id: 4, title: "4. ¿Qué ventaja fiscal clave tienen los fondos de inversión en España?", explanation: "El traspaso de capital entre fondos de inversión está exento de tributación inmediata (diferimiento fiscal)." },
+            { id: 5, title: "5. ¿Cuál es el criterio financiero recomendado para un fondo de emergencia?", explanation: "Guardar de 3 a 6 meses de los gastos esenciales fijos necesarios para la subsistencia." },
+            { id: 6, title: "6. ¿Qué busca conseguir un inversor al diversificar su cartera en diferentes sectores?", explanation: "Reducir el riesgo específico o no sistemático sin sacrificar la rentabilidad esperada a largo plazo." },
+            { id: 7, title: "7. Cuando los bancos centrales suben tipos de interés, ¿cómo reaccionan los bonos existentes?", explanation: "Su precio baja, ya que los nuevos bonos ofrecen mayor rentabilidad y los antiguos pierden atractivo." },
+            { id: 8, title: "8. ¿Qué mide exactamente el indicador financiero conocido como EBITDA?", explanation: "El resultado bruto de explotación antes de deducir intereses, impuestos, depreciaciones y amortizaciones." },
+            { id: 9, title: "9. En los mercados bursátiles, ¿cómo se define la volatilidad?", explanation: "Es la medida de la frecuencia e intensidad de las fluctuaciones de precio de un activo en el tiempo." },
+            { id: 10, title: "10. Si mantienes ahorros en cuenta al 0% con una inflación del 3%, ¿qué ocurre?", explanation: "Pierdes poder adquisitivo real, ya que puedes comprar menos bienes y servicios con la misma cantidad." },
+            { id: 11, title: "11. ¿Cuál es la diferencia jurídica entre poseer una acción y un bono?", explanation: "La acción otorga la condición de socio y propietario parcial; el bono confiere la condición de acreedor." },
+            { id: 12, title: "12. Al producirse el reparto de un dividendo en efectivo, ¿qué sucede en el mercado?", explanation: "La cotización de la acción se ajusta a la baja descontando el importe exacto del dividendo repartido." },
+            { id: 13, title: "13. ¿En qué consiste la estrategia de inversión conocida como DCA?", explanation: "Realizar aportaciones periódicas de importe fijo de forma constante, independientemente del mercado." },
+            { id: 14, title: "14. ¿A qué hace referencia el concepto de 'riesgo sistemático' en finanzas?", explanation: "Al riesgo inherente a todo el mercado o sistema económico general que no se puede eliminar diversificando." },
+            { id: 15, title: "15. ¿Por qué se aconseja un horizonte temporal largo en renta variable?", explanation: "Porque permite absorber con mayor probabilidad la volatilidad a corto plazo y beneficiarse del crecimiento secular." }
+        ];
+
+        if(knowledgeQuizForm) {
+            knowledgeQuizForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let correctCount = 0;
+                let failedItems = [];
+
+                for (let i = 1; i <= 15; i++) {
+                    const selected = knowledgeQuizForm.querySelector(`input[name="kq${i}"]:checked`);
+                    if (selected && selected.value === 'correct') {
+                        correctCount++;
+                    } else {
+                        failedItems.push(knowledgeQuestionsData[i - 1]);
+                    }
+                }
+
+                knowledgeScoreText.textContent = `Has acertado ${correctCount} de 15 preguntas.`;
+
+                if (correctCount <= 6) {
+                    knowledgeTitle.textContent = "Inversor Principiante 🌱";
+                    knowledgeDesc.textContent = "Los conceptos de bolsa y mercado suponen un reto. Te recomendamos repasar nuestro glosario y guías educativas.";
+                } else if (correctCount <= 11) {
+                    knowledgeTitle.textContent = "Inversor Intermedio 📈";
+                    knowledgeDesc.textContent = "Tienes una base muy sólida y entiendes bien el funcionamiento de los mercados y la valoración básica.";
+                } else {
+                    knowledgeTitle.textContent = "Inversor Avanzado 🧠";
+                    knowledgeDesc.textContent = "¡Excelente! Demuestras un dominio muy notable de la operativa bursátil, fiscalidad y métricas financieras.";
+                }
+
+                if(failedItems.length > 0) {
+                    knowledgeFailedContainer.classList.remove('hidden');
+                    knowledgeFailedList.innerHTML = '';
+                    failedItems.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'p-3 bg-darkBg border border-borderBg rounded-xl space-y-1';
+                        div.innerHTML = `
+                            <span class="font-bold text-red-400 block">${item.title}</span>
+                            <p class="text-gray-300">💡 <strong>Por qué has fallado:</strong> ${item.explanation}</p>
+                        `;
+                        knowledgeFailedList.appendChild(div);
+                    });
+                } else {
+                    knowledgeFailedContainer.classList.add('hidden');
+                }
+
+                knowledgeResult.classList.remove('hidden');
+                knowledgeResult.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // --- PSYCHOLOGY QUIZ LOGIC (PSICOLOGÍA Y SESGOS) CON EXPLICACIONES ---
+        const psychologyQuizForm = document.getElementById('psychologyQuizForm');
+        const psychologyResult = document.getElementById('psychologyResult');
+        const psychologyTitle = document.getElementById('psychologyTitle');
+        const psychologyDesc = document.getElementById('psychologyDesc');
+        const psychologyScoreText = document.getElementById('psychologyScoreText');
+        const psychologyFailedContainer = document.getElementById('psychologyFailedContainer');
+        const psychologyFailedList = document.getElementById('psychologyFailedList');
+
+        const psychologyQuestionsData = [
+            { id: 1, title: "1. Aversión a la pérdida", explanation: "El impacto psicológico negativo de una pérdida económica se percibe con mayor intensidad que la alegría de una ganancia equivalente." },
+            { id: 2, title: "2. Efecto disposición", explanation: "Consiste en vender de forma prematura los valores con ganancias y mantener demasiado tiempo los valores con pérdidas." },
+            { id: 3, title: "3. Sesgo de confirmación", explanation: "Impulsa a buscar y valorar exclusivamente los datos que apoyan tu opinión previa, ignorando las señales contrarias." },
+            { id: 4, title: "4. Efecto rebaño o FOMO", explanation: "Es la presión social y el impulso de comprar un activo solo porque está subiendo fuertemente y todos hablan de él." },
+            { id: 5, title: "5. Sesgo de exceso de confianza", explanation: "Lleva a infravalorar el riesgo real y a sobreestimar la capacidad personal para batir al mercado constantemente." },
+            { id: 6, title: "6. Sesgo de anclaje", explanation: "Quedarse fijado mentalmente en un precio de referencia inicial (como el precio al que compraste) al valorar el activo." },
+            { id: 7, title: "7. Contabilidad mental", explanation: "Tendencia a categorizar y tratar el dinero de manera diferente según su origen, asignándole percepciones de riesgo distintas." },
+            { id: 8, title: "8. Falacia de coste hundido", explanation: "Conduce a mantener una posición perdedora solo por el dinero o tiempo ya invertido, en lugar de evaluar sus perspectivas futuras." },
+            { id: 9, title: "9. Sesgo de disponibilidad", explanation: "Dar más importancia a los riesgos o escenarios que nos vienen fácilmente a la memoria por ser recientes o llamativos." },
+            { id: 10, title: "10. Efecto dotación", explanation: "Tendencia psicológica a sobrevalorar un activo simplemente porque ya forma parte de nuestra propiedad." },
+            { id: 11, title: "11. Sesgo de recencia", explanation: "Hace creer erróneamente que las condiciones actuales del mercado (alcistas o bajistas) se mantendrán indefinidamente." },
+            { id: 12, title: "12. Aversión al remordimiento", explanation: "Posponer la toma de decisiones lógicas por el miedo intenso a equivocarse y sentir culpa por el resultado." },
+            { id: 13, title: "13. Efecto encuadre", explanation: "Reaccionar de manera diferente ante una misma opción según cómo se formulen sus datos (ej: 90% éxito vs 10% fracaso)." },
+            { id: 14, title: "14. Parálisis por análisis", explanation: "Demorar o evitar indefinidamente la toma de decisiones por buscar información perfecta e inalcanzable." },
+            { id: 15, title: "15. Ilusión de control", explanation: "Creencia errónea de que se puede influir o predecir con certeza en los movimientos aleatorios del mercado mediante análisis." }
+        ];
+
+        if(psychologyQuizForm) {
+            psychologyQuizForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let correctCount = 0;
+                let failedItems = [];
+
+                for (let i = 1; i <= 15; i++) {
+                    const selected = psychologyQuizForm.querySelector(`input[name="pq${i}"]:checked`);
+                    if (selected && selected.value === 'correct') {
+                        correctCount++;
+                    } else {
+                        failedItems.push(psychologyQuestionsData[i - 1]);
+                    }
+                }
+
+                psychologyScoreText.textContent = `Has respondido correctamente ${correctCount} de 15 preguntas.`;
+
+                if (correctCount <= 6) {
+                    psychologyTitle.textContent = "Vulnerable a Sesgos Emocionales ⚠️";
+                    psychologyDesc.textContent = "Tus decisiones de inversión corren el riesgo de verse arrastradas por impulsos, pánico o euforia colectiva. Es vital automatizar tus aportaciones (DCA).";
+                } else if (correctCount <= 11) {
+                    psychologyTitle.textContent = "Inversor Racional Consciente ⚖️";
+                    psychologyDesc.textContent = "Reconoces la mayoría de trampas mentales y mantienes una disciplina notable frente a la volatilidad del mercado.";
+                } else {
+                    psychologyTitle.textContent = "Maestro de la Disciplina Emocional 🧘‍♂️";
+                    psychologyDesc.textContent = "¡Excepcional! Comprendes a la perfección la psicología conductual, lo que te inmuniza prácticamente frente al ruido y el pánico bursátil.";
+                }
+
+                if(failedItems.length > 0) {
+                    psychologyFailedContainer.classList.remove('hidden');
+                    psychologyFailedList.innerHTML = '';
+                    failedItems.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'p-3 bg-darkBg border border-borderBg rounded-xl space-y-1';
+                        div.innerHTML = `
+                            <span class="font-bold text-red-400 block">${item.title}</span>
+                            <p class="text-gray-300">💡 <strong>Por qué has fallado:</strong> ${item.explanation}</p>
+                        `;
+                        psychologyFailedList.appendChild(div);
+                    });
+                } else {
+                    psychologyFailedContainer.classList.add('hidden');
+                }
+
+                psychologyResult.classList.remove('hidden');
+                psychologyResult.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // --- CALCULATOR ENGINE ---
+        const inputInitial = document.getElementById('inputInitial');
+        const sliderInitial = document.getElementById('sliderInitial');
+        const inputMonthly = document.getElementById('inputMonthly');
+        const sliderMonthly = document.getElementById('sliderMonthly');
+        const inputRate = document.getElementById('inputRate');
+        const sliderRate = document.getElementById('sliderRate');
+        const inputYears = document.getElementById('inputYears');
+        const sliderYears = document.getElementById('sliderYears');
+
+        const resTotal = document.getElementById('resTotal');
+        const resDeposits = document.getElementById('resDeposits');
+        const resInterest = document.getElementById('resInterest');
+        let chartInstance = null;
+
+        function syncInputs(input, slider) {
+            if(!input || !slider) return;
+            input.addEventListener('input', () => { slider.value = input.value; calculateAndRender(); });
+            slider.addEventListener('input', () => { input.value = slider.value; calculateAndRender(); });
+        }
+        syncInputs(inputInitial, sliderInitial);
+        syncInputs(inputMonthly, sliderMonthly);
+        syncInputs(inputRate, sliderRate);
+        syncInputs(inputYears, sliderYears);
+
+        function calculateAndRender() {
+            if(!inputInitial) return;
+            const P = parseFloat(inputInitial.value) || 0;
+            const PMT = parseFloat(inputMonthly.value) || 0;
+            const annualRate = (parseFloat(inputRate.value) || 0) / 100;
+            const years = parseInt(inputYears.value) || 1;
+            const rMonthly = annualRate / 12;
+
+            let labels = ['Año 0'], depositsData = [P], interestData = [0];
+            let currentTotal = P, currentDeposits = P;
+
+            for (let y = 1; y <= years; y++) {
+                for (let m = 0; m < 12; m++) {
+                    currentTotal = (currentTotal + PMT) * (1 + rMonthly);
+                    currentDeposits += PMT;
+                }
+                labels.push(`Año ${y}`);
+                depositsData.push(Math.round(currentDeposits));
+                interestData.push(Math.max(0, Math.round(currentTotal - currentDeposits)));
+            }
+
+            resTotal.textContent = formatEUR(currentTotal);
+            resDeposits.textContent = formatEUR(currentDeposits);
+            resInterest.textContent = formatEUR(Math.max(0, currentTotal - currentDeposits));
+
+            const growthCanvas = document.getElementById('growthChart');
+            if(growthCanvas) {
+                const ctx = growthCanvas.getContext('2d');
+                if (chartInstance) chartInstance.destroy();
+
+                chartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            { label: 'Aportaciones', data: depositsData, backgroundColor: '#4b5563', borderRadius: 4 },
+                            { label: 'Intereses', data: interestData, backgroundColor: '#10b981', borderRadius: 4 }
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        scales: {
+                            x: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#9ca3af', font: { size: 10 } } },
+                            y: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#9ca3af', font: { size: 10 }, callback: (val) => val >= 1000 ? (val/1000) + 'k €' : val + ' €' } }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+        }
+
+        window.onload = () => {
+            renderStocksList();
+            calculateAndRender();
+        };
+    
+    </script>
+    <script>
+        // Al llegar desde el menú con ancla (herramientas.html#calculadora-fire), abrir esa subherramienta.
+        (function () {
+            var clave = (window.location.hash || '').replace(/^#/, '');
+            var validas = ['simulador-cartera','comparador-bancos','calculadora-fire',
+                           'calculadora-inflacion','simulador-historico','coste-oportunidad'];
+            if (validas.indexOf(clave) !== -1 && typeof selectSubTool === 'function') {
+                selectSubTool(clave);
+            }
+        })();
+
+    </script>
+</body>
+</html>

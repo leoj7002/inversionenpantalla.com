@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        // Google Consent Mode v2: denegado por defecto hasta que la persona acepte.
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'functionality_storage': 'granted',
+            'security_storage': 'granted',
+            'wait_for_update': 500
+        });
+        try {
+            if (localStorage.getItem('cookieConsent') === 'accepted') {
+                gtag('consent', 'update', {
+                    'ad_storage': 'granted',
+                    'ad_user_data': 'granted',
+                    'ad_personalization': 'granted',
+                    'analytics_storage': 'granted'
+                });
+            }
+        } catch (e) {}
+        gtag('js', new Date());
+        gtag('config', 'G-42140FQRF4', { 'anonymize_ip': true });
+    </script>
+    <script>
+        // Solo en producción (https): en local (file://) los scripts de Google
+        // pueden quedarse cargando y bloquear la página de pruebas.
+        if (location.protocol === 'https:') {
+            var gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-42140FQRF4';
+            document.head.appendChild(gaScript);
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes somos | Inversión en Pantalla</title>
+    <meta name="description" content="Somos tres estudiantes universitarios que creamos Inversión en Pantalla para acercar la educación financiera a los jóvenes.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://inversionenpantalla.com/quienes-somos.html">
+    <meta name="google-adsense-account" content="ca-pub-7638079818476731">
+    <script>
+        // AdSense solo en producción (https): en local no se carga y no bloquea.
+        // La meta google-adsense-account de arriba queda siempre en el código.
+        if (location.protocol === 'https:') {
+            var adsScript = document.createElement('script');
+            adsScript.async = true;
+            adsScript.crossOrigin = 'anonymous';
+            adsScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7638079818476731';
+            document.head.appendChild(adsScript);
+        }
+    </script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inversión en Pantalla">
+    <meta property="og:title" content="Quiénes somos | Inversión en Pantalla">
+    <meta property="og:description" content="Somos tres estudiantes universitarios que creamos Inversión en Pantalla para acercar la educación financiera a los jóvenes.">
+    <meta property="og:url" content="https://inversionenpantalla.com/quienes-somos.html">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quiénes somos | Inversión en Pantalla">
+    <meta name="twitter:description" content="Somos tres estudiantes universitarios que creamos Inversión en Pantalla para acercar la educación financiera a los jóvenes.">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "name": "Quiénes somos", "url": "https://inversionenpantalla.com/quienes-somos.html", "inLanguage": "es-ES"}, {"@type": "Organization", "@id": "https://inversionenpantalla.com/#organizacion", "name": "Inversión en Pantalla", "url": "https://inversionenpantalla.com/", "email": "inversionenpantalla@gmail.com", "description": "Proyecto educativo universitario y gratuito de educación financiera para jóvenes."}]}
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b0f17%22/><polyline points=%2218,72 40,52 56,62 82,28%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%2210%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        },
+                        darkBg: '#0b0f17',
+                        cardBg: '#131b2e',
+                        borderBg: '#1f293d'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- FontAwesome para Logos Oficiales de Redes Sociales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js for interactive dynamic charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f17;
+            color: #f3f4f6;
+        }
+        .glow-emerald {
+            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.3);
+        }
+        .glow-subtle {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: #1f293d;
+            border-radius: 8px;
+            height: 8px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        .tv-ticker-wrapper {
+            width: 100%;
+            min-height: 46px;
+            display: block;
+        }
+        .tv-ticker-wrapper iframe {
+            min-height: 46px !important;
+        }
+            html { scroll-behavior: smooth; }
+        section[id], article[id] { scroll-margin-top: 150px; }
+        article a, .prose-links a { color:#34d399; text-decoration:underline; text-underline-offset:2px; }
+        article a:hover, .prose-links a:hover { color:#6ee7b7; }
+    
+        /* ===== v3: secciones separadas + lectura bonita ===== */
+        .tarjeta-lectura {
+            max-width: 48rem; margin: 2.5rem auto; padding: 2.5rem 2.75rem;
+            background: #131b2e; border: 1px solid #1f293d; border-radius: 1.25rem;
+            box-shadow: 0 18px 45px -18px rgba(0,0,0,.65);
+        }
+        @media (max-width: 640px) { .tarjeta-lectura { margin: 1.25rem 1rem; padding: 1.6rem 1.25rem; } }
+        .prosa-articulo { font-size: 1.05rem; line-height: 1.85; color: #d1d5db; }
+        .prosa-articulo p { margin: 0 0 1.15rem; line-height: 1.85; }
+        .prosa-articulo h2 { color:#fff; font-weight:800; line-height:1.25; }
+        .prosa-articulo h3 { color:#fff; font-weight:700; line-height:1.35; margin:2rem 0 .6rem; font-size:1.15rem; }
+        .prosa-articulo ul, .prosa-articulo ol { margin:0 0 1.25rem 1.4rem; line-height:1.8; }
+        .prosa-articulo ul { list-style: disc; } .prosa-articulo ol { list-style: decimal; }
+        .prosa-articulo li { margin-bottom:.45rem; }
+        .prosa-articulo strong { color:#f9fafb; }
+        .prosa-articulo a { color:#34d399; text-decoration:underline; text-underline-offset:3px; }
+        .prosa-articulo a:hover { color:#6ee7b7; }
+        .prosa-articulo blockquote { border-left:4px solid #10b981; background:rgba(16,185,129,.07);
+            padding:1rem 1.25rem; border-radius:0 .9rem .9rem 0; margin:1.5rem 0; color:#e5e7eb; }
+        .prosa-articulo table { display:block; overflow-x:auto; width:100%; border-collapse:collapse; margin:1.25rem 0 1.75rem; font-size:.92rem; }
+        .prosa-articulo th { background:rgba(16,185,129,.10); color:#fff; text-align:left; }
+        .prosa-articulo th, .prosa-articulo td { border:1px solid #1f293d; padding:.7rem .9rem; }
+        .prosa-articulo hr { border:none; border-top:1px solid #1f293d; margin:2rem 0; }
+        .meta-articulo { color:#9ca3af; font-size:.85rem; margin:.9rem 0 1.8rem; padding-bottom:1.4rem; border-bottom:1px solid #1f293d; }
+        .btn-volver { display:inline-flex; align-items:center; gap:.4rem; color:#34d399; font-weight:600; font-size:.88rem;
+            border:1px solid rgba(16,185,129,.4); border-radius:.75rem; padding:.5rem .9rem; margin-bottom:1.4rem; text-decoration:none !important; }
+        .btn-volver:hover { background:rgba(16,185,129,.1); color:#6ee7b7; }
+        .aviso-educativo { background:rgba(245,158,11,.07); border:1px solid rgba(245,158,11,.35);
+            border-radius:.9rem; padding:1rem 1.2rem; font-size:.92rem; line-height:1.7; color:#fde68a; margin:1.75rem 0; }
+        .tarjeta-guia { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+        .tarjeta-guia:hover { transform: translateY(-4px); border-color: rgba(16,185,129,.55) !important;
+            box-shadow: 0 16px 35px -16px rgba(16,185,129,.35); }
+        .nav-activo { color:#34d399 !important; }
+
+        /* ===== v5: pulido visual, jerarquía y contraste ===== */
+        :root { --texto-suave:#b6c2d4; --texto-tenue:#9fb0c7; }
+        body { font-size: 16px; }
+        .text-gray-400 { color: var(--texto-suave) !important; }
+        .text-gray-500 { color: var(--texto-tenue) !important; }
+        header nav .text-emerald-400 { color: #8fa3bf !important; }
+        header nav a.nav-activo { color: #34d399 !important; }
+        header nav a { padding-top:.55rem; padding-bottom:.55rem; }
+        .uppercase { letter-spacing: .045em !important; }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+            outline: 2px solid #34d399; outline-offset: 3px; border-radius: .5rem;
+        }
+        .tv-ticker-wrapper { min-height: 40px; opacity: .82; }
+        .tv-ticker-wrapper iframe { min-height: 40px !important; }
+        section[id], article[id] { scroll-margin-top: 104px; }
+        .tarjeta-guia p { font-size: .93rem; }
+        .termino-glosario { transition: border-color .18s ease, transform .18s ease; }
+        .termino-glosario:hover { border-color: rgba(16,185,129,.45); transform: translateY(-2px); }
+        .termino-glosario h4 { color:#fff; }
+        footer .aviso-cnmv p { font-size: .86rem; line-height: 1.75; color:#c3cede; }
+        .btn-principal { min-height: 48px; }
+        .btn-secundario { min-height: 48px; }
+
+        /* ===== v6: chispa seria, inicio ligero, tickers arriba ===== */
+        .tv-ticker-wrapper { min-height: 42px; opacity: .96; border-bottom: 1px solid #1f293d; background: rgba(11,15,23,.92); }
+        .tv-ticker-wrapper iframe { min-height: 42px !important; }
+        .hero-v6::after { content:""; position:absolute; inset:auto -10% -55% -10%; height:70%;
+            background: radial-gradient(ellipse 55% 60% at 50% 100%, rgba(16,185,129,.20), rgba(16,185,129,0) 70%);
+            pointer-events:none; }
+        .btn-principal { background: linear-gradient(135deg,#10b981,#34d399) !important;
+            box-shadow: 0 10px 28px -10px rgba(16,185,129,.55); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-principal:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(16,185,129,.65); }
+        #resTotal { color:#34d399 !important; text-shadow: 0 0 22px rgba(52,211,153,.35); }
+        #resInterest { color:#5eead4 !important; }
+        header nav a.nav-activo { color:#34d399 !important; text-shadow: 0 0 14px rgba(52,211,153,.35); }
+        .tarjeta-guia:hover { border-color: rgba(52,211,153,.65) !important;
+            box-shadow: 0 18px 40px -16px rgba(16,185,129,.45); }
+        /* v12: degradado solo en los círculos numerados de la ruta, nunca en las etiquetas de categoría */
+        #aprende .tarjeta-guia > span.numero-ruta:first-child { background: linear-gradient(135deg,#10b981,#34d399);
+            box-shadow: 0 6px 18px -6px rgba(16,185,129,.7); }
+        #aprende .tarjeta-guia > span.text-emerald-400:first-child { background: transparent; box-shadow: none; }
+        #hero .group { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+        #hero .group:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(0,0,0,.7); }
+        #calculadora .glow-subtle { box-shadow: 0 18px 45px -20px rgba(16,185,129,.28); }
+
+        /* ===== v8/v10: títulos sin subrayado verde y botón de contacto visual ===== */
+        h1,h2,h3,h4,.tarjeta-guia,.tarjeta-guia h3 { text-decoration:none !important; text-decoration-line:none !important; border-bottom:none !important; }
+        h1 a,h2 a,h3 a,h4 a,.tarjeta-guia a,a.tarjeta-guia { text-decoration:none !important; text-decoration-line:none !important; border-bottom:none !important; }
+        .btn-preguntanos { min-height:48px; background:linear-gradient(135deg,#10b981,#34d399);
+            color:#0f172a; box-shadow:0 10px 28px -10px rgba(16,185,129,.55);
+            transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-preguntanos:hover { transform:translateY(-1px);
+            box-shadow:0 14px 34px -10px rgba(16,185,129,.65); }
+    </style>
+    <!-- v19: estilos solo del Laboratorio de valoración y la calculadora PER -->
+    <style>
+        /* ===== v16 (añadido sobre el archivo activo): Laboratorio de valoración + calculadora PER ===== */
+        .laboratorio-valoracion { background:linear-gradient(135deg, rgba(16,185,129,.16), rgba(19,27,46,.96) 55%, rgba(20,184,166,.10));
+            border:1px solid rgba(52,211,153,.38); box-shadow:0 24px 55px -28px rgba(16,185,129,.45); }
+        .laboratorio-valoracion .escenario-mini { background:rgba(11,15,23,.55); border:1px solid rgba(148,163,184,.22); }
+                .per-lab, .per-lab * { box-sizing:border-box; min-width:0; }
+        .per-lab { background:linear-gradient(160deg, rgba(16,185,129,.10), rgba(19,27,46,.98) 45%); border:1px solid rgba(52,211,153,.32);
+            border-radius:1.25rem; padding:1.25rem; margin:1.25rem 0 2rem; overflow:hidden; }
+        .per-lab .per-ayuda-caja { background:rgba(11,15,23,.55); border:1px solid rgba(148,163,184,.22); border-radius:1rem; padding:1rem 1.1rem; margin-top:1.1rem; }
+        .per-lab .per-ayuda-caja li { margin:.45rem 0; }
+        .per-lab .per-datos { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.25rem; }
+        .per-lab .per-escenarios { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.25rem; }
+        @media (min-width:640px) { .per-lab .per-datos { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        @media (min-width:900px) { .per-lab .per-escenarios { grid-template-columns:repeat(3,minmax(0,1fr)); } .per-lab { padding:1.6rem; } }
+        .per-lab .per-campo { background:rgba(11,15,23,.45); border:1px solid rgba(148,163,184,.18); border-radius:.9rem; padding:.85rem; }
+                .per-lab .per-fila { display:block; }
+        .per-lab .per-fila label { display:block; width:100%; margin:0 0 .55rem; font-size:.9rem; font-weight:700; color:#e5e7eb; line-height:1.3; }
+        .per-lab .per-numero { display:flex; align-items:center; gap:.35rem; width:100%; max-width:9rem; }
+        .per-lab .per-numero input[type=number] { flex:1 1 auto; min-width:0; }
+        .per-lab .per-numero span { flex:0 0 auto; font-size:.78rem; color:#9ca3af; }
+        .per-lab input[type=number] { width:100%; max-width:100%; background:#0b0f17; border:1px solid #26334d; border-radius:.6rem;
+            padding:.42rem .5rem; color:#fff; font-size:.95rem; font-weight:700; text-align:right; }
+        .per-lab input[type=number]:focus { outline:2px solid rgba(52,211,153,.65); outline-offset:1px; }
+        .per-lab input[type=range] { display:block; width:100%; max-width:100%; margin:.7rem 0 .15rem; accent-color:#10b981; }
+        .per-lab .per-ayuda { font-size:.8rem; line-height:1.45; color:#9ca3af; margin:.45rem 0 0; }
+        .per-lab .per-tarjeta { background:rgba(11,15,23,.62); border:1px solid rgba(148,163,184,.22); border-radius:1rem; padding:1rem; overflow:hidden; }
+        .per-lab .per-tarjeta .per-campo { margin-top:.8rem; }
+        .per-lab .per-resultado { border-top:1px solid rgba(148,163,184,.2); margin-top:1rem; padding-top:.9rem; }
+        .per-lab .per-precio { font-size:1.9rem; line-height:1.1; font-weight:800; margin:.25rem 0; overflow-wrap:anywhere; }
+        .per-lab .per-barra-fondo { height:.65rem; background:rgba(148,163,184,.18); border-radius:999px; overflow:hidden; margin-top:.7rem; }
+        .per-lab .per-barra { height:100%; border-radius:999px; min-width:2%; max-width:100%; }
+        .per-lab .per-formula { font-size:.78rem; line-height:1.5; color:#9ca3af; overflow-wrap:anywhere; }
+        @media (prefers-reduced-motion: reduce) { .per-lab .per-barra { transition:none; } }
+            .per-lab .per-buscador { background:rgba(11,15,23,.55); border:1px solid rgba(52,211,153,.28); border-radius:1rem; padding:1rem 1.1rem; margin-top:1.1rem; }
+        .per-lab .per-buscador-fila { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.7rem; }
+        .per-lab .per-buscador input[type=text] { flex:1 1 14rem; min-width:0; background:#0b0f17; border:1px solid #26334d; border-radius:.65rem; padding:.65rem .8rem; color:#f9fafb; font-size:.95rem; }
+        .per-lab .per-buscador input[type=text]:focus { outline:2px solid rgba(52,211,153,.65); outline-offset:1px; }
+        .per-lab .per-buscador button { flex:0 0 auto; background:#10b981; color:#052e22; font-weight:800; border:0; border-radius:.65rem; padding:.65rem 1rem; cursor:pointer; font-size:.92rem; }
+        .per-lab .per-buscador button:hover { background:#34d399; }
+        .per-lab .per-buscador-aviso { display:none; color:#fde68a; font-size:.85rem; margin-top:.6rem; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-emerald-500 selection:text-black">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/90 border-b border-borderBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 relative">
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Inversion<span class="text-emerald-400">EnPantalla</span></span>
+                    <span class="text-[11px] text-gray-400 block font-medium -mt-1">Educación Financiera</span>
+                </div>
+            </div>
+            
+            <!-- Navegación de Escritorio: enlaces de ancla a secciones visibles de esta misma página -->
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-gray-300 mx-auto" aria-label="Navegación principal">
+                <a href="index.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="home" class="w-4 h-4 text-emerald-400"></i> Inicio</a>
+                <a href="aprende.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Aprende</a>
+                <div class="relative group">
+                    <a href="herramientas.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold py-2"><i data-lucide="wrench" class="w-4 h-4 text-emerald-400"></i> Herramientas <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i></a>
+                    <div class="absolute left-0 mt-1 w-72 bg-cardBg border border-borderBg rounded-xl shadow-2xl p-2 hidden group-hover:block z-50">
+                        <a href="herramientas.html#simulador-cartera" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="pie-chart" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Simulador de Cartera</a>
+                        <a href="herramientas.html#comparador-bancos" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="building-2" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Banco vs. Remunerada</a>
+                        <a href="herramientas.html#calculadora-fire" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="flame" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Libertad Financiera (FIRE)</a>
+                        <a href="herramientas.html#calculadora-inflacion" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="trending-down" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Calculadora de Inflación</a>
+                        <a href="herramientas.html#simulador-historico" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="history" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Simulador Histórico Gigantes</a>
+                        <a href="herramientas.html#coste-oportunidad" class="block px-3 py-2 rounded-lg hover:bg-darkBg transition text-xs font-semibold text-gray-200 hover:text-emerald-400"><i data-lucide="clock" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Coste de Oportunidad</a>
+                    </div>
+                </div>
+                <a href="tests.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i> Tests</a>
+                <a href="quienes-somos.html" class="nav-activo hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="users" class="w-4 h-4 text-emerald-400"></i> Quiénes somos</a>
+                <a href="contacto.html" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5 text-white font-semibold"><i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i> Contacto</a>
+            </nav>
+
+            <!-- Botón de Escritorio (Oculto en móvil) -->
+            <div class="hidden lg:flex shrink-0">
+                <a href="index.html#calculadora" class="inline-flex items-center gap-2 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/10 font-semibold px-4 py-2.5 rounded-xl transition-all text-sm">
+                    <span>Simular Inversión</span>
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Botón Menú Hamburguesa para Móvil (Visible solo en móvil arriba a la derecha) -->
+            <div class="lg:hidden flex items-center">
+                <button id="mobileMenuBtn" aria-label="Abrir o cerrar el menú" aria-expanded="false" class="p-3 bg-cardBg border border-borderBg rounded-xl text-gray-200 hover:text-emerald-300 transition">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Menú Desplegable Móvil: enlaces de ancla que cierran el menú y saltan a la sección -->
+            <div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 w-full bg-cardBg border-b border-borderBg px-6 py-6 space-y-2 shadow-2xl z-50 max-h-[80vh] overflow-y-auto">
+                <a href="index.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="home" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Inicio</a>
+                <a href="aprende.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Aprende</a>
+                <a href="herramientas.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="wrench" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Herramientas</a>
+                <a href="tests.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Tests</a>
+                <a href="quienes-somos.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="users" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Quiénes somos</a>
+                <a href="contacto.html" onclick="toggleMobileMenu();" class="block px-4 py-3 rounded-xl hover:bg-darkBg transition text-sm font-semibold text-white"><i data-lucide="mail" class="w-4 h-4 text-emerald-400 inline-block align-[-3px] mr-2"></i>Contacto</a>
+                <div class="pt-2">
+                    <a href="index.html#calculadora" onclick="toggleMobileMenu();" class="block text-center bg-emerald-500 text-black font-bold px-4 py-3.5 rounded-xl text-sm shadow-md">Simular Inversión</a>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+            <!-- TICKER TRADINGVIEW (arriba del todo, bajo la cabecera) -->
+        <div class="w-full bg-darkBg/60 border-y border-borderBg tv-ticker-wrapper" aria-hidden="true">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="application/json" id="tvTickerConfig">
+                {
+                "symbols": [
+                    { "proName": "FOREXCOM:SPXUSD", "title": "S&P 500" },
+                    { "proName": "FOREXCOM:NSXUSD", "title": "NASDAQ" },
+                    { "proName": "FOREXCOM:DJI", "title": "Dow Jones" },
+                    { "proName": "NASDAQ:META", "title": "Meta" },
+                    { "proName": "NASDAQ:GOOGL", "title": "Google" },
+                    { "proName": "NASDAQ:NVDA", "title": "Nvidia" },
+                    { "proName": "NASDAQ:MSFT", "title": "Microsoft" },
+                    { "proName": "NYSE:UBER", "title": "Uber" },
+                    { "proName": "NASDAQ:NXT", "title": "Nextpower" },
+                    { "proName": "NASDAQ:MU", "title": "Micron" },
+                    { "proName": "NASDAQ:AAPL", "title": "Apple" },
+                    { "proName": "NASDAQ:TSLA", "title": "Tesla" },
+                    { "proName": "NASDAQ:AMZN", "title": "Amazon" },
+                    { "proName": "NASDAQ:NFLX", "title": "Netflix" },
+                    { "proName": "NASDAQ:PEP", "title": "PepsiCo" },
+                    { "proName": "NYSE:MCD", "title": "McDonald's" }
+                ],
+                "showSymbolLogo": true,
+                "isTransparent": true,
+                "displayMode": "adaptive",
+                "colorTheme": "dark",
+                "locale": "es"
+                }
+                </script>
+                <script>
+                // Cinta de cotizaciones solo en producción (https).
+                if (location.protocol === 'https:') {
+                    var tvScript = document.createElement('script');
+                    tvScript.type = 'text/javascript';
+                    tvScript.async = true;
+                    tvScript.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+                    tvScript.textContent = document.getElementById('tvTickerConfig').textContent;
+                    document.currentScript.parentNode.appendChild(tvScript);
+                }
+                </script>
+            </div>
+        </div>
+
+    <main class="flex-grow">
+
+        <section id="quienes-somos" class="py-16 ">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="lg:col-span-7 space-y-5 flex flex-col justify-center">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider w-fit">
+                            <i data-lucide="users" class="w-3.5 h-3.5"></i> Proyecto Creado por Universitarios
+                        </div>
+                        <h1 class="text-3xl font-extrabold text-white tracking-tight">
+                            Quiénes somos y <span class="text-emerald-400">por qué nació este proyecto</span>
+                        </h1>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Somos tres amigos universitarios de 19 años apasionados por las finanzas y la tecnología. Al entrar en la universidad nos dimos cuenta de que la gran mayoría de jóvenes no reciben educación financiera básica en las aulas.
+                        </p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Por eso creamos <strong>InversionEnPantalla</strong>: un espacio visual, intuitivo y 100% gratuito para ayudar a nuestra generación a perder el miedo a gestionar su dinero con cabeza.
+                        </p>
+
+                        <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                            <div class="p-3.5 bg-darkBg border border-borderBg rounded-xl">
+                                <span class="text-emerald-400 font-extrabold text-xl block">19 Años</span>
+                                <span class="text-xs text-gray-400">Estudiantes universitarios</span>
+                            </div>
+                            <div class="p-3.5 bg-darkBg border border-borderBg rounded-xl">
+                                <span class="text-emerald-400 font-extrabold text-xl block">100% Gratis</span>
+                                <span class="text-xs text-gray-400">Contenido divulgativo</span>
+                            </div>
+                            <div class="p-3.5 bg-darkBg border border-borderBg rounded-xl">
+                                <span class="text-emerald-400 font-extrabold text-xl block">Divulgación</span>
+                                <span class="text-xs text-gray-400">Concienciación joven</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-cardBg border border-borderBg p-6 sm:p-8 rounded-2xl glow-subtle flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit">
+                                <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Conoce un poco nuestra historia</h3>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Este proyecto nació entre clases universitarias y charlas de café al ver que dejar el dinero en la cuenta bancaria sin más supone perder poder adquisitivo de forma silenciosa debido a la inflación.
+                            </p>
+                        </div>
+                        <div class="p-4 bg-darkBg border border-emerald-500/30 rounded-xl space-y-1.5">
+                            <span class="text-xs font-bold text-emerald-400 block flex items-center gap-1.5">
+                                <i data-lucide="info" class="w-4 h-4"></i> Nota informativa importante
+                            </span>
+                            <p class="text-[11px] text-gray-400 leading-relaxed">
+                                Este sitio web es exclusivamente educativo y pedagógico. <strong>No ofrecemos recomendaciones de inversión ni asesoramiento financiero personalizado.</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETAS DEL EQUIPO DE FUNDADORES -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">El Equipo Fundador</span>
+                        <h3 class="text-2xl font-extrabold text-white mt-1">Conoce a los creadores</h3>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Tarjeta Joel Anglés -->
+                        <div class="bg-cardBg border border-borderBg p-6 rounded-2xl glow-subtle flex flex-col justify-between space-y-4 hover:border-emerald-500/40 transition">
+                            <div class="space-y-3">
+                                <img src="https://i.ibb.co/6R4tC2JK/IMG-3804.jpg" alt="Joel Anglés" class="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-500/40 shadow-lg shrink-0">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Joel Anglés</h4>
+                                    <span class="text-xs text-emerald-400 font-semibold block mt-0.5">Cofundador | 19 años</span>
+                                </div>
+                                <p class="text-xs text-gray-300 leading-relaxed">
+                                    Interesado incesantemente en profundizar y dominar las finanzas corporativas. Representa el motor de aprendizaje continuo del grupo, absorbiendo cada detalle del análisis fundamental para aportar cada día mas valor al proyecto. Empezó a invertir activamente a los 18 años mientras cursa sus estudios en la universidad. Formado con el programa <strong>Invertir desde Cero</strong> de Fernando Sánchez, su gran referente en finanzas personales.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-borderBg/60 text-[11px] text-gray-400 flex items-center gap-1.5">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Estudiante Universitario
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta Miguel -->
+                        <div class="bg-cardBg border border-borderBg p-6 rounded-2xl glow-subtle flex flex-col justify-between space-y-4 hover:border-emerald-500/40 transition">
+                            <div class="space-y-3">
+                                <img src="https://i.ibb.co/W4H58RyN/IMG-3807.jpg" alt="Miguel Forés" class="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-500/40 shadow-lg shrink-0">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Miguel Forés</h4>
+                                    <span class="text-xs text-emerald-400 font-semibold block mt-0.5">Cofundador | 19 años</span>
+                                </div>
+                                <p class="text-xs text-gray-300 leading-relaxed">
+                                    Conoce los fundamentos y las bases del mundo de la inversión, aportando una perspectiva pragmática y realista al equipo. Su enfoque conecta la teoría financiera con la toma de decisiones del día a día. Cuenta con formación en <strong>Invertir desde Cero</strong> junto a Fernando Sánchez, una de sus mayores influencias en la cultura financiera.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-borderBg/60 text-[11px] text-gray-400 flex items-center gap-1.5">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Estudiante Universitario
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta Raul -->
+                        <div class="bg-cardBg border border-borderBg p-6 rounded-2xl glow-subtle flex flex-col justify-between space-y-4 hover:border-emerald-500/40 transition">
+                            <div class="space-y-3">
+                                <img src="https://i.ibb.co/4g88JzX1/IMG-3812.jpg" alt="Raúl Margean" class="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-500/40 shadow-lg shrink-0">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Raúl Margean</h4>
+                                    <span class="text-xs text-emerald-400 font-semibold block mt-0.5">Cofundador | 19 años</span>
+                                </div>
+                                <p class="text-xs text-gray-300 leading-relaxed">
+                                   Encargado de desgranar balances, cuentas de resultados y ventajas competitivas. Vive analizando modelos de negocio y buscando el valor intrínseco de cada compañía para separar el ruido del mercado de las oportunidades reales a largo plazo. Actualmente estudiando Finanzas y Contabilidad en la universidad. Se ha formado intensamente a través de <strong>Invertir desde Cero</strong> con Fernando Sánchez como referente clave.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-borderBg/60 text-[11px] text-gray-400 flex items-center gap-1.5">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Estudiante Universitario
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- APARTADO: ¿CÓMO TRABAJAMOS? -->
+                    <div class="mt-12 bg-cardBg border border-borderBg p-6 sm:p-10 rounded-2xl glow-subtle space-y-8">
+                        <div class="text-center max-w-2xl mx-auto">
+                            <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase rounded-full border border-emerald-500/25">Metodología de Inversión</span>
+                            <h3 class="text-2xl font-extrabold text-white mt-3">¿Cómo Trabajamos?</h3>
+                            <p class="text-gray-400 text-sm mt-2">Nuestra filosofía de análisis fundamental riguroso aplicada al estudio de grandes compañías.</p>
+                        </div>
+
+                        <div class="grid lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-5">
+                                <img src="https://i.ibb.co/Qv5kR5g5/jkjbj.jpg" alt="Equipo analizando empresas" class="w-full rounded-2xl object-cover border-2 border-emerald-500/30 shadow-xl">
+                            </div>
+                            <div class="lg:col-span-7 space-y-4 text-xs text-gray-300 leading-relaxed">
+                                <p>
+                                    En <strong>InversionEnPantalla</strong> no nos dejamos llevar por el ruido de mercado ni por las modas pasajeras de redes sociales. Nuestro proceso de análisis se basa estrictamente en los fundamentos económicos y financieros de las empresas.
+                                </p>
+                                <p>
+                                    Estudiamos en profundidad los estados contables, la cuenta de resultados, los flujos de caja libre (FCF) y la ventaja competitiva (moat) de cada compañía. Para estimar si una acción está atractiva, calculamos su <strong>valor intrínseco</strong> mediante proyecciones de flujo de caja descontado y evaluamos los <strong>múltiplos históricos</strong> (como el PER o EV/EBITDA) a los que ha cotizado la compañía a lo largo de los diferentes ciclos económicos.
+                                </p>
+                                <p>
+                                    Además, trazamos una visión a <strong>5 años vista</strong>, analizando las perspectivas de crecimiento secular del negocio, su retorno sobre el capital empleado (ROIC) y su capacidad para generar valor sostenible para el accionista a largo plazo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+<!-- Sección Síguenos en Instagram -->
+<section class="py-12 px-4 bg-zinc-950 flex justify-center">
+  <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center shadow-xl transition-all duration-300 hover:border-emerald-500/50 group">
+    
+    <!-- Icono de Instagram con efecto -->
+    <div class="mx-auto w-14 h-14 mb-4 flex items-center justify-center rounded-full bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 text-white shadow-lg group-hover:scale-105 transition-transform duration-300">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+      </svg>
+    </div>
+
+    <!-- Títulos -->
+    <h3 class="text-xl font-bold text-white mb-1">¡Síguenos en Instagram!</h3>
+    <p class="text-zinc-400 text-sm mb-6">
+      No te pierdas nuestros consejos rápidos, píldoras financieras y novedades del proyecto.
+    </p>
+
+    <!-- Botón de acción -->
+    <a href="https://instagram.com/inversionenpantalla" target="_blank" rel="noopener noreferrer" 
+       class="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition-colors duration-200 shadow-md shadow-emerald-900/20">
+      <span>Únete a nuestra comunidad</span>
+      <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+      </svg>
+    </a>
+    
+  </div>
+</section>
+
+
+        <!-- GUÍAS Y ARTÍCULOS -->
+        <section id="guias" class="py-16 border-t border-borderBg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Artículos y análisis originales</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-2">Guías de educación financiera en profundidad</h2>
+                    <p class="text-gray-400 leading-relaxed mt-3">Contenido formativo redactado por nuestro equipo universitario para ayudarte a comprender los mercados con rigor y criterio propio: desde tus primeros pasos hasta el análisis fundamental de empresas.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <a href="guia-empezar-a-invertir-desde-cero.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Primeros pasos</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Cómo empezar a invertir desde cero en España con poco capital</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Ordena tus finanzas, crea tu colchón y da los primeros pasos de inversión con aportaciones pequeñas y criterio.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-fondo-de-emergencia.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Finanzas personales</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Fondo de emergencia: cuánto guardar y dónde tenerlo</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Cuántos meses de gastos guardar, cómo calcularlo con un ejemplo y qué características buscar en el sitio donde lo tengas.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-interes-compuesto.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Conceptos clave</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Interés compuesto explicado con ejemplos: por qué empezar pronto importa</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">La bola de nieve del dinero explicada con números: capital, aportaciones, tiempo y por qué la rentabilidad nunca está garantizada.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-fondos-indexados-vs-etf.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Productos y fiscalidad</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Fondos indexados frente a ETF en España: diferencias y fiscalidad básica</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué distingue a un fondo indexado de un ETF, cómo tributan en España de forma general y qué costes debes comparar.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-aportaciones-periodicas-dca.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Estrategia</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Aportaciones periódicas (DCA): invertir cada mes sin intentar adivinar el mercado</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Cómo funciona invertir una cantidad fija cada mes, cuándo ayuda, cuándo no y cómo automatizarlo con cabeza.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-analisis-fundamental-5-metricas.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Análisis fundamental</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Las 5 métricas clave del análisis fundamental: moat, FCF, ROIC, balance y margen de seguridad</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Nuestra forma de estudiar una empresa más allá de la cotización: ventaja competitiva, caja, rentabilidad del capital y precio.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-per-y-ev-ebitda.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Valoración</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">PER y EV/EBITDA sin caer en trampas: cómo leer los múltiplos de valoración</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué miden realmente el PER y el EV/EBITDA, ejemplos con empresas hipotéticas y los errores más comunes al compararlos.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-diversificacion-vs-concentracion.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Estrategia</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Diversificación frente a concentración: cuándo elegir cada estrategia</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Ventajas y costes de repartir tu dinero frente a concentrarlo, según tu formación, tu tiempo y tu tolerancia al riesgo.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-inflacion-poder-adquisitivo.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Conceptos clave</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Inflación y poder adquisitivo: por qué tu dinero parado pierde valor</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Qué es la inflación, cómo erosiona tus ahorros con ejemplos numéricos y qué papel juega al decidir dónde guardar tu dinero.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-errores-principiante-estafas.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Seguridad</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Errores de principiante y estafas financieras: cómo protegerte</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Señales de alarma de estafas, errores típicos al empezar y cómo verificar entidades en los registros oficiales.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-perfil-de-riesgo-horizonte.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Primeros pasos</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Perfil de riesgo y horizonte temporal: conócete antes de invertir</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Capacidad y tolerancia al riesgo no son lo mismo: aprende a relacionar tus objetivos, tus plazos y tus decisiones.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                    <a href="guia-como-leer-cuenta-resultados.html" class="block bg-cardBg border border-borderBg rounded-2xl p-5 hover:border-emerald-500/40 transition tarjeta-guia">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Análisis fundamental</span>
+                        <h3 class="text-base font-bold text-white mt-2 leading-snug">Cómo leer una cuenta de resultados sin ser contable</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Ingresos, márgenes, beneficio neto y flujo de caja explicados con una empresa hipotética, línea a línea.</p>
+                        <span class="text-sm font-semibold text-emerald-400 mt-3 inline-block">Leer la guía →</span>
+                    </a>
+                </div>
+                <div class="text-center mt-10">
+                    <a href="aprende.html" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-black font-bold px-6 py-3 rounded-xl transition text-sm">Ver todas las guías</a>
+                </div>
+            </div>
+        </section>
+
+        </div></div></section>
+
+    </main>
+
+    <!-- FOOTER WITH CNMV DISCLAIMER & LEGAL LINKS REQUIRED FOR ADSENSE -->
+    <footer class="bg-darkBg border-t border-borderBg py-12 text-gray-300 text-[13px]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="aviso-cnmv bg-cardBg/60 border border-borderBg/80 rounded-2xl p-6 sm:p-8 mb-8">
+                <div class="flex items-start gap-3">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                    <div class="space-y-2">
+                        <span class="font-bold text-white text-base block mb-1">Aviso legal y descargo de responsabilidad (CNMV)</span>
+                        <p class="leading-relaxed text-gray-400">El contenido presente en esta plataforma web tiene una finalidad exclusivamente <strong>divulgativa, informativa y pedagógica</strong> sobre conceptos básicos de economía y finanzas personales. <strong>En ningún caso constituye recomendación explícita de compra o venta de ningún activo financiero, ni asesoramiento personalizado de inversión</strong> en los términos previstos por la normativa vigente regulada por la Comisión Nacional del Mercado de Valores (CNMV).</p>
+                        <p class="leading-relaxed text-gray-400">Las rentabilidades pasadas no garantizan rentabilidades futuras. Las simulaciones realizadas en la calculadora son meras proyecciones teóricas basadas en supuestos numéricos y no representan promesas de rendimiento real. Antes de tomar cualquier decisión de inversión, te recomendamos realizar tu propio análisis y estar seguro de tus decisiones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENLACES LEGALES OBLIGATORIOS PARA GOOGLE ADSENSE -->
+            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 mb-6 text-xs font-semibold text-gray-300 border-b border-borderBg pb-6">
+                <a href="aprende.html" class="hover:text-emerald-400 transition">Aprende</a>
+                <a href="quienes-somos.html" class="hover:text-emerald-400 transition">Quiénes somos</a>
+                <a href="contacto.html" class="hover:text-emerald-400 transition">Contacto</a>
+                <a href="privacidad.html" class="hover:text-emerald-400 transition">Política de Privacidad</a>
+                <a href="cookies.html" class="hover:text-emerald-400 transition">Política de Cookies</a>
+                <a href="aviso-legal.html" class="hover:text-emerald-400 transition">Aviso Legal y Condiciones</a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+                <div>
+                    <span class="text-white font-bold text-sm">InversionEnPantalla - Proyecto Educativo Universitario</span>
+                    <p class="mt-0.5">Creado por estudiantes para promover la cultura financiera responsable.</p>
+                </div>
+                <div class="text-gray-500">
+                    &copy; <span id="currentYear"></span> InversionEnPantalla. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BANNER DE COOKIES (OBLIGATORIO ADSENSE / RGPD) -->
+    <div id="cookieBanner" class="fixed bottom-0 left-0 right-0 z-50 bg-cardBg border-t border-borderBg p-4 sm:p-6 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 hidden">
+        <div class="text-xs text-gray-300 max-w-4xl">
+            <span class="font-bold text-white block mb-1">Uso de cookies y privacidad</span>
+            Usamos cookies técnicas necesarias y, solo si aceptas, cookies de análisis (Google Analytics) y, en su caso, de publicidad. Si rechazas, el análisis y la publicidad personalizada quedan desactivados. Lee nuestra <a href="cookies.html" class="text-emerald-400 underline font-semibold">Política de Cookies</a> para más información.
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+            <button onclick="acceptCookies()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-xs transition shadow-md">
+                Aceptar
+            </button>
+            <button onclick="rejectCookies()" class="bg-darkBg hover:bg-borderBg text-gray-300 font-semibold px-4 py-2.5 rounded-xl text-xs border border-borderBg transition">
+                Rechazar
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        if (window.lucide) { lucide.createIcons(); }
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon) icon.setAttribute('data-lucide', mobileMenu.classList.contains('hidden') ? 'menu' : 'x');
+            if (window.lucide) { lucide.createIcons(); }
+        }
+        if (mobileMenuBtn) { mobileMenuBtn.addEventListener('click', toggleMobileMenu); }
+        function checkCookieConsent() {
+            let consent = null;
+            try { consent = localStorage.getItem('cookieConsent'); } catch(e) {}
+            if (!consent) { document.getElementById('cookieBanner').classList.remove('hidden'); }
+        }
+        function updateConsent(granted) {
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', {
+                    'ad_storage': granted ? 'granted' : 'denied',
+                    'ad_user_data': granted ? 'granted' : 'denied',
+                    'ad_personalization': granted ? 'granted' : 'denied',
+                    'analytics_storage': granted ? 'granted' : 'denied'
+                });
+            }
+        }
+        function acceptCookies() {
+            try { localStorage.setItem('cookieConsent', 'accepted'); } catch(e) {}
+            updateConsent(true);
+            document.getElementById('cookieBanner').classList.add('hidden');
+        }
+        function rejectCookies() {
+            try { localStorage.setItem('cookieConsent', 'rejected'); } catch(e) {}
+            updateConsent(false);
+            document.getElementById('cookieBanner').classList.add('hidden');
+        }
+        window.addEventListener('DOMContentLoaded', checkCookieConsent);
+
+    </script>
+</body>
+</html>

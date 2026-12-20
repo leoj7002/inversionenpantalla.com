@@ -1,0 +1,144 @@
+INVERSIÓN EN PANTALLA — VERSIÓN MULTIPÁGINA
+Instrucciones para publicarla en GitHub, paso a paso
+====================================================
+
+QUÉ ES ESTO
+-----------
+Hasta ahora tu web era un solo archivo (index.html) con todas las
+secciones dentro. Para Google eso cuenta como una sola página, y es
+la causa más probable del rechazo de AdSense por «contenido de poco
+valor».
+
+Esta versión es la misma web que te gusta —mismo diseño oscuro con
+verde esmeralda, mismos textos, mismas guías, mismas herramientas—
+pero separada en páginas de verdad, cada una con su dirección:
+
+  - index.html .................. Inicio (titular, redes y calculadora)
+  - aprende.html ................ Ruta recomendada, las 14 guías y glosario
+  - guia-*.html (13 archivos) ... Una página por guía
+  - laboratorio-valoracion.html . Laboratorio de valoración (la guía 14,
+                                  la del PER, con su calculadora y el
+                                  buscador de empresas de TradingView)
+  - herramientas.html ........... Las 6 herramientas
+  - tests.html .................. Los 3 tests
+  - quienes-somos.html .......... Quiénes somos
+  - contacto.html ............... Contacto (mismo formulario de siempre)
+  - privacidad.html ............. Política de privacidad
+  - cookies.html ................ Política de cookies
+  - aviso-legal.html ............ Aviso legal
+  - faq.html .................... Preguntas frecuentes
+  - 404.html .................... Página de «no encontrado»
+  - robots.txt y sitemap.xml .... Para que Google encuentre las páginas
+  - LEEME.txt ................... Este archivo (no hace falta subirlo,
+                                  pero tampoco pasa nada si lo subes)
+
+En total son 25 páginas HTML. No hay que editar nada dentro de los
+archivos: ya llevan tu código de AdSense, Analytics, el banner de
+cookies y los enlaces entre páginas funcionando.
+
+IMPORTANTE ANTES DE EMPEZAR: QUÉ NO TOCAR
+-----------------------------------------
+En tu repositorio de GitHub ya hay dos archivos que NO debes borrar
+ni sustituir:
+
+  - CNAME ....... Es el que conecta tu dominio inversionenpantalla.com
+                  con GitHub. Si se borra, la web deja de verse en tu
+                  dominio.
+  - ads.txt ..... Es el archivo que autoriza a AdSense a mostrar
+                  anuncios en tu web. Ya está correcto.
+
+El ZIP de esta versión NO contiene ni CNAME ni ads.txt, precisamente
+para no pisarlos. Tú solo tienes que AÑADIR los archivos nuevos y
+sustituir el index.html viejo por el nuevo. No borres nada más.
+
+PASO 1: DESCARGAR Y DESCOMPRIMIR EL ZIP
+---------------------------------------
+1. Descarga el archivo inversionenpantalla-multipagina.zip.
+2. Haz doble clic para descomprimirlo (en Windows: botón derecho →
+   «Extraer todo»; en Mac: doble clic y ya está).
+3. Dentro verás todos los archivos sueltos (index.html, aprende.html,
+   las guías, etc.). No hay ninguna carpeta dentro de otra: los
+   archivos están directamente ahí. Esos archivos sueltos son los que
+   hay que subir.
+
+PASO 2: SUBIR LOS ARCHIVOS A GITHUB
+-----------------------------------
+1. Entra en github.com y abre el repositorio de tu web (el mismo
+   donde hasta ahora subías el index.html).
+2. Pulsa el botón «Add file» (arriba a la derecha de la lista de
+   archivos) y elige «Upload files».
+3. Abre la carpeta que descomprimiste en el paso 1, selecciona TODOS
+   los archivos a la vez (Ctrl+A en Windows, Cmd+A en Mac) y
+   arrástralos a la zona de subida de GitHub. También puedes pulsar
+   «choose your files» y seleccionarlos ahí.
+4. GitHub te avisará de que index.html ya existe: es normal, se
+   sustituye el viejo por el nuevo. El resto son archivos nuevos.
+5. Abajo, en «Commit changes», deja el mensaje que viene (o escribe
+   «Versión multipágina») y pulsa el botón verde «Commit changes».
+6. Espera 1 o 2 minutos a que GitHub publique los cambios.
+
+Comprueba en la lista de archivos del repositorio que siguen estando
+CNAME y ads.txt, y que ahora aparecen aprende.html, las guías
+(guia-...), laboratorio-valoracion.html, robots.txt y sitemap.xml.
+
+PASO 3: COMPROBAR QUE TODO CARGA
+--------------------------------
+Abre tu web en el navegador y revisa, con calma:
+
+1. https://inversionenpantalla.com — Inicio con los tickers arriba,
+   el titular «Tu dinero puede trabajar para ti...», las redes y la
+   calculadora de interés compuesto. Mueve la calculadora y mira que
+   los números cambian.
+2. Pulsa «Aprende» en el menú: debe cambiar la dirección a
+   .../aprende.html y verse la ruta recomendada y las tarjetas de
+   las guías. Prueba el buscador del glosario escribiendo «PER».
+3. Abre dos o tres guías desde las tarjetas (por ejemplo «Qué hacer
+   cuando la bolsa cae fuerte»): cada una tiene su propia dirección
+   (guia-....html) y al final enlaza con guías relacionadas.
+4. Abre el Laboratorio de valoración desde Aprende: la calculadora
+   va primero. Con los números de ejemplo (precio 50, BPA 2,50,
+   5 años) deben salir 41,40 € / 66,91 € / 100,66 €. Prueba también
+   el buscador: escribe «Meta» y pulsa «Buscar en TradingView»; debe
+   abrirse la ficha de Meta en una pestaña nueva. Con «Inditex» debe
+   abrir la ficha de Inditex (BME-ITX).
+5. Pasa por Herramientas (prueba una o dos), Tests, Quiénes somos,
+   Contacto, y los enlaces legales del pie de página (Privacidad,
+   Cookies, Aviso legal).
+6. La primera vez debe salirte abajo el banner de cookies con
+   «Aceptar» y «Rechazar». Prueba a rechazar: la web debe seguir
+   funcionando igual.
+7. Repite la visita desde el móvil: menú hamburguesa, tarjetas y
+   calculadora deben verse bien sin que nada se salga de la pantalla.
+
+Si alguna página se ve como la versión antigua, recarga con
+Ctrl+F5 (en el móvil, cierra la pestaña y vuelve a abrirla): puede
+ser la caché del navegador.
+
+PASO 4: PEDIR DE NUEVO LA REVISIÓN DE ADSENSE (DESDE EL 27/12/2026)
+--------------------------------------------------------------------
+Google no deja reintentar hasta el 27 de diciembre de 2026. Hazlo
+solo cuando hayas comprobado en el paso 3 que la web nueva carga bien:
+
+1. Entra en tu cuenta de AdSense → «Sitios».
+2. Busca inversionenpantalla.com y pulsa «Solicitar revisión» (o
+   «He corregido los problemas», según te salga).
+3. Espera la respuesta de Google: puede tardar días o algunas
+   semanas. No hace falta que toques nada mientras revisan.
+
+Nadie puede garantizar que Google acepte esta vez, pero ahora cada
+guía es una página real con su dirección, que es justo lo que
+faltaba. Si volviera a rechazar, no borres nada: lo miramos juntos
+con el motivo exacto que te den.
+
+NOTAS
+-----
+- Los anuncios y Analytics solo se cargan en la web publicada
+  (https), no cuando abres los archivos en tu ordenador. Es a
+  propósito: así los archivos se abren rápido en local para
+  probarlos, igual que en la versión que te gustaba. En la web
+  publicada funcionan con normalidad, y tu código de AdSense está
+  en todas las páginas.
+- El buscador de empresas del Laboratorio (el que lleva a
+  TradingView) está incluido en esta versión.
+- Si algo no se ve bien tras publicar, dime qué página es y qué
+  ves, y lo revisamos. No borres CNAME ni ads.txt en ningún caso.
