@@ -782,7 +782,7 @@
             let currentCap = 0;
             let yearsNeeded = 0;
             const annualReturn = 0.07;
-            const rMonthly = annualReturn / 12;
+            const rMonthly = Math.pow(1 + annualReturn, 1 / 12) - 1;
 
             while(currentCap < targetCap && yearsNeeded < 60) {
                 for(let m = 0; m < 12; m++) {
@@ -909,7 +909,7 @@
             const pmt = parseFloat(coMonthly.value) || 0;
             const totalY = parseInt(coYears.value) || 25;
             const delayY = parseInt(coDelay.value) || 5;
-            const r = 0.08 / 12;
+            const r = Math.pow(1.08, 1 / 12) - 1;
 
             let totalNow = 0;
             const monthsTotal = totalY * 12;
@@ -1355,7 +1355,7 @@
             const PMT = parseFloat(inputMonthly.value) || 0;
             const annualRate = (parseFloat(inputRate.value) || 0) / 100;
             const years = parseInt(inputYears.value) || 1;
-            const rMonthly = annualRate / 12;
+            const rMonthly = Math.pow(1 + annualRate, 1 / 12) - 1;
 
             let labels = ['Año 0'], depositsData = [P], interestData = [0];
             let currentTotal = P, currentDeposits = P;
